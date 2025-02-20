@@ -194,7 +194,7 @@ int singleNum(vector<int> &nums) {
 }
 
 // 13 ---> Longest subarray with sum K (Positives), optimal soln
-// time complexity --> O(n), space complexity --> O(1)
+// time complexity --> O(n) or O(n^2) depends, space complexity --> O(1)
 int longestSubArraywihtSumK(vector<int> &arr, int n, int k) {
     int left = 0, right = 0, maxLen = 0;
     int sum = arr[0];
