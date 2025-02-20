@@ -142,10 +142,10 @@ int missingNum(vector<int> &nums) {
 }
 
 // 10.2 ---> using Sum method
-// time complexity --> O(n), space complexity --> O(1)
+// time complexity --> O(n), space complexity --> O(1), sometimes it'll never exceed the given size of array
 int missingNum(vector<int> &nums) {
     int n = nums.size();
-    int sum = n * (n + 1) / 2;
+    int sum = n * (n + 1) / 2; // sum of 1 to n numbers
 
     int newSum = 0;
     for(int i = 0; i < n; i++) {
