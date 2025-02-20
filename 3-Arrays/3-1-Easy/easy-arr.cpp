@@ -168,6 +168,8 @@ int missingNum(vector<int> &nums) {
     return xor1 ^ xor2;
 }
 
+// 11 ---> find maximum consecutive ones in an array
+// time complexity --> O(n), space complexity --> O(1)
 int findMaxConsecutiveOnes(vector<int>& nums) {
     int maximum = 0;
     int count = 0;
@@ -181,6 +183,8 @@ int findMaxConsecutiveOnes(vector<int>& nums) {
     return maximum;
 }
 
+// 12 ---> find single number in an array
+// time complexity --> O(n), space complexity --> O(1)
 int singleNum(vector<int> &nums) {
     int xorr = 0;
     for (int i = 0; i < nums.size(); i++) {
@@ -189,7 +193,8 @@ int singleNum(vector<int> &nums) {
     return xorr;
 }
 
-// 11 ---> Longest subarray with sum K (Positives), optimal soln
+// 13 ---> Longest subarray with sum K (Positives), optimal soln
+// time complexity --> O(n), space complexity --> O(1)
 int longestSubArraywihtSumK(vector<int> &arr, int n, int k) {
     int left = 0, right = 0, maxLen = 0;
     int sum = arr[0];
@@ -208,7 +213,8 @@ int longestSubArraywihtSumK(vector<int> &arr, int n, int k) {
 }
 
 
-// 12 ---> Longest subarray with sum K (Positives + Negatives), optimal soln
+// 14 ---> Longest subarray with sum K (Positives + Negatives), optimal soln
+// time complexity --> O(n), space complexity --> O(n) coz of preSumMap
     int lenOfLongSubarr(int A[],  int N, int K) { 
         map<int, int> preSumMap;
         int sum = 0;
