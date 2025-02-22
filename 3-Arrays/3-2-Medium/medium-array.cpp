@@ -7,6 +7,8 @@
 using namespace std;
 
 // 1 ---> 2 sum, brute force and better soln
+// Time complexity: O(n^2)
+// Space complexity: O(1)
 vector<int> twoSum(vector<int>& nums, int target) {
    for (int i = 0; i < nums.size(); i++) {
      for (int j = i + 1; j < nums.size(); j++) {
@@ -16,6 +18,8 @@ vector<int> twoSum(vector<int>& nums, int target) {
 }
 
 // 1 ---> 2 sum, optimal soln
+// Time complexity: O(n)
+// Space complexity: O(n)
 vector<int> twoSum(vector<int>& nums, int target) {
     map<int, int> mpp;
     for(int i = 0; i < nums.size(); i++) {
@@ -31,8 +35,14 @@ vector<int> twoSum(vector<int>& nums, int target) {
 
 // 2 ---> sort array in 0's, 1's and 2's, brute force soln
 // merge sort
+// Time complexity: O(nlogn)
+// Space complexity: O(1)
 
 // 2 ---> sort array in 0's, 1's and 2's, better soln
+// Time complexity: O(n)
+// Space complexity: O(1)
+// but it requires 2 traversals of the array
+
 void sortColors(vector<int> &nums) {
     int count0 = 0, count1 = 0, count2 = 0;
 
@@ -48,6 +58,9 @@ void sortColors(vector<int> &nums) {
 }
 
 // 2 ---> sort array in 0's, 1's and 2's, optimal soln (Dutch National flag Algorithm)
+// Time complexity: O(n)
+// Space complexity: O(1)
+// it requires 1 traversals of the array only
 void sortColors(vector<int>& nums) {
     int low = 0, mid = 0, high = nums.size() - 1;
 
