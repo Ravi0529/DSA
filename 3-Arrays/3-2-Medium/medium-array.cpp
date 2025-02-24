@@ -42,7 +42,6 @@ vector<int> twoSum(vector<int>& nums, int target) {
 // Time complexity: O(n)
 // Space complexity: O(1)
 // but it requires 2 traversals of the array
-
 void sortColors(vector<int> &nums) {
     int count0 = 0, count1 = 0, count2 = 0;
 
@@ -54,7 +53,7 @@ void sortColors(vector<int> &nums) {
 
     for(int i = 0; i < count0; i++) nums[i] = 0;
     for(int i = count0; i < count0 + count1; i++) nums[i] = 1;
-    for(int i = count0 + count1; i < nums.size(); i++) nums[i] = 0;
+    for(int i = count0 + count1; i < nums.size(); i++) nums[i] = 2;
 }
 
 // 2 ---> sort array in 0's, 1's and 2's, optimal soln (Dutch National flag Algorithm)
@@ -82,6 +81,8 @@ void sortColors(vector<int>& nums) {
 }
 
 // 3 ---> majority elements, brute force soln
+// Time complexity: O(n^2)
+// Space complexity: O(1)
 int majorityElement(vector<int>& nums) {
     for(int i = 0; i < nums.size(); i++) {
         int count = 0;
@@ -94,20 +95,22 @@ int majorityElement(vector<int>& nums) {
 }
 
 // 3 ---> majority elements, better soln
+// Time complexity: O(nlogn)
+// Space complexity: O(n)
 int majorityElement(vector<int>& nums) {
     map<int, int> mpp;
-    // O(NlogN)
     for(int i = 0; i < nums.size(); i++) {
         mpp[nums[i]]++;
     }
-    // O(N)
     for(auto iter : mpp) {
-        if(iter.second < (nums.size() / 2)) return iter.first;
+        if(iter.second > (nums.size() / 2)) return iter.first;
     }
     return -1;
 }
 
 // 3 ---> majority elements, optimal soln (Moore's Voting Algorithm)
+// Time complexity: O(n)
+// Space complexity: O(1)
 int majorityElement(vector<int>& nums) {
     int count = 0, el;
     for(int i = 0; i < nums.size(); i++) {
@@ -128,6 +131,8 @@ int majorityElement(vector<int>& nums) {
 }
 
 // 4 ---> Kadane's Algorithm, optimal soln (finding sum of max sub array)
+// Time complexity: O(n)
+// Space complexity: O(1)
 int maxSubArray(vector<int> &nums) {
     int sum = 0;
     int maximum = INT_MIN;
