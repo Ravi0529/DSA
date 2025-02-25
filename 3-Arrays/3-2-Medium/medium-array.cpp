@@ -145,6 +145,8 @@ int maxSubArray(vector<int> &nums) {
 }
 
 // 5 ---> Best time to buy and sell stocks
+// Time complexity: O(n)
+// Space complexity: O(1)
 int maxProfit(vector<int>& prices) {
     int minimum = prices[0];
     int maxProfit = 0;
@@ -157,6 +159,8 @@ int maxProfit(vector<int>& prices) {
 }
 
 // 6 ---> Rearrange array by sign(+, -)
+// Time complexity: O(n)
+// Space complexity: O(n)
 vector<int> rearrangeArray(vector<int>& nums) {
     vector<int> ans(nums.size());
     int posIndex = 0, negIndex = 1;
@@ -174,6 +178,8 @@ vector<int> rearrangeArray(vector<int>& nums) {
 }
 
 // 7 ---> Next Permutation
+// Time complexity: O(n)
+// Space complexity: O(1)
 void nextPermutation(vector<int>& nums) {
     int n = nums.size();
     int index = -1;
