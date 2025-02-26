@@ -382,9 +382,11 @@ void setZeroes(vector<vector<int>>& matrix) {
 }
 
 // 11 ---> Rotate image, brute force soln
+// Time complexity: O(n*m), approximately O(n^2)
+// Space complexity: O(n*m), approximately O(n^2)
 void rotateImage(vector<vector<int>> &matrix) {
     int n = matrix.size();
-    int m = matrix[0]. size();
+    int m = matrix[0].size();
     vector<vector<int>> ans(m, vector<int>(n));
 
     for(int i = 0; i < n; i++) {
@@ -402,6 +404,8 @@ void rotateImage(vector<vector<int>> &matrix) {
 }
 
 // 11 ---> Rotate image, optimal soln
+// Time complexity: O(n^2)
+// Space complexity: O(1)
 void rotate(vector<vector<int>>& matrix) {
     int n = matrix.size();
 
