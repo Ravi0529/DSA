@@ -180,6 +180,14 @@ vector<int> rearrangeArray(vector<int>& nums) {
 // 7 ---> Next Permutation
 // Time complexity: O(n)
 // Space complexity: O(1)
+// Logic for the next Permutation: i/p = {1,2,3}, total permutations: 3! = 6
+// 1 2 3
+// 1 3 2
+// 2 1 3
+// 2 3 1
+// 3 1 2
+// 3 2 1
+// o/p = {1,3,2}, so these are in accending order.
 void nextPermutation(vector<int>& nums) {
     int n = nums.size();
     int index = -1;
@@ -200,13 +208,15 @@ void nextPermutation(vector<int>& nums) {
             break;
         }
     }
-    reverse(nums.begin() + index + 1, nums.end());
+    reverse(nums.begin() + index + 1, nums.end()); // this step is important if the i/p array is not in ascending order, do dry run!
 }
 
 // 8 ---> leaders in an array, brute force soln
+// Time complexity: O(n^2)
+// Space complexity: O(n)
 vector<int> leaders(int n, int arr[]) {
     vector<int> ans;
-    int leader;
+    bool leader;
     for(int i = 0; i < n; i++) {
         leader = true;
         for(int j = i + 1; j < n; j++) {
@@ -215,27 +225,33 @@ vector<int> leaders(int n, int arr[]) {
                 break;
             }
         }
+        if(leader == true) ans.push_back(arr[i]);
     }
-    if(leader == true) ans.push_back(leader); 
+    return ans;
 }
 
 // 8 ---> leaders in an array, optimal soln
+// Time complexity: O(n)
+// Space complexity: O(n)
 vector<int> leaders(int n, int arr[]) {
     vector<int> ans;
     int maximum = INT_MIN;
     for(int i = n - 1; i >= 0; i--) {
         if(arr[i] >= maximum) {
             ans.push_back(arr[i]);
+            maximum = max(arr[i], maximum);
         }
-        maximum = max(arr[i], maximum);
     }
+    reverse(ans.begin(), ans.end());
     return ans;
 }
 
 // 9 ---> longest consecutive sequence
+// Time complexity: O(n)
+// Space complexity: O(n)
 int longestConsecutiveSequence(vector<int> &arr) {
     int n = arr.size();
-    int longest = 0;
+    int longest = 1;
     unordered_set<int> st;
     for(int i = 0; i < n; i++) {
         st.insert(arr[i]);
@@ -256,6 +272,8 @@ int longestConsecutiveSequence(vector<int> &arr) {
 }
 
 // 10 ---> set matrix zeros, brute force soln
+// Time complexity: O(n*m*(n+m)+(n+m)), approximately O(n^3)
+// Space complexity: O(1)
 void markRow(int i, vector<vector<int>>& matrix, int m) {
     for(int j = 0; j < m; j++) {
         if(matrix[i][j] != 0) {
@@ -304,6 +322,8 @@ void printMatrix(const vector<vector<int>>& matrix) {
 }
 
 // 10 ---> set zeros, better soln
+// Time complexity: O(n*m), approximately O(n^2)
+// Space complexity: O(n+m), approximately O(n)
 void setZeroes(vector<vector<int>>& matrix) {
     int n = matrix.size();
     int m = matrix[0].size();
@@ -327,6 +347,8 @@ void setZeroes(vector<vector<int>>& matrix) {
 }
 
 // 10 ---> set zeros, optimal soln
+// Time complexity: O(n*m), approximately O(n^2)
+// Space complexity: O(1)
 void setZeroes(vector<vector<int>>& matrix) {
     int n = matrix.size();
     int m = matrix[0].size();
