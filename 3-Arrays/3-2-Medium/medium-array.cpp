@@ -422,7 +422,7 @@ void rotate(vector<vector<int>>& matrix) {
 
 // 12 ---> spiral order matrix
 // Time complexity: O(n*m), approximately O(n^2)
-// Space complexity: O(1)
+// Space complexity: O(n)
 vector<int> spiralOrder(vector<vector<int>>& matrix) {
     int n = matrix.size();
     int m = matrix[0].size();
