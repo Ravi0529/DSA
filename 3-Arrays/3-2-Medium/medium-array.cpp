@@ -421,6 +421,8 @@ void rotate(vector<vector<int>>& matrix) {
 }
 
 // 12 ---> spiral order matrix
+// Time complexity: O(n*m), approximately O(n^2)
+// Space complexity: O(1)
 vector<int> spiralOrder(vector<vector<int>>& matrix) {
     int n = matrix.size();
     int m = matrix[0].size();
@@ -454,6 +456,8 @@ vector<int> spiralOrder(vector<vector<int>>& matrix) {
 }
 
 // 13 ---> count subarrays with given sum
+// Time complexity: O(n)
+// Space complexity: O(n)
 int subarraySum(vector<int>& nums, int k) {
     int n = nums.size();
     map<int, int> preSumMap;
