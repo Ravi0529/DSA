@@ -456,7 +456,7 @@ vector<int> spiralOrder(vector<vector<int>>& matrix) {
 }
 
 // 13 ---> count subarrays with given sum
-// Time complexity: O(n)
+// Time complexity: O(nlogn)
 // Space complexity: O(n)
 int subarraySum(vector<int>& nums, int k) {
     int n = nums.size();
