@@ -24,6 +24,23 @@ vector<int> plusOne(vector<int>& arr) {
     return ans;
 }
 
+// Plus One ---> Example: [1,2,3] ---> [1,2,4]
+// Optimized solution
+// Time complexity: O(n)
+// Space complexity: O(1)
+vector<int> plusOne(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = n - 1; i >= 0; i--) {
+        if (arr[i] < 9) {
+            arr[i]++;
+            return arr;
+        }
+        arr[i] = 0;
+    }
+    arr.insert(arr.begin(), 1);
+    return arr;
+}
+
 int main() {
     vector<int> arr = {9,9,9};
     vector<int> ans = plusOne(arr);
