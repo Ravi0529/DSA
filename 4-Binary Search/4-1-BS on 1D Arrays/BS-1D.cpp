@@ -48,6 +48,35 @@ int floorSearch(vector<int>& nums, int target) {
     return ans;
 }
 
+// 3 ---> Ceil the Floor
+// Eg:- if the array is {1,2,3,4,6,7,8,9} and the target is 5, then the floor of 5 is 4 and ceil of 5 is 6
+// Expected output: {floor, ceil} = {4, 6}
+// Time complexity: O(n) - coz this maybe an unsorted array
+// Space complexity: O(1)
+vector<int> floorCeilSearch(vector<int>& nums, int target) {
+    int left = 0, right = nums.size() - 1;
+    int floor = -1, ceil = -1;
+    for (auto iter: nums) {
+        if (iter <= target) floor = max(floor, iter);
+        if (iter >= target) ceil = (ceil == -1) ? iter : min(floor, iter);
+    }
+    return {floor, ceil};
+}
+
+// 4 ---> Search Insert Position
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int searchInsert(vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return low;
+}
+
 // write the no, 2, 3, 4 in book, and also go through the lower bound and upper bound problem from the video and write it down in the book
 
 int main() {
@@ -57,5 +86,12 @@ int main() {
 
     target = 10;
     cout << floorSearch(nums, target) << endl; // ans = 9
+
+    target = 5;
+    vector<int> ans = floorCeilSearch(nums, target);
+
+    target = 5;
+    cout << searchInsert(nums, target) << endl; // ans = 4
+
     return 0;
 }
