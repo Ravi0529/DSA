@@ -4,6 +4,40 @@ using namespace std;
 
 // Binary Search is only applicable for the sorted arrays
 
+// Lower bound
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int lowerBound (vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] >= target) {
+            high = mid - 1;
+        }
+        else {
+            low = mid + 1;
+        }
+    }
+    return low;
+}
+
+// Upper bound
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int upperBound (vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] <= target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return low - 1;
+}
+
 // 1 ---> Binary search to find X in the sorted array
 // Time complexity: O(logn)
 // Space complexity: O(1)
@@ -76,8 +110,6 @@ int searchInsert(vector<int>& nums, int target) {
     }
     return low;
 }
-
-// write the no, 2, 3, 4 in book, and also go through the lower bound and upper bound problem from the video and write it down in the book
 
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
