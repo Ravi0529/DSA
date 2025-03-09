@@ -113,15 +113,19 @@ int searchInsert(vector<int>& nums, int target) {
 
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    // 1
     int target = 2;
     cout << binarySearch(nums, target) << endl;
 
+    // 2
     target = 10;
     cout << floorSearch(nums, target) << endl; // ans = 9
 
+    // 3
     target = 5;
     vector<int> ans = floorCeilSearch(nums, target);
 
+    // 4
     target = 5;
     cout << searchInsert(nums, target) << endl; // ans = 4
 
