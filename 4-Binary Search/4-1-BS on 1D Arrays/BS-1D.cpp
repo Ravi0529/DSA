@@ -140,6 +140,95 @@ pair<int, int> getFloorAndCeil(vector<int> &a, int n, int x) {
 	return {floor, ceil};
 }
 
+// 6.1 ---> First and Last Occurrences of the given target
+// Time complexity: O(logn) * 2
+// Space complexity: O(1)
+int lowerBound(vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    int ans = nums.size();
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] >= target) {
+            ans = mid;
+            high = mid - 1;
+        }
+        else {
+            low = mid + 1;
+        }
+    }
+    return ans;
+}
+
+int upperBound(vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    int ans = nums.size();
+    while (low <= high) {
+        int mid = low + (high - low);
+        if (nums[mid] > target) {
+            ans = mid;
+            high = mid - 1;
+        }
+        else {
+            low = mid - 1;
+        }
+    }
+    return ans;
+}
+
+vector<int> searchRange1(vector<int>& nums, int target) {
+    int lb = lowerBound(nums, target);
+    if (lb == nums.size() || nums[lb] != target) return {-1, -1};
+    return {lb, upperBound(nums, target) - 1};
+}
+
+// 6.2 ---> First and Last Occurrences of the given target in a rotated sorted array
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int firstOccurrence(vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    int first = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) {
+            first = mid;
+            high = mid - 1;
+        }
+        else if (nums[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return first;
+}
+
+int lastOccurrence(vector<int>& nums, int target) {
+    int low = 0, high = nums.size() - 1;
+    int last = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) {
+            last = mid;
+            low = mid + 1;
+        }
+        else if (nums[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return last;
+}
+
+vector<int> searchRange2(vector<int>& nums, int target) {
+    int first = firstOccurrence(nums, target);
+    if (first == -1) return {-1, -1};
+    int last = lastOccurrence(nums, target);
+    return {first, last};
+}
+
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     // 1
@@ -162,6 +251,16 @@ int main() {
     target = 4;
     pair<int, int> floorAndCeil = getFloorAndCeil(nums, nums.size(), target);
     cout << "Floor: " << floorAndCeil.first << ", Ceil: " << floorAndCeil.second << endl;
+
+    // 6.1
+    target = 5;
+    vector<int> range = searchRange1(nums, target);
+    cout << "First and Last Occurrences: [" << range[0] << ", " << range[1] << "]" << endl;
+
+    // 6.2
+    target = 5;
+    range = searchRange2(nums, target);
+    cout << "First and Last Occurrences: [" << range[0] << ", " << range[1] << "]" << endl;
 
     return 0;
 }
