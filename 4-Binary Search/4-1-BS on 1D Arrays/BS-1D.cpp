@@ -388,6 +388,28 @@ int findKRotation(vector<int> &arr) {
     return index;
 }
 
+// 12 ---> Find single element in the sorted array
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int singleNonDuplicate(vector<int>& nums) {
+    int n = nums.size();
+    if (n == 1) return nums[0];
+    if (nums[0] != nums[1]) return nums[0];
+    if (nums[n - 1] != nums[n - 2]) return nums[n - 1];
+    int low = 1, high = n - 2;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] != nums[mid - 1] && nums[mid] != nums[mid + 1]) return nums[mid];
+        if ((nums[mid] == nums[mid - 1] && ((mid - 1) % 2 == 0)) || (nums[mid] == nums[mid + 1] && ((mid - 1) % 2 == 1))) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     // 1
@@ -438,6 +460,10 @@ int main() {
 
     // 11
     cout << "Kth Rotation: " << findKRotation(nums) << endl; // ans = 0
+
+    // 12
+    vector<int> arr = {1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6};
+    cout << singleNonDuplicate(arr) << endl; // ans = 6
 
     return 0;
 }
