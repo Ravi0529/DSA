@@ -360,6 +360,34 @@ int findMin(vector<int>& nums) {
     return ans;
 }
 
+// 11 ---> Find Kth rotation in the rotated array
+// Time complexity: O(logn)
+// Space complexity: O(1)
+// same as 10, just return the index of the minimum element
+int findKRotation(vector<int> &arr) {
+    int low = 0, high = arr.size() - 1;
+    int ans = INT_MAX;
+    int index = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[low] <= arr[mid]) {
+            if (arr[low] < ans) {
+                ans = arr[low];
+                index = low;
+            }
+            low = mid + 1;
+        }
+        else {
+            if (arr[mid] < ans) {
+                ans = arr[mid];
+                index = mid;
+            }
+            high = mid - 1;
+        }
+    }
+    return index;
+}
+
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     // 1
@@ -407,6 +435,9 @@ int main() {
 
     // 10
     cout << "Minimum: " << findMin(nums) << endl; // ans = 1
+
+    // 11
+    cout << "Kth Rotation: " << findKRotation(nums) << endl; // ans = 0
 
     return 0;
 }
