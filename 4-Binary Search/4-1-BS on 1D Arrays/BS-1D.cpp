@@ -410,6 +410,29 @@ int singleNonDuplicate(vector<int>& nums) {
     return -1;
 }
 
+// 13 ---> Find Peak element
+// Time complexity: O(logn)
+// Space complexity: O(1)
+int findPeakElement(vector<int>& nums) {
+    int n = nums.size();
+    int low = 1, high = n - 2;
+    int index = -1;
+    if (n == 1) return 0;
+    if (nums[0] > nums[1]) return 0;
+    if (nums[n - 1] > nums[n - 2]) return n - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] > nums[mid - 1] && nums[mid] > nums[mid + 1]) return mid;
+        if (nums[mid] > nums[mid - 1] && nums[mid] < nums[mid + 1]) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return index;
+}
+
 int main() {
     vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     // 1
@@ -464,6 +487,9 @@ int main() {
     // 12
     vector<int> arr = {1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6};
     cout << singleNonDuplicate(arr) << endl; // ans = 6
+
+    // 13
+    cout << "Peak Element: " << findPeakElement(nums) << endl; // ans = 5
 
     return 0;
 }
