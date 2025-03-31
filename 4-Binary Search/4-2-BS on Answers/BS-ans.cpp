@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <climits>
 using namespace std;
 
 // 1.1 ---> Find the square root of a number
@@ -61,6 +62,42 @@ int nthRoot(int n, int m) {
     return -1;
 }
 
+// 3 ---> Koko Eating Bananas
+// Time complexity: O(nlogm)
+// Space complexity: O(1)
+int findMax(vector<int>& piles) {
+    int max_i = INT_MIN;
+    int n = piles.size();
+    for (int i = 0; i < n; i++) {
+        max_i = max(max_i, piles[i]);
+    }
+    return max_i;
+}
+
+long long calculateTotalHours(vector<int>& piles, int hours) {
+    long long totalH = 0;
+    int n = piles.size();
+    for (int i = 0; i < n; i++) {
+        totalH += ceil((double)piles[i] / (double)hours);
+    }
+    return totalH;
+}
+
+int minEatingSpeed(vector<int>& piles, int h) {
+    int low = 1, high = findMax(piles);
+    while(low <= high) {
+        int mid = low + (high - low) / 2;
+        int totalH = calculateTotalHours(piles, mid);
+        if (totalH <= h) {
+            high = mid - 1;
+        }
+        else {
+            low = mid + 1;
+        }
+    }
+    return low;
+}
+
 int main() {
     int n;
     cout << "Enter a number: ";
@@ -82,6 +119,11 @@ int main() {
     ans = nthRoot(n, m);
     if (ans == -1) cout << "No such root exists" << endl;
     else cout << n << "th root of " << m << " is: " << ans << endl;
+
+    // 3
+    vector<int> piles = {3, 6, 7, 11};
+    int h = 8;
+    cout << "Minimum eating speed: " << minEatingSpeed(piles, h) << endl;
 
     return 0;
 }
