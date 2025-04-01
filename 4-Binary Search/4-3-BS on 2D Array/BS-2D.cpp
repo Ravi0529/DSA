@@ -4,7 +4,7 @@
 using namespace std;
 
 // 1 ---> Row with max 1's in 2-D array
-// Time complexity: O(nlogn)
+// Time complexity: O(nlogm)
 // Space complexity: O(1)
 int firstOccurance(vector<int> &arr, int target) {
     int low = 0, high = arr.size() - 1;
