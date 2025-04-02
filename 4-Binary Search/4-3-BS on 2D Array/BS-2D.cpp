@@ -56,6 +56,28 @@ bool searchMatrix(vector<vector<int>>& matrix, int target) {
     return false;
 }
 
+// 3.1 ---> Search a 2-D Matrix II
+// Time complexity: O(nlogm)
+// Space complexity: O(1)
+int search(vector<int>& arr, int target) {
+    int low = 0, high = arr.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) return mid;
+        else if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+
+bool searchMatrix1(vector<vector<int>>& matrix, int target) {
+    int n = matrix.size();
+    for (int i = 0; i < n; i++) {
+        if (search(matrix[i], target) != -1) return true;
+    }
+    return false;
+}
+
 int main() {
     // 1
     vector<vector<int>> arr = {
@@ -75,4 +97,14 @@ int main() {
     };
     cout << searchMatrix(matrix, 3) << endl; // true
     cout << searchMatrix(matrix, 100) << endl; // false
+
+    // 3.1
+    vector<vector<int>> matrix1 = {
+        {1, 4, 7, 11},
+        {2, 5, 8, 12},
+        {3, 6, 9, 16},
+        {10, 13, 14, 17}
+    };
+    cout << searchMatrix1(matrix1, 5) << endl; // true
+    cout << searchMatrix1(matrix1, 20) << endl; // false
 }
