@@ -78,6 +78,22 @@ bool searchMatrix1(vector<vector<int>>& matrix, int target) {
     return false;
 }
 
+// 3.2 ---> Search a 2-D Matrix II (Optimized)
+// Time complexity: O(n+m)
+// Space complexity: O(1)
+// Something new, try dry run for better understanding
+bool searchMatrix2(vector<vector<int>>& matrix, int target) {
+    int n = matrix.size();
+    int m = matrix[0].size();
+    int row = 0, col = m - 1;
+    while (row < n && col >= 0) {
+        if (matrix[row][col] == target) return true;
+        else if (matrix[row][col] < target) row++;
+        else col--; 
+    }
+    return false;
+}
+
 int main() {
     // 1
     vector<vector<int>> arr = {
@@ -107,4 +123,14 @@ int main() {
     };
     cout << searchMatrix1(matrix1, 5) << endl; // true
     cout << searchMatrix1(matrix1, 20) << endl; // false
+
+    // 3.2
+    vector<vector<int>> matrix2 = {
+        {1, 4, 7, 11},
+        {2, 5, 8, 12},
+        {3, 6, 9, 16},
+        {10, 13, 14, 17}
+    };
+    cout << searchMatrix2(matrix2, 5) << endl; // true
+    cout << searchMatrix2(matrix2, 20) << endl; // false
 }
