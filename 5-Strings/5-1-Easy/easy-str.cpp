@@ -22,7 +22,8 @@ string removeOuterParentheses(string s) {
 // Space complexity: O(1)
 string largestOddNumber(string num) {
     for (int i = num.length(); i >= 0; i--) {
-        if ((int)num[i] % 2 != 0) return num.substr(0, i + 1);
+        // if ((int)num[i] % 2 != 0) return num.substr(0, i + 1); // also works
+        if ((num[i] - '0') % 2 != 0) return num.substr(0, i + 1); // better way
     }
     return "";
 }
