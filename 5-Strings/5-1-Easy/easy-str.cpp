@@ -28,9 +28,9 @@ string largestOddNumber(string num) {
     return "";
 }
 
-// 3 ---> Reverse words in the string
+// 3 ---> Reverse words in the string // can we optimize it more?
 // Time complexity: O(n)
-// Space complexity: O(1)
+// Space complexity: O(n)
 string reverseWords(string s) {
     string temp = "", ans = "";
     int left = 0, right = s.length() - 1;
@@ -43,15 +43,17 @@ string reverseWords(string s) {
         if (ch != ' ') {
             temp += ch;
         }
-        else if (ch == ' ') {
-            if (ans != "") ans = temp + " " + ans;
+        else if (!temp.empty()) { // it will not take the extra spaces between the words
+        // else if (ch == ' ') {
+            if (!ans.empty()) ans = temp + " " + ans;
+            // if (ans != "") ans = temp + " " + ans;
             else ans = temp;
             temp = "";
         }
         left++;
     }
-    if (temp != "") {
-        if (ans != "") ans = temp + " " + ans;
+    if (!temp.empty()) {
+        if (!ans.empty()) ans = temp + " " + ans;
         else ans = temp;
     }
     return ans;
