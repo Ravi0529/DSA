@@ -28,6 +28,35 @@ string largestOddNumber(string num) {
     return "";
 }
 
+// 3 ---> Reverse words in the string
+// Time complexity: O(n)
+// Space complexity: O(1)
+string reverseWords(string s) {
+    string temp = "", ans = "";
+    int left = 0, right = s.length() - 1;
+
+    while (left <= right && s[left] == ' ') left++;
+    while (right >= left && s[right] == ' ') right--;
+
+    while (left <= right) {
+        char ch = s[left];
+        if (ch != ' ') {
+            temp += ch;
+        }
+        else if (ch == ' ') {
+            if (ans != "") ans = temp + " " + ans;
+            else ans = temp;
+            temp = "";
+        }
+        left++;
+    }
+    if (temp != "") {
+        if (ans != "") ans = temp + " " + ans;
+        else ans = temp;
+    }
+    return ans;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -36,6 +65,10 @@ int main() {
     // 2
     string num = "52";
     cout << largestOddNumber(num) << endl; // 5
+
+    // 3
+    string str = "  Pizza    Love  I   ";
+    cout << reverseWords(str) << endl; // "I Love Pizza"
 
     return 0;
 }
