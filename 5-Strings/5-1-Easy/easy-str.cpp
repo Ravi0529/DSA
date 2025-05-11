@@ -59,6 +59,22 @@ string reverseWords(string s) {
     return ans;
 }
 
+// 4 ---> Longest common prefix
+string longestCommonPrefix(vector<string>& strs) {
+    if (strs.empty()) return "";
+
+    for (int i = 0; i < strs[0].size(); ++i) {
+        char ch = strs[0][i];
+        for (int j = 1; j < strs.size(); ++j) {
+            if (i >= strs[j].size() || strs[j][i] != ch) {
+                return strs[0].substr(0, i);
+            }
+        }
+    }
+
+    return strs[0];
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -71,6 +87,10 @@ int main() {
     // 3
     string str = "  Pizza    Love  I   ";
     cout << reverseWords(str) << endl; // "I Love Pizza"
+
+    // 4
+    vector<string> strs = {"flower","flow","flight"};
+    cout << longestCommonPrefix(strs) << endl; // "fl"
 
     return 0;
 }
