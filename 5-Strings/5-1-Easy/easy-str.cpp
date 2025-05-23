@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <unordered_map>
 using namespace std;
 
 // 1 ---> Remove Outer Parentheses // can we optimize it more?
@@ -77,6 +78,29 @@ string longestCommonPrefix(vector<string>& strs) {
     return strs[0];
 }
 
+// 5 ---> Isomorphic Strings
+// Time complexity: O(n)
+// Space complexity: O(1)
+bool isIsomorphic(string s, string t) {
+    if (s.length() != t.length()) return false;
+
+    unordered_map<char, char> m1, m2;
+
+    for (int i = 0; i < s.length(); i++) {
+        if (m1.find(s[i]) != m1.end()) {
+            if (m1[s[i]] != t[i]) return false;
+        }
+        else if (m2.find(t[i]) != m2.end()) {
+            if (m2[t[i]] != s[i]) return false;
+        }
+        else {
+            m1[s[i]] = t[i];
+            m2[t[i]] = s[i];
+        }
+    }
+    return true;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -93,6 +117,10 @@ int main() {
     // 4
     vector<string> strs = {"flower", "flow", "flight"};
     cout << longestCommonPrefix(strs) << endl; // "fl"
+
+    // 5
+    string s1 = "egg", t1 = "add";
+    cout << isIsomorphic(s1, t1) << endl; // true
 
     return 0;
 }
