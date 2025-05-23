@@ -3,7 +3,7 @@
 #include <string>
 using namespace std;
 
-// 1 ---> Remove Outer Parentheses
+// 1 ---> Remove Outer Parentheses // can we optimize it more?
 // Time complexity: O(n)
 // Space complexity: O(n)
 string removeOuterParentheses(string s) {
@@ -44,7 +44,7 @@ string reverseWords(string s) {
             temp += ch;
         }
         else if (!temp.empty()) { // it will not take the extra spaces between the words
-        // else if (ch == ' ') {
+        // else if (ch != ' ') {
             if (!ans.empty()) ans = temp + " " + ans;
             // if (ans != "") ans = temp + " " + ans;
             else ans = temp;
@@ -60,6 +60,8 @@ string reverseWords(string s) {
 }
 
 // 4 ---> Longest common prefix
+// Time complexity: O(n * m) where n is the number of strings and m is the length of the shortest string
+// Space complexity: O(1)
 string longestCommonPrefix(vector<string>& strs) {
     if (strs.empty()) return "";
 
@@ -89,7 +91,7 @@ int main() {
     cout << reverseWords(str) << endl; // "I Love Pizza"
 
     // 4
-    vector<string> strs = {"flower","flow","flight"};
+    vector<string> strs = {"flower", "flow", "flight"};
     cout << longestCommonPrefix(strs) << endl; // "fl"
 
     return 0;
