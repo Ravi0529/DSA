@@ -101,6 +101,16 @@ bool isIsomorphic(string s, string t) {
     return true;
 }
 
+// 6 ---> Rotate String
+// Time complexity: O(n)
+// Space complexity: O(n)
+bool rotateString(string s, string goal) {
+    if (s.length() != goal.length()) return false;
+
+    string temp = s + s;
+    return temp.find(goal) != string::npos;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -121,6 +131,10 @@ int main() {
     // 5
     string s1 = "egg", t1 = "add";
     cout << isIsomorphic(s1, t1) << endl; // true
+
+    // 6
+    string s2 = "abcde", goal = "cdeab";
+    cout << rotateString(s2, goal) << endl; // true
 
     return 0;
 }
