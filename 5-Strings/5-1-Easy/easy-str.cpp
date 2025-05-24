@@ -111,6 +111,24 @@ bool rotateString(string s, string goal) {
     return temp.find(goal) != string::npos;
 }
 
+// 7 ---> Valid Anagram
+// Time complexity: O(n)
+// Space complexity: O(1)
+bool isAnagram(string s, string t) {
+    if (s.length() != t.length()) return false;
+
+    vector<int> freq(26, 0);
+    for (int i = 0; i < s.length(); i++) {
+        freq[s[i] - 'a']++;
+        freq[t[i] - 'a']--;
+    }
+
+    for (int count: freq) {
+        if (count != 0) return false;
+    }
+    return true;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -135,6 +153,10 @@ int main() {
     // 6
     string s2 = "abcde", goal = "cdeab";
     cout << rotateString(s2, goal) << endl; // true
+
+    // 7
+    string s3 = "anagram", t2 = "nagaram";
+    cout << isAnagram(s3, t2) << endl; // true
 
     return 0;
 }
