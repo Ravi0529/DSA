@@ -117,9 +117,9 @@ bool rotateString(string s, string goal) {
 bool isAnagram(string s, string t) {
     if (s.length() != t.length()) return false;
 
-    vector<int> freq(26, 0);
+    vector<int> freq(26, 0); // array of size 26 initialized to 0
     for (int i = 0; i < s.length(); i++) {
-        freq[s[i] - 'a']++;
+        freq[s[i] - 'a']++; // explain this again, not clear
         freq[t[i] - 'a']--;
     }
 
