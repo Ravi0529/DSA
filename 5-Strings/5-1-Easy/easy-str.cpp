@@ -129,6 +129,25 @@ bool isAnagram(string s, string t) {
     return true;
 }
 
+// 8 ---> Maximum Nested Parentheses Depth
+// Time complexity: O(n)
+// Space complexity: O(1)
+int maxDepth(string s) {
+    int depth = 0;
+    int maxDepth = 0;
+
+    for (char ch: s) {
+        if (ch == '(') {
+            depth++;
+            maxDepth = max(maxDepth, depth);
+        }
+        else if (ch == ')') {
+            depth--;
+        }
+    }
+    return maxDepth;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -157,6 +176,10 @@ int main() {
     // 7
     string s3 = "anagram", t2 = "nagaram";
     cout << isAnagram(s3, t2) << endl; // true
+
+    // 8
+    string s4 = "(1+(2*3)+((8)/4))+1";
+    cout << maxDepth(s4) << endl; // 3
 
     return 0;
 }
