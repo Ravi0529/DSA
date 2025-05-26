@@ -42,11 +42,29 @@ vector<int> plusOne(vector<int>& arr) {
     return arr;
 }
 
+// Problem Number - 3024
+// Type of Triangle
+// Time complexity: O(1)
+// Space complexity: O(1)
+string triangleType(vector<int>& nums) {
+    int a = nums[0], b = nums[1], c = nums[2];
+    if (a + b <= c || b + c <= a || a + c <= b) return "none";
+
+    if (a == b && b == c) return "equilateral";
+    if (a == b || b == c || c == a) return "isosceles";
+    else return "scalene";
+}
+
 int main() {
+    // Plus One
     vector<int> arr = {9,9,9};
     vector<int> ans = plusOne(arr);
     for (auto iter: ans) {
         cout << iter << " ";
     }
     return 0;
+
+    // Type of Triangle
+    vector<int> nums = {3, 4, 5};
+    cout << triangleType(nums) << endl; // scalene
 }
