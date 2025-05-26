@@ -148,6 +148,57 @@ int maxDepth(string s) {
     return maxDepth;
 }
 
+// 9.1 ---> Roman to Integer
+// Time complexity: O(n)
+// Space complexity: O(1)
+// This is bit slower than the optimized version because of the unordered_map (same time complexity but slower)
+int romanToInt(string s) {
+    unordered_map<char, int> roman = {
+        {'I', 1}, {'V', 5}, {'X', 10}, {'L', 50},
+        {'C', 100}, {'D', 500}, {'M', 1000}
+    };
+    int total = 0;
+    int prev = 0;
+
+    for (int i = s.size() - 1; i >= 0; i++) {
+        int curr = roman[s[i]];
+        if (curr < prev) total -= curr;
+        else total += curr;
+        prev = curr;
+    }
+    return total;
+}
+
+// 9.2 ---> Optimized Roman to Integer
+// Time complexity: O(n)
+// Space complexity: O(1)
+// Comparatively faster than the previous version because of the switch case
+int romanCharToInt(char c) {
+    switch (c) {
+        case 'I': return 1;
+        case 'V': return 5;
+        case 'X': return 10;
+        case 'L': return 50;
+        case 'C': return 100;
+        case 'D': return 500;
+        case 'M': return 1000;
+        default: return 0;
+    }
+}
+
+int romanToInt(string s) {
+    int total = 0;
+    int prev = 0;
+
+    for (int i = s.size() - 1; i >= 0; i--) {
+        int curr = romanCharToInt(s[i]);
+        if (curr < prev) total -= curr;
+        else total += curr;
+        prev = curr;
+    }
+    return total;
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -180,6 +231,10 @@ int main() {
     // 8
     string s4 = "(1+(2*3)+((8)/4))+1";
     cout << maxDepth(s4) << endl; // 3
+
+    // 9.1 and 9.2
+    string roman = "MCMXCIV";
+    cout << romanToInt(roman) << endl; // 1994
 
     return 0;
 }
