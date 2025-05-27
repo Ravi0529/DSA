@@ -55,6 +55,23 @@ string triangleType(vector<int>& nums) {
     else return "scalene";
 }
 
+// Problem Number - 1550
+// Three Consecutive Odds
+// Time complexity: O(n)
+// Space complexity: O(1)
+bool threeConsecutiveOdds(vector<int>& arr) {
+    int count = 0;
+    for (int num : arr) {
+        if (num % 2 != 0) {
+            count++;
+            if (count == 3) return true;
+        } else {
+            count = 0;
+        }
+    }
+    return false;
+}
+
 int main() {
     // Plus One
     vector<int> arr = {9,9,9};
@@ -67,4 +84,8 @@ int main() {
     // Type of Triangle
     vector<int> nums = {3, 4, 5};
     cout << triangleType(nums) << endl; // scalene
+
+    // Three Consecutive Odds
+    vector<int> arr2 = {1, 2, 3, 4, 5};
+    cout << (threeConsecutiveOdds(arr2) ? "true" : "false") << endl; // true
 }
