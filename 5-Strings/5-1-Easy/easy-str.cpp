@@ -199,6 +199,33 @@ int romanToInt(string s) {
     return total;
 }
 
+// 10 ---> String to Integer (atoi)
+// Time complexity: O(n)
+// Space complexity: O(1)
+int myAtoi(string s) {
+    int i = 0, n = s.length();
+
+    while (i < n && s[i] == ' ') {
+        i++;
+    }
+
+    int sign = 1;
+    if (i < n && (s[i] == '+' || s[i] == '-')) {
+        if (s[i] == '-') sign = -1;
+        i++;
+    }
+
+    long result = 0;
+    while (i < n && isdigit(s[i])) {
+        int digit = s[i] - '0';
+        result = result * 10 + digit;
+        if (sign * result <= INT_MIN) return INT_MIN;
+        if (sign * result >= INT_MAX) return INT_MAX;
+        i++;
+    }
+    return static_cast<int>(sign * result); // C++ type conversion operator that safely converts one type to another at compile-time
+}
+
 int main() {
     // 1
     string s = "(()())(())";
@@ -235,6 +262,10 @@ int main() {
     // 9.1 and 9.2
     string roman = "MCMXCIV";
     cout << romanToInt(roman) << endl; // 1994
+
+    // 10
+    string strNum = "   -42bq";
+    cout << myAtoi(strNum) << endl; // -42
 
     return 0;
 }
