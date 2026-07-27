@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "mJMtmtyf5TH5Guwz_7wZy",
+      "type": "text",
+      "x": 280.37017822265625,
+      "y": 116.16667175292969,
+      "width": 599.2595825195312,
+      "height": 250,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a9",
+      "roundness": null,
+      "seed": 1774570002,
+      "version": 519,
+      "versionNonce": 1068005842,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1785176072984,
+      "link": null,
+      "locked": false,
+      "text": "Questions (DSA)\n- Linear search\n- Binary search\n- Two crystal balls problem (3 solns --> (n, n, sqrt(n)))\n- Bubble sort\n- Basic queue code using SLL\n- Basic stack code using SLL\n    (with understanding the TC and SC of LL, stack & queue)\n- Path finder using recusion\n- Quick sort",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Questions (DSA)\n- Linear search\n- Binary search\n- Two crystal balls problem (3 solns --> (n, n, sqrt(n)))\n- Bubble sort\n- Basic queue code using SLL\n- Basic stack code using SLL\n    (with understanding the TC and SC of LL, stack & queue)\n- Path finder using recusion\n- Quick sort",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
