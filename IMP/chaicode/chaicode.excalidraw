@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "JSdliU2O3tHmLfHpnFvmE",
+      "type": "text",
+      "x": 278,
+      "y": 160,
+      "width": 1041.7991943359375,
+      "height": 50,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 409516524,
+      "version": 93,
+      "versionNonce": 943093612,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1785254069234,
+      "link": null,
+      "locked": false,
+      "text": "Two Pointers\n    - Two sum II (input array is sorted) (https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Two Pointers\n    - Two sum II (input array is sorted) (https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
