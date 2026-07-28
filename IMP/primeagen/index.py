@@ -66,6 +66,33 @@ def bubbleSort(arr: list[int]) -> None:
             break
 
 
+def partition(arr: list[int], low: int, high: int) -> int:
+    pivot: int = arr[low]
+
+    i: int = low
+    j: int = high
+
+    while i < j:
+        while arr[i] <= pivot and i <= high - 1:
+            i += 1
+        while arr[j] > pivot and i >= low + 1:
+            j -= 1
+
+        if i < j:
+            arr[i], arr[j] = arr[j], arr[i]
+
+    arr[low], arr[j] = arr[j], arr[low]
+    return j
+
+
+def quickSort(arr: list[int], low: int, high: int) -> None:
+    if low < high:
+        pIndex: int = partition(arr, low, high)
+
+        quickSort(arr, low, pIndex - 1)
+        quickSort(arr, pIndex + 1, high)
+
+
 def main():
     # LINEAR SEARCH
     ls: list[int] = [1, 5, 7, 4, 8]
@@ -96,6 +123,11 @@ def main():
     bsort: list[int] = [5, 4, 3, 2, 1]
     bubbleSort(bsort)
     print(bsort)
+
+    # QUICK SORT
+    qsort: list[int] = [5, 4, 3, 2, 1]
+    quickSort(qsort)
+    print(qsort)
 
 
 main()

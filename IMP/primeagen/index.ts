@@ -70,6 +70,39 @@ function bubbleSort(arr: number[]): void {
   }
 }
 
+// QUICK SORT
+function partition(arr: number[], low: number, high: number): number {
+  const pivot: number = arr[low];
+
+  let i = low;
+  let j = high;
+
+  while (i < j) {
+    while (arr[i] <= pivot && i <= high - 1) {
+      i++;
+    }
+    while (arr[j] > pivot && j >= low + 1) {
+      j--;
+    }
+
+    if (i < j) {
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+
+  [arr[low], arr[j]] = [arr[j], arr[low]];
+  return j;
+}
+
+function quickSort(arr: number[], low: number, high: number): void {
+  if (low < high) {
+    let pIndex: number = partition(arr, low, high);
+
+    quickSort(arr, low, pIndex - 1);
+    quickSort(arr, pIndex + 1, high);
+  }
+}
+
 function main() {
   // LINEAR SEARCH
   const ls: number[] = [3, 6, 2, 5, 7];
@@ -97,9 +130,15 @@ function main() {
   console.log(ballBreakingIndex);
 
   // BUBBLE SORT
-  const bsort = [5, 4, 3, 2, 1];
+  const bsort: number[] = [5, 4, 3, 2, 1];
   bubbleSort(bsort);
   console.log(bsort);
+
+  // QUICK SORT
+  const qsort: number[] = [5, 4, 3, 2, 1];
+  const n: number = qsort.length;
+  quickSort(qsort, 0, n - 1);
+  console.log(qsort);
 }
 
 main();
