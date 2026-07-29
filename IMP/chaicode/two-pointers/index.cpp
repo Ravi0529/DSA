@@ -62,6 +62,59 @@ vector<int> twoSum2Optimal(vector<int>& arr, int target) {
     return {-1, -1};
 }
 
+// VALID PALINDROME (string - removing all non-alphanumeric chars)
+// BRUTE FORCE APPROACH? --> remove all non-alphanumeric chars, rev the string and check both the strings are identical or not --> O(n) both time and "SPACE"
+// OPTIMAL APPROACH? --> Two pointers --> O(n) time and O(1) "SPACE"
+
+// using 2 pointers --> still O(n) space
+bool isValidPalindrome0(string str) {
+    string newS;
+
+    for (char c : str) {
+        if (isalpha(c)) {
+            newS += tolower(c);
+        } else if (isdigit(c)) {
+            newS += c;
+        }
+    }
+
+    int left = 0;
+    int right = newS.size() - 1;
+    while (left < right) {
+        if (newS[left] != newS[right]) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+
+    return true;
+}
+
+// using 2 pointers --> O(1) space
+bool isValidPalindrome(string str) {
+    int left = 0;
+    int right = str.size() - 1;
+
+    while (left < right) {
+        while (left < right && !isalnum(str[left])) {
+            left++;
+        }
+
+        while (left < right && !isalnum(str[right])) {
+            right--;
+        }
+
+        if (tolower(str[left]) != tolower(str[right])) {
+            return false;
+        }
+
+        left++;
+        right--;
+    }
+    return true;
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -80,4 +133,9 @@ int main() {
         cout << twoSum2arr[i] << " ";
     }
     cout << endl;
+
+    // VALID PALINDROME
+    string palindromeStr = "My name is Ravi, my roll no. is 5";
+    bool palindromeResult = isValidPalindrome(palindromeStr);
+    cout << palindromeResult << endl;
 }

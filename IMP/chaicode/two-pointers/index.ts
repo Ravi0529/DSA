@@ -58,6 +58,55 @@ function twoSum2Optimal(arr: number[], target: number): number[] {
   return [-1, -1];
 }
 
+// VALID PALINDROME (string - removing all non-alphanumeric chars)
+// BRUTE FORCE APPROACH? --> remove all non-alphanumeric chars, rev the string and check both the strings are identical or not --> O(n) both time and "SPACE"
+// OPTIMAL APPROACH? --> Two pointers --> O(n) time and O(1) "SPACE"
+
+// using 2 pointers --> still O(n) space
+function isValidPalindrome0(str: string): boolean {
+  let newS: string = "";
+
+  for (const c of str) {
+    if (/[a-zA-Z]/.test(c)) {
+      newS += str.toLowerCase();
+    } else if (/[0-9]/.test(c)) {
+      newS += str;
+    }
+  }
+
+  let left: number = 0;
+  let right: number = str.length - 1;
+  while (left < right) {
+    if (newS[left] != newS[right]) {
+      return false;
+    }
+    left++;
+    right--;
+  }
+  return true;
+}
+
+// using 2 pointers --> O(1) space
+function isValidPalindrome(str: string): boolean {
+  let left: number = 0;
+  let right: number = str.length - 1;
+
+  while (left < right) {
+    while (left < right && !/[a-zA-Z0-9]/.test(str[left])) {
+      left++;
+    }
+    while (left < right && !/[a-zA-Z0-9]/.test(str[right])) {
+      right--;
+    }
+    if (str[left].toLowerCase() != str[right].toLowerCase()) {
+      return false;
+    }
+    left++;
+    right--;
+  }
+  return true;
+}
+
 function main() {
   // TWO SUM 1 (Array is not sorted)
   const twoSum1arr: number[] = [6, 4, 67, 34, 23, 12];
@@ -70,6 +119,11 @@ function main() {
   const target2: number = 40;
   const twoSum2Index: number[] = twoSum2Optimal(twoSum2arr, target2);
   console.log(twoSum2Index);
+
+  // VALID PALINDROME
+  const palindromeStr: string = "My name is Ravi, my roll no. is 5";
+  const palindromeResult = isValidPalindrome(palindromeStr);
+  console.log(palindromeResult);
 }
 
 main();

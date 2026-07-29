@@ -49,6 +49,56 @@ def twoSum2Optimal(arr: list[int], target: int) -> list[int]:
     return [-1, -1]
 
 
+# VALID PALINDROME (string - removing all non-alphanumeric chars)
+# BRUTE FORCE APPROACH? --> remove all non-alphanumeric chars, rev the string and check both the strings are identical or not --> O(n) both time and "SPACE"
+# OPTIMAL APPROACH? --> Two pointers --> O(n) time and O(1) "SPACE"
+
+
+# using 2 pointers --> still O(n) space
+def isValidPalindrome0(str: str) -> bool:
+    chars = []
+
+    for ch in str:
+        if ch.isalpha():
+            chars.append(ch.lower())
+        elif ch.isdigit():
+            chars.append(ch)
+
+    newS = "".join(chars)
+
+    left: int = 0
+    right: int = len(str) - 1
+
+    while left < right:
+        if newS[left] != newS[right]:
+            return False
+        left += 1
+        right -= 1
+
+    return True
+
+
+# using 2 pointers --> O(1) space
+def isValidPalindrome(str: str) -> bool:
+    left: int = 0
+    right: int = len(str) - 1
+
+    while left < right:
+        while left < right and not str[left].isalnum():
+            left += 1
+
+        while left < right and not str[right].isalnum():
+            right -= 1
+
+        if str[left].lower() != str[right].lower():
+            return False
+
+        left += 1
+        right += 1
+
+    return True
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -61,6 +111,11 @@ def main():
     target2: int = 4
     twoSum2Index: list[int] = twoSum2Optimal(twoSum2arr, target2)
     print(twoSum2Index)
+
+    # VALID PALINDROME
+    palindromeStr: str = "My name is Ravi, my roll no. is 5"
+    palindromeResult: bool = isValidPalindrome(palindromeStr)
+    print(palindromeResult)
 
 
 main()
