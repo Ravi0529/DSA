@@ -171,6 +171,82 @@ function threeSum(arr: number[]): number[][] {
   return result;
 }
 
+function maxArea0(arr: number[]): number {
+  let max: number = 0;
+  const n: number = arr.length;
+
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = i + 1; j < n; j++) {
+      let area: number = (j - i) * Math.min(arr[i], arr[j]);
+
+      if (area > max) {
+        max = area;
+      }
+    }
+  }
+
+  return max;
+}
+
+function maxArea(arr: number[]): number {
+  let maxNo: number = 0;
+  let left: number = 0;
+  let right: number = arr.length - 1;
+
+  while (left < right) {
+    let area: number = (right - left) * Math.min(arr[left], arr[right]);
+    maxNo = Math.max(area, maxNo);
+
+    if (arr[left] <= arr[right]) {
+      left++;
+    } else {
+      right--;
+    }
+  }
+
+  return maxNo;
+}
+
+// VALID TRIANGLE NUMBER (brute force) --> O(n^3)
+function triangleNumber0(arr: number[]): number {
+  let count: number = 0;
+  const n: number = arr.length;
+
+  for (let i = 0; i < n - 2; i++) {
+    for (let j = i + 1; j < n - 1; j++) {
+      for (let k = j + 1; k < n; k++) {
+        if (arr[i] + arr[j] < arr[k]) {
+          count++;
+        }
+      }
+    }
+  }
+
+  return count;
+}
+
+// VALID TRIANGLE NUMBER (optimal) --> O(n^2)
+function triangleNumber(arr: number[]): number {
+  arr.sort((a: number, b: number) => a - b);
+  let count: number = 0;
+
+  for (let k = arr.length - 1; k > 1; k++) {
+    let left: number = 0;
+    let right: number = k - 1;
+
+    while (left < right) {
+      if (arr[left] + arr[right] > arr[k]) {
+        count += right - left;
+        right--;
+      } else {
+        left++;
+      }
+    }
+  }
+
+  return count;
+}
+
 function main() {
   // TWO SUM 1 (Array is not sorted)
   const twoSum1arr: number[] = [6, 4, 67, 34, 23, 12];
@@ -193,6 +269,16 @@ function main() {
   const threeSumArr: number[] = [-1, 0, 1, 2, -1, -4];
   const sum0Result: number[][] = threeSum(threeSumArr);
   console.log(sum0Result);
+
+  // CONTAINER WITH MOST WATER
+  const height: number[] = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+  const maxAreaResult: number = maxArea(height);
+  console.log(maxAreaResult);
+
+  // VALID TRIANGLE NUMBER
+  const triangle: number[] = [2, 2, 3, 4];
+  const validTriangles: number = triangleNumber(triangle);
+  console.log(validTriangles);
 }
 
 main();

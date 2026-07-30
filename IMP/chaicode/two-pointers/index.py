@@ -146,6 +146,68 @@ def threeSum(arr: list[int]) -> list[list[int]]:
     return result
 
 
+# CONTAINER WITH MOST WATER (brute force) --> O(n^2)
+def maxArea0(arr: list[int]) -> int:
+    max: int = 0
+    n: int = len(arr)
+    for i in range(n - 1):
+        for j in range(i + 1, n):
+            area: int = (j - 1) * min(arr[i], arr[j])
+            if area > max:
+                max = area
+    return max
+
+
+# CONTAINER WITH MOST WATER (optimal) --> O(n)
+def maxArea(arr: list[int]) -> int:
+    maxResult: int = 0
+    left: int = 0
+    right: int = len(arr) - 1
+
+    while left < right:
+        area: int = (right - left) * min(arr[left], arr[right])
+        maxResult = max(area, maxResult)
+
+        if arr[left] <= arr[right]:
+            left += 1
+        else:
+            right -= 1
+    return maxResult
+
+
+# VALID TRIANGLE NUMBER (brute force) --> O(n^3)
+def triangleNumber0(arr: list[int]) -> int:
+    n: int = len(arr)
+    count: int = 0
+
+    for i in range(n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if arr[i] + arr[j] > arr[k]:
+                    count += 1
+    return count
+
+
+# VALID TRIANGLE NUMBER (optimal) --> O(n^2)
+def triangleNumber(arr: list[int]) -> int:
+    sorted(arr)
+    n: int = len(arr)
+    count: int = 0
+
+    for k in range(n - 1, 1, -1):
+        left: int = 0
+        right: int = k - 1
+
+        while left < right:
+            if arr[left] + arr[right] > arr[k]:
+                count += right - left
+                right -= 1
+            else:
+                left += 1
+
+    return count
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -168,6 +230,16 @@ def main():
     threeSumArr: list[int] = [-1, 0, 1, 2, -1, -4]
     sum0Result: list[list[int]] = threeSum(threeSumArr)
     print(sum0Result)
+
+    # CONTAINER WITH MOST WATER
+    height: list[int] = [1, 8, 6, 2, 5, 4, 8, 3, 7]
+    maxAreaResult: int = maxArea(height)
+    print(maxAreaResult)
+
+    # VALID TRIANGE NUMBER
+    triange: list[int] = [2, 2, 3, 4]
+    validTriangles: int = triangleNumber(triange)
+    print(validTriangles)
 
 
 main()

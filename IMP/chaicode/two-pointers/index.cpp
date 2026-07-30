@@ -175,6 +175,82 @@ vector<vector<int>> threeSum(vector<int> arr) {
     return result;
 }
 
+// CONTAINER WITH MOST WATER (brute force) --> O(n^2)
+int maxArea0(vector<int>& arr) {
+    int max = 0;
+    int n = arr.size();
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            int area = (j - i) * min(arr[i], arr[j]);
+
+            if (area > max) {
+                max = area;
+            }
+        }
+    }
+    return max;
+}
+
+// CONTAINER WITH MOST WATER (optimal) --> O(n)
+int maxArea(vector<int>& arr) {
+    int maxNo = 0;
+    int left = 0;
+    int right = arr.size() - 1;
+
+    while (left < right) {
+        int area = (right - left) * min(arr[left], arr[right]);
+        maxNo = max(maxNo, area);
+
+        if (arr[left] <= arr[right]) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    return maxNo;
+}
+
+// VALID TRIANGLE NUMBER (brute force) --> O(n^3)
+int triangleNumber(vector<int>& arr) {
+    int count = 0;
+    int n = arr.size();
+
+    for (int i = 0; i < n - 2; i++) {
+        for (int j = i + 1; j < n - 1; j++) {
+            for (int k = j + 1; k < n; k++) {
+                if (arr[i] + arr[j] > arr[k]) {
+                    count++;
+                }
+            }
+        }
+    }
+
+    return count;
+}
+
+// VALID TRIANGLE NUMBER (optimal) --> O(n^2)
+int triangleNumber(vector<int>& arr) {
+    sort(arr.begin(), arr.end());
+    int count = 0;
+
+    for (int k = arr.size() - 1; k > 1; k--) {
+        int left = 0;
+        int right = k - 1;
+
+        while (left < right) {
+            if (arr[left] + arr[right] > arr[k]) {
+                count += right - left;
+                right--;
+            } else {
+                left++;
+            }
+        }
+    }
+
+    return count;
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -210,4 +286,14 @@ int main() {
         }
         cout << "]" << endl;
     }
+
+    // CONTAINER WITH MOST WATER
+    vector<int> height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+    int maxAreaResult = maxArea(height);
+    cout << maxAreaResult << endl;
+
+    // VALID TRIANGLE NUMBER
+    vector<int> triangle = {2, 2, 3, 4};
+    int validTriangles = triangleNumber(triangle);
+    cout << validTriangles << endl;
 }
