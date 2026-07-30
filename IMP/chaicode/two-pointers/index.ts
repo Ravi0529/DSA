@@ -107,6 +107,70 @@ function isValidPalindrome(str: string): boolean {
   return true;
 }
 
+// 3SUM (brute force) --> O(n^3) time and O(n) space
+function threeSum0(arr: number[]): number[][] {
+  const uniqueTriplets = new Set<string>();
+  const result: number[][] = [];
+  const n: number = arr.length;
+
+  for (let i = 0; i < n - 2; i++) {
+    for (let j = i + 1; j < n - 1; j++) {
+      for (let k = j + 1; k < n; k++) {
+        if (arr[i] + arr[j] + arr[k] === 0) {
+          const triplet: number[] = [arr[i], arr[j], arr[k]].sort(
+            (a, b) => a - b,
+          );
+
+          const key: string = triplet.join(",");
+
+          if (!uniqueTriplets.has(key)) {
+            uniqueTriplets.add(key);
+            result.push(triplet);
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+// 3SUM (optimal) --> O(n^2) time and O(1) space
+function threeSum(arr: number[]): number[][] {
+  arr.sort((a: number, b: number) => a - b);
+  let result: number[][] = [];
+  const n: number = arr.length;
+
+  for (let i = 0; i < n - 2; i++) {
+    if (i > 0 && arr[i] === arr[i + 1]) {
+      continue;
+    }
+    let left: number = i + 1;
+    let right: number = n - 1;
+
+    while (left < right) {
+      const total: number = arr[i] + arr[left] + arr[right];
+
+      if (total === 0) {
+        result.push([arr[i], arr[left], arr[right]]);
+        left++;
+        right--;
+
+        while (left < right && arr[left] === arr[left - 1]) {
+          left++;
+        }
+        while (left < right && arr[right] === arr[right + 1]) {
+          right--;
+        }
+      } else if (total < 0) {
+        left++;
+      } else {
+        right--;
+      }
+    }
+  }
+  return result;
+}
+
 function main() {
   // TWO SUM 1 (Array is not sorted)
   const twoSum1arr: number[] = [6, 4, 67, 34, 23, 12];
@@ -124,6 +188,11 @@ function main() {
   const palindromeStr: string = "My name is Ravi, my roll no. is 5";
   const palindromeResult = isValidPalindrome(palindromeStr);
   console.log(palindromeResult);
+
+  // 3SUM
+  const threeSumArr: number[] = [-1, 0, 1, 2, -1, -4];
+  const sum0Result: number[][] = threeSum(threeSumArr);
+  console.log(sum0Result);
 }
 
 main();

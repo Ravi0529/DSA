@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <unordered_map>
+#include <set>
+#include <algorithm>
 using namespace std;
 
 // TWO SUM 1 (Array is not sorted) (brute force) --> O(n^2) (#1)
@@ -115,6 +117,64 @@ bool isValidPalindrome(string str) {
     return true;
 }
 
+// 3SUM (brute force) --> O(n^3) time and O(n) space
+vector<vector<int>> threeSum0(vector<int>& arr) {
+    set<vector<int>> uniqueTriplets;
+    int n = arr.size();
+    
+    for (int i = 0; i < n - 2; i++) {
+        for (int j = i + 1; j < n - 1; j++) {
+            for (int k = j + 1; k < n; k++) {
+                if (arr[i] + arr[j] + arr[k] == 0) {
+                    vector<int> triplet = {arr[i], arr[j], arr[k]};
+                    sort(triplet.begin(), triplet.end());
+
+                    uniqueTriplets.insert(triplet);
+                }
+            }
+        }
+        return vector<vector<int>>(uniqueTriplets.begin(), uniqueTriplets.end());
+    }
+}
+
+// 3SUM (optimal) --> O(n^2) time and O(1) space
+vector<vector<int>> threeSum(vector<int> arr) {
+    sort(arr.begin(), arr.end());
+    vector<vector<int>> result = {};
+    int n = arr.size();
+
+    for (int i = 0; i < n - 2; i++) {
+        if (i > 0 && arr[i] == arr[i - 1]) {
+            continue;
+        }
+        int left = i + 1;
+        int right = n - 1;
+
+        while (left < right) {
+            int total = arr[i] + arr[left] + arr[right];
+
+            if (total == 0) {
+                result.push_back({arr[i], arr[left], arr[right]});
+                left++;
+                right--;
+
+                while (left < right && arr[left] == arr[left - 1]){
+                    left++;
+                }
+                while (left < right && arr[right] == arr[right + 1]) {
+                    right--;
+                }
+            } else if (total < 0) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+    }
+
+    return result;
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -138,4 +198,16 @@ int main() {
     string palindromeStr = "My name is Ravi, my roll no. is 5";
     bool palindromeResult = isValidPalindrome(palindromeStr);
     cout << palindromeResult << endl;
+
+    // 3SUM
+    vector<int> threeSumArr = {-1, 0, 1, 2, -1, -4};
+    vector<vector<int>> threeSumResult = threeSum(threeSumArr);
+    cout << "3Sum Triplets:" << endl;
+    for (const auto& triplet : threeSumResult) {
+        cout << "[ ";
+        for (int num : triplet) {
+            cout << num << " ";
+        }
+        cout << "]" << endl;
+    }
 }

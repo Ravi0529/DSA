@@ -99,6 +99,53 @@ def isValidPalindrome(str: str) -> bool:
     return True
 
 
+# 3Sum (brute force) --> O(n^3) time and O(k) space
+def threeSum0(arr: list[int]) -> list[list[int]]:
+    uniqueTriplet = set()
+    n: int = len(arr)
+
+    for i in range(n - 2):
+        for j in range(i + 1, n - 1):
+            for k in range(j + 1, n):
+                if arr[i] + arr[j] + arr[k] == 0:
+                    triplet = tuple(sorted(arr[i], arr[j], arr[k]))
+                    uniqueTriplet.add(triplet)
+    return [list(triplet) for triplet in uniqueTriplet]
+
+
+# 3Sum (optimal) --> O(n^2) time and O(1) space
+def threeSum(arr: list[int]) -> list[list[int]]:
+    arr.sort()
+    result: list[list[int]] = []
+    n: int = len(arr)
+
+    for i in range(n - 2):
+        if i > 0 and arr[i] == arr[i - 1]:
+            continue
+
+        left: int = i + 1
+        right: int = n - 1
+
+        while left < right:
+            total: int = arr[i] + arr[left] + arr[right]
+
+            if total == 0:
+                result.append(total)
+                left += 1
+                right -= 1
+
+                while left < right and arr[left] == arr[left - 1]:
+                    left += 1
+                while left < right and arr[right] == arr[right + 1]:
+                    right -= 1
+            elif total < 0:
+                left += 1
+            else:
+                right -= 1
+
+    return result
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -116,6 +163,11 @@ def main():
     palindromeStr: str = "My name is Ravi, my roll no. is 5"
     palindromeResult: bool = isValidPalindrome(palindromeStr)
     print(palindromeResult)
+
+    # 3SUM
+    threeSumArr: list[int] = [-1, 0, 1, 2, -1, -4]
+    sum0Result: list[list[int]] = threeSum(threeSumArr)
+    print(sum0Result)
 
 
 main()
