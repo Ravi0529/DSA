@@ -208,6 +208,30 @@ def triangleNumber(arr: list[int]) -> int:
     return count
 
 
+# MOVE ZEROES (brute force) --> O(n) time and O(n) space
+def moveZeroes0(arr: list[int]) -> int:
+    n: int = len(arr)
+    aux: list[int] = [0] * n
+    write: int = 0
+
+    for i in range(n):
+        if arr[i] != 0:
+            aux[write] = arr[i]
+            write += 1
+
+    arr[:] = aux
+
+
+# MOVE ZEROES (optimal) --> O(n) time and O(1) space
+def moveZeroes(arr: list[int]) -> None:
+    slow: int = 0
+
+    for fast in range(0, len(arr)):
+        if arr[fast] is not 0:
+            arr[slow], arr[fast] = arr[fast], arr[slow]
+            slow += 1
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -240,6 +264,11 @@ def main():
     triange: list[int] = [2, 2, 3, 4]
     validTriangles: int = triangleNumber(triange)
     print(validTriangles)
+
+    # MOVE ZEROES
+    nonZeroArr: list[int] = [0, 1, 0, 3, 12]
+    moveZeroes(nonZeroArr)
+    print(nonZeroArr)
 
 
 main()

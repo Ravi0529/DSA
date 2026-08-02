@@ -251,6 +251,32 @@ int triangleNumber(vector<int>& arr) {
     return count;
 }
 
+// MOVE ZEROES (brute force) --> O(n) time and O(n) space
+void moveZeroes0(vector<int>& arr) {
+    int n = arr.size();
+    vector<int> aux(n, 0);
+    int write = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] != 0) {
+            aux[write++] = arr[i];
+        }
+    }
+    arr = aux;
+}
+
+// MOVE ZEROES (optimal) --> O(n) time and O(1) space
+void moveZeroes(vector<int>& arr) {
+    int slow = 0;
+
+    for (int fast = 0; fast < arr.size(); fast++) {
+        if (arr[fast] != 0) {
+            swap(arr[slow], arr[fast]);
+            slow++;
+        }
+    }
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -296,4 +322,11 @@ int main() {
     vector<int> triangle = {2, 2, 3, 4};
     int validTriangles = triangleNumber(triangle);
     cout << validTriangles << endl;
+
+    // MOVE ZEROES
+    vector<int> nonZeroArr = {0, 1, 0, 3, 12};
+    moveZeroes(nonZeroArr);
+    for (int i = 0; i < nonZeroArr.size(); i++) {
+        cout << nonZeroArr[i] << endl;
+    }
 }

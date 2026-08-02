@@ -247,6 +247,35 @@ function triangleNumber(arr: number[]): number {
   return count;
 }
 
+// MOVE ZEROES (brute force) --> O(n) time and O(n) space
+function moveZeroes0(arr: number[]): void {
+  const n: number = arr.length;
+  const aux: number[] = new Array(n).fill(0);
+  let write: number = 0;
+
+  for (let i = 0; i < n; i++) {
+    if (arr[i] != 0) {
+      aux[write++] = arr[i];
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    arr[i] = aux[i];
+  }
+}
+
+// MOVE ZEROES (brute force) --> O(n) time and O(1) space
+function moveZeroes(arr: number[]): void {
+  let slow: number = 0;
+
+  for (let fast = 0; fast < arr.length; fast++) {
+    if (arr[fast] != 0) {
+      [arr[slow], arr[fast]] = [arr[fast], arr[slow]];
+      slow++;
+    }
+  }
+}
+
 function main() {
   // TWO SUM 1 (Array is not sorted)
   const twoSum1arr: number[] = [6, 4, 67, 34, 23, 12];
@@ -279,6 +308,11 @@ function main() {
   const triangle: number[] = [2, 2, 3, 4];
   const validTriangles: number = triangleNumber(triangle);
   console.log(validTriangles);
+
+  // MOVE ZEROES
+  const nonZeroArr: number[] = [0, 1, 0, 3, 12];
+  moveZeroes(nonZeroArr);
+  console.log(nonZeroArr);
 }
 
 main();
