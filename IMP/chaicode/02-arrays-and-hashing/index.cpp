@@ -1,0 +1,101 @@
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <set>
+#include <algorithm>
+using namespace std;
+
+// TWO SUM
+vector<int> twoSum(vector<int>& arr, int target) {
+    unordered_map<int, int> numMap;
+
+    for (int i = 0; i < arr.size(); i++) {
+        int complement = target - arr[i];
+
+        if (numMap.find(complement) != numMap.end()) {
+            return {numMap[complement], i};
+        }
+
+        numMap[arr[i]] = i;
+    }
+    return {-1, -1};
+}
+
+// CONTAINS DUPLICATE (brute force) --> O(n^2) time and O(1) space
+bool containsDuplicate0(vector<int>& arr) {
+    int n = arr.size();
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// CONTAINS DUPLICATE (optimal) --> O(n) time and O(n) space
+bool containsDuplicate1(vector<int>& arr) {
+    set<int> seen;
+    for (int num : arr) {
+        if (seen.find(num) != seen.end()) {
+            return true;
+        }
+        seen.insert(num);
+    }
+    return false;
+}
+
+// CONTAINS DUPLICATE (more optimal) --> O(n) time and O(1) space
+bool containsDuplicate(vector<int>& arr) {
+    sort(arr.begin(), arr.end());
+
+    for (int i = 0; i < arr.size() - 1; i++) {
+        if (arr[i] == arr[i + 1]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// VALID ANAGRAM (optimal) --> O(n)
+bool isAnagram(string s, string t) {
+    if (s.length() != t.length()) return false;
+
+    vector<int> freq(26);
+
+    for (int i = 0; i < s.length(); i++) {
+        freq[s[i] - 'a']++;
+        freq[t[i] - 'a']--;
+    }
+
+    for (int count : freq) {
+        if (count != 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int main() {
+    // TWO SUM
+    vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
+    int target = 8;
+    vector<int> twoSumArrIndex = twoSum(twoSumArr, target);
+    for (int i = 0; i < twoSumArrIndex.size(); i++) {
+        cout << twoSumArrIndex[i] << " ";
+    }
+    cout << endl;
+
+    // CONTAINS DUPLICATE
+    vector<int> findDuplicate = {1, 4, 4, 2, 5};
+    bool duplicate = containsDuplicate(findDuplicate);
+    cout << duplicate << endl;
+
+    // VALID ANAGRAM
+    string s = "anagram";
+    string t = "nagaram";
+    bool isAnagramValid = isAnagram(s, t);
+    cout << isAnagramValid << endl;
+}

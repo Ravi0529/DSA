@@ -1,0 +1,94 @@
+// TWO SUM
+function twoSum(arr: number[], target: number): number[] {
+  const numMap = new Map<number, number>();
+
+  for (let i = 0; i < arr.length; i++) {
+    let complement: number = target - arr[i];
+
+    if (numMap.has(complement)) {
+      return [numMap.get(complement)!, i];
+    }
+
+    numMap.set(arr[i], i);
+  }
+  return [-1, -1];
+}
+
+// CONTAINS DUPLICATE (brute force) --> O(n^2) time and O(1) space
+function containsDuplicate0(arr: number[]): boolean {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] === arr[j]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// CONTAINS DUPLICATE (optimal) --> O(n) time and O(n) space
+function containsDuplicate1(arr: number[]): boolean {
+  const seen: Set<number> = new Set();
+
+  for (let i = 0; i < arr.length; i++) {
+    if (seen.has(arr[i])) {
+      return true;
+    }
+    seen.add(arr[i]);
+  }
+  return false;
+}
+
+// CONTAINS DUPLICATE (more optimal) --> O(n) time and O(1) space
+function containsDuplicate(arr: number[]): boolean {
+  arr.sort((a: number, b: number) => a - b);
+
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] == arr[i + 1]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// VALID ANAGRAM (optimal) --> O(n)
+function isAnagram(s: string, t: string): boolean {
+  if (s.length != t.length) return false;
+
+  const freq: number[] = new Array(26).fill(0);
+
+  for (let i = 0; i < s.length; i++) {
+    freq[s.charCodeAt(i) - 97]++;
+    freq[t.charCodeAt(i) - 97]--;
+  }
+
+  for (const count of freq) {
+    if (count !== 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function main() {
+  // TWO SUM
+  const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
+  const target: number = 16;
+  const twoSumIndex: number[] = twoSum(twoSumArr, target);
+  console.log(twoSumIndex);
+
+  // CONTAINS DUPLICATE
+  const findDuplicateArr: number[] = [1, 2, 3, 4, 5, 6, 5, 8, 9, 10];
+  const hasDuplicate: boolean = containsDuplicate(findDuplicateArr);
+  console.log(hasDuplicate);
+
+  // VALID ANAGRAM
+  const s: string = "anagram";
+  const t: string = "nagaram";
+  const isAnagramValid: boolean = isAnagram(s, t);
+  console.log(isAnagramValid);
+}
+
+main();
