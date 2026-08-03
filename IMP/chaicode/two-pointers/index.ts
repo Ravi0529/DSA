@@ -303,6 +303,35 @@ function moveZeroes(arr: number[]): void {
   }
 }
 
+// TRAPPING RAIN WATER (optimal) --> O(n)
+function trap(arr: number[]): number {
+  let left: number = 0;
+  let right: number = arr.length - 1;
+  let maxL = 0;
+  let maxR = 0;
+  let total = 0;
+
+  while (left < right) {
+    if (arr[left] < arr[right]) {
+      if (arr[left] >= maxL) {
+        maxL = arr[left];
+      } else {
+        total += maxL - arr[left];
+      }
+      left++;
+    } else {
+      if (arr[right] >= maxR) {
+        maxR = arr[right];
+      } else {
+        total += maxR - arr[right];
+      }
+      right--;
+    }
+  }
+
+  return total;
+}
+
 function main() {
   // TWO SUM 1 (Array is not sorted)
   const twoSum1arr: number[] = [6, 4, 67, 34, 23, 12];
@@ -340,11 +369,16 @@ function main() {
   const nonZeroArr: number[] = [0, 1, 0, 3, 12];
   moveZeroes(nonZeroArr);
   console.log(nonZeroArr);
-}
 
-// SORT COLORS
-const colors: number[] = [2, 0, 2, 1, 1, 0];
-sortColors(colors);
-console.log(colors);
+  // SORT COLORS
+  const colors: number[] = [2, 0, 2, 1, 1, 0];
+  sortColors(colors);
+  console.log(colors);
+
+  // TRAPPING RAIN WATER
+  const rainWater: number[] = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1];
+  const trapResult: number = trap(rainWater);
+  console.log(trapResult);
+}
 
 main();

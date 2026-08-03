@@ -258,6 +258,29 @@ def sortColors(arr: list[int]) -> None:
             high -= 1
 
 
+# TRAPPING RAIN WATER
+def trap(arr: list[int]) -> int:
+    left: int = 0
+    right: int = len(arr) - 1
+    maxL: int = 0
+    maxR: int = 0
+    total: int = 0
+
+    while left < right:
+        if arr[left] < arr[right]:
+            if arr[left] >= maxL:
+                maxL = arr[left]
+            else:
+                total += maxL - arr[left]
+            left += 1
+        else:
+            if arr[right] >= maxR:
+                maxR = arr[right]
+            else:
+                total += maxR - arr[right]
+            right -= 1
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -300,6 +323,11 @@ def main():
     colors: list[int] = [2, 0, 2, 1, 1, 0]
     sortColors(colors)
     print(colors)
+
+    # TRAPPING RAIN WATER
+    rainWater: list[int] = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
+    trapResult: int = trap(rainWater)
+    print(trapResult)
 
 
 main()

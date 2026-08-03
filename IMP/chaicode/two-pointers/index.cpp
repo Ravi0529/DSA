@@ -304,6 +304,35 @@ void sortColors(vector<int>& arr) {
     }
 }
 
+// TRAPPING RAIN WATER (optimal) --> O(n)
+int trap(vector<int>& arr) {
+    int left = 0;
+    int right = arr.size() - 1;
+    int maxL = 0;
+    int maxR = 0;
+    int total = 0;
+
+    while (left < right) {
+        if (arr[left] < arr[right]) {
+            if (arr[left] >= maxL) {
+                maxL = arr[left];
+            } else {
+                total += maxL - arr[left];
+            }
+            left++;
+        } else {
+            if (arr[right] >= maxR) {
+                maxR = arr[right];
+            } else {
+                total += maxR - arr[right];
+            }
+            right--;
+        }
+    }
+
+    return total;
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -363,4 +392,9 @@ int main() {
     for (int i = 0; i < colors.size(); i++) {
         cout << colors[i] << endl;
     }
+
+    // TRAPPING RAIN WATER
+    vector<int> rainWater = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+    int trapResult = trap(rainWater);
+    cout << trapResult << endl;
 }
