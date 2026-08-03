@@ -277,6 +277,33 @@ void moveZeroes(vector<int>& arr) {
     }
 }
 
+// SORT COLORS (brute force) --> O(n) time and O(1) space
+// counting sort - here we use to count the number of 0's, 1's and 2's and then in second loop just add(update) the number of 0's, 1's and 2's on their right position in the array
+
+// SORT COLORS (better) --> O(n) time and O(1) space
+// two pass swap - here firstly count the number of 0's in the array(store then in a variable let say "write") and swap then all zeroes in the starting so 0's are sorted. Then start another loop from "write" to the end and check if the number is 2 then swap it with the end pointer so now all the 2's are sorted. (Hence, the array is sorted)
+
+// SORT COLORS (optimal) --> O(n) time and O(1) space --> DUTCH FLAG METHOD
+void sortColors(vector<int>& arr) {
+    int n = arr.size();
+    int low = 0;
+    int mid = 0;
+    int high = n - 1;
+
+    while (mid <= high) {
+        if (arr[mid] == 0) {
+            swap(arr[low], arr[mid]);
+            low++;
+            mid++;
+        } else if (arr[mid] == 1) {
+            mid++;
+        } else {
+            swap(arr[mid], arr[high]);
+            high--;
+        }
+    }
+}
+
 int main() {
     // TWO SUM 1 (Array is not sorted)
     vector<int> twoSum1arr = {3, 2, 8, 1, 6};
@@ -328,5 +355,12 @@ int main() {
     moveZeroes(nonZeroArr);
     for (int i = 0; i < nonZeroArr.size(); i++) {
         cout << nonZeroArr[i] << endl;
+    }
+
+    // SORT COLORS
+    vector<int> colors = {2, 0, 2, 1, 1, 0};
+    sortColors(colors);
+    for (int i = 0; i < colors.size(); i++) {
+        cout << colors[i] << endl;
     }
 }

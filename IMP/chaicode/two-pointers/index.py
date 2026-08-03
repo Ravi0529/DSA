@@ -232,6 +232,32 @@ def moveZeroes(arr: list[int]) -> None:
             slow += 1
 
 
+# SORT COLORS (brute force) --> O(n) time and O(1) space
+# counting sort - here we use to count the number of 0's, 1's and 2's and then in second loop just add(update) the number of 0's, 1's and 2's on their right position in the array
+
+# SORT COLORS (better) --> O(n) time and O(1) space
+# two pass swap - here firstly count the number of 0's in the array(store then in a variable let say "write") and swap then all zeroes in the starting so 0's are sorted. Then start another loop from "write" to the end and check if the number is 2 then swap it with the end pointer so now all the 2's are sorted. (Hence, the array is sorted)
+
+
+# SORT COLORS (optimal) --> O(n) time and O(1) space --> DUTCH FLAG METHOD
+def sortColors(arr: list[int]) -> None:
+    n: int = len(arr)
+    low: int = 0
+    mid: int = 0
+    high: int = n - 1
+
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+
+
 def main():
     # TWO SUM 1 (Array is not sorted)
     twoSum1arr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -269,6 +295,11 @@ def main():
     nonZeroArr: list[int] = [0, 1, 0, 3, 12]
     moveZeroes(nonZeroArr)
     print(nonZeroArr)
+
+    # SORT COLORS
+    colors: list[int] = [2, 0, 2, 1, 1, 0]
+    sortColors(colors)
+    print(colors)
 
 
 main()
