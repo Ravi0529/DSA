@@ -118,6 +118,51 @@ vector<vector<string>> groupAnagrams(vector<string>& arr) {
     return result;
 }
 
+// TOP K FREQUENCY (brute force) --> O(n log n) time and O(n) space
+vector<int> topKFrequency0(vector<int>& arr, int k) {
+    unordered_map<int, int> count;
+    for (int num : arr) {
+        count[num]++;
+    }
+
+    vector<pair<int, int>> freqArr(count.begin(), count.end());
+
+    sort(freqArr.begin(), freqArr.end(), [](pair<int, int>& a, pair<int, int>& b) {
+        return a.second > b.second;
+    });
+
+    vector<int> result;
+    for (int i = 0; i < k; i++) {
+        result.push_back(freqArr[i].first);
+    }
+    return result;
+}
+
+// TOP K FREQUENCY (optimal) --> O(n) time and O(n) space
+vector<int> topKFrequency(vector<int>& arr, int k) {
+    unordered_map<int, int> count;
+    for (int num : arr) {
+        count[num]++;
+    }
+
+    vector<vector<int>> buckets(arr.size() + 1);
+    for (const auto& pair : count) {
+        buckets[pair.second].push_back(pair.first);
+    }
+
+    vector<int> result;
+    for (int i = buckets.size() - 1; i >= 0 && result.size() < k; i--) {
+        for (int num : buckets[i]) {
+            result.push_back(num);
+            if (result.size() == k) {
+                return result;
+            }
+        }
+    }
+
+    return result;
+}
+
 int main() {
     // TWO SUM
     vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
@@ -148,4 +193,13 @@ int main() {
         }
         cout << endl;
     }
+
+    // TOP K FREQUENCY
+    vector<int> frequencies = {1, 1, 1, 2, 2, 3};
+    int k = 2;
+    vector<int> topFrequencies = topKFrequency(frequencies, k);
+    for (int i = 0; i < topFrequencies.size(); i++) {
+        cout << topFrequencies[i] << " ";
+    }
+    cout << endl;
 }

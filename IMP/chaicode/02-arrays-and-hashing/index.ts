@@ -110,6 +110,48 @@ function groupAnagrams(arr: string[]): string[][] {
   return Array.from(map.values());
 }
 
+// TOP K FREQUENCY (brute force) --> O(n log n) time and O(n) space
+function topKFrequency0(nums: number[], k: number): number[] {
+  const count = new Map<number, number>();
+  for (const num of nums) {
+    count.set(num, (count.get(num) || 0) + 1);
+  }
+
+  const sorted = Array.from(count.entries()).sort((a, b) => b[1] - a[1]);
+
+  const result: number[] = [];
+  for (let i = 0; i < k; i++) {
+    result.push(sorted[i][0]);
+  }
+  return result;
+}
+
+// TOP K FREQUENCY (optimal) --> O(n) time and O(n) space
+function topKFrequency(nums: number[], k: number): number[] {
+  const count = new Map<number, number>();
+  for (const num of nums) {
+    count.set(num, (count.get(num) || 0) + 1);
+  }
+
+  const buckets: number[][] = Array.from({ length: nums.length + 1 }, () => []);
+
+  for (const [num, freq] of count.entries()) {
+    buckets[freq].push(num);
+  }
+
+  const result: number[] = [];
+  for (let i = buckets.length - 1; i >= 0; i--) {
+    for (const num of buckets[i]) {
+      result.push(num);
+      if (result.length === k) {
+        return result;
+      }
+    }
+  }
+
+  return result;
+}
+
 function main() {
   // TWO SUM
   const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
@@ -134,6 +176,12 @@ function main() {
   for (const group of groupedAnagrams) {
     console.log(group);
   }
+
+  // TOP K FREQUENCY
+  const frequencies: number[] = [1, 1, 1, 2, 2, 3];
+  const k: number = 2;
+  const topFrequencies: number[] = topKFrequency(frequencies, k);
+  console.log(topFrequencies);
 }
 
 main();

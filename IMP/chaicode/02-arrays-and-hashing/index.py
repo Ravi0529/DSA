@@ -90,6 +90,37 @@ def groupAnagrams(arr: list[str]) -> list[list[str]]:
     return list(anagram_map.values())
 
 
+# TOP FREQUENCY (brute force) --> O(n log n) time and O(n) space
+def topKFrequency0(nums: list[int], k: int) -> list[int]:
+    count = {}
+    for num in nums:
+        count[num] = count.get(num, 0) + 1
+
+    sorted_nums = sorted(count.keys(), key=lambda x: count[x], reverse=True)
+
+    return sorted_nums[:k]
+
+
+# TOP FREQUENCY (optimal) --> O(n) time and O(n) space
+def topKFrequency(nums: list[int], k: int) -> list[int]:
+    count = {}
+    for num in nums:
+        count[num] = count.get(num, 0) + 1
+
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for num, freq in count.items():
+        buckets[freq].append(num)
+
+    result = []
+    for i in range(len(buckets) - 1, 0, -1):
+        for num in buckets[i]:
+            result.append(num)
+            if len(result) == k:
+                return result
+
+    return result
+
+
 def main():
     # TWO SUM
     twoSumArr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -113,6 +144,12 @@ def main():
     groupedAnagrams: list[list[str]] = groupAnagrams(groupAnagramsArr)
     for group in groupedAnagrams:
         print(group)
+
+    # TOP K FREQUENCY
+    frequencies: list[int] = [1, 1, 1, 2, 2, 3]
+    k: int = 2
+    topFrequencies: list[int] = topKFrequency(frequencies, k)
+    print(topFrequencies)
 
 
 main()
