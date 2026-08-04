@@ -62,6 +62,34 @@ def isAnagram(s: str, t: str) -> bool:
     return True
 
 
+# GROUP ANAGRAMS (brute force) --> O(n.k log n) time and O(n.k) space
+from collections import defaultdict
+
+
+def groupAnagrams0(arr: list[str]) -> list[list[str]]:
+    anagram_map = defaultdict(list)
+
+    for s in arr:
+        key = tuple(sorted(s))
+        anagram_map[key].append(s)
+
+    return list(anagram_map.values())
+
+
+# GROUP ANAGRAMS (optimal) --> O(n.k) time and O(n.k) space
+def groupAnagrams(arr: list[str]) -> list[list[str]]:
+    anagram_map = defaultdict(list)
+
+    for s in arr:
+        count = [0] * 26
+        for char in s:
+            count[ord(char) - ord("a")] += 1
+
+        anagram_map[tuple(count)].append(s)
+
+    return list(anagram_map.values())
+
+
 def main():
     # TWO SUM
     twoSumArr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -79,6 +107,12 @@ def main():
     t: str = "nagaram"
     isAnagramValid: bool = isAnagram(s, t)
     print(isAnagramValid)
+
+    # GROUP ANAGRAMS
+    groupAnagramsArr: list[str] = ["eat", "tea", "tan", "ate", "nat", "bat"]
+    groupedAnagrams: list[list[str]] = groupAnagrams(groupAnagramsArr)
+    for group in groupedAnagrams:
+        print(group)
 
 
 main()

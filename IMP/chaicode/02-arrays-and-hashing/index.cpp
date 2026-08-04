@@ -78,6 +78,46 @@ bool isAnagram(string s, string t) {
     return true;
 }
 
+// GROUP ANAGRAMS (brute force) --> O(n.k log k) time and O(n.k) space
+vector<vector<string>> groupAnagrams0(vector<string>& arr) {
+    unordered_map<string, vector<string>> map;
+    
+    for (string s : arr) {
+        string key = s;
+        sort(key.begin(), key.end());
+        map[key].push_back(s);
+    }
+
+    vector<vector<string>> result;
+    for (auto& pair : map) {
+        result.push_back(pair.second);
+    }
+
+    return result;
+}
+
+// GROUP ANAGRAMS (optimal) --> O(n.k) time and O(n.k) space
+vector<vector<string>> groupAnagrams(vector<string>& arr) {
+    unordered_map<string, vector<string>> map;
+
+    for (const string& s : arr) {
+        string key(26, 0);
+
+        for (char c : s) {
+            key[c - 'a']++;
+        }
+
+        map[key].push_back(s);
+    }
+
+    vector<vector<string>> result;
+    for (auto& pair : map) {
+        result.push_back(pair.second);
+    }
+
+    return result;
+}
+
 int main() {
     // TWO SUM
     vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
@@ -98,4 +138,14 @@ int main() {
     string t = "nagaram";
     bool isAnagramValid = isAnagram(s, t);
     cout << isAnagramValid << endl;
+
+    // GROUP ANAGRAMS
+    vector<string> groupAnagramsArr = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    vector<vector<string>> groupedAnagrams = groupAnagrams(groupAnagramsArr);
+    for (const auto& group : groupedAnagrams) {
+        for (const string& str : group) {
+            cout << str << " ";
+        }
+        cout << endl;
+    }
 }

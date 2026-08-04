@@ -72,6 +72,44 @@ function isAnagram(s: string, t: string): boolean {
   return true;
 }
 
+// GROUP ANAGRAMS (brute force) --> O(n.k log k) time and O(n.k) space
+function groupAnagrams0(arr: string[]): string[][] {
+  const map = new Map<string, string[]>();
+
+  for (const s of arr) {
+    const key = s.split("").sort().join("");
+
+    if (!map.has(key)) {
+      map.set(key, []);
+    }
+    map.get(key)!.push(s);
+  }
+
+  return Array.from(map.values());
+}
+
+// GROUP ANAGRAMS (optimal) --> O(n.k) time and O(n.k) space
+function groupAnagrams(arr: string[]): string[][] {
+  const map = new Map<string, string[]>();
+
+  for (const s of arr) {
+    const count = new Array(26).fill(0);
+
+    for (let i = 0; i < s.length; i++) {
+      count[s.charCodeAt(i) - 97]++;
+    }
+
+    const key = count.join(",");
+
+    if (!map.has(key)) {
+      map.set(key, []);
+    }
+    map.get(key)!.push(s);
+  }
+
+  return Array.from(map.values());
+}
+
 function main() {
   // TWO SUM
   const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
@@ -89,6 +127,13 @@ function main() {
   const t: string = "nagaram";
   const isAnagramValid: boolean = isAnagram(s, t);
   console.log(isAnagramValid);
+
+  // GROUP ANAGRAMS
+  const groupAnagramsArr: string[] = ["eat", "tea", "tan", "ate", "nat", "bat"];
+  const groupedAnagrams: string[][] = groupAnagrams(groupAnagramsArr);
+  for (const group of groupedAnagrams) {
+    console.log(group);
+  }
 }
 
 main();
