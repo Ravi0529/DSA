@@ -4,6 +4,7 @@
 #include <set>
 #include <algorithm>
 #include <unordered_set>
+#include <string>
 using namespace std;
 
 // TWO SUM
@@ -240,6 +241,30 @@ int longestConsecutive(vector<int>& arr) {
     return best;
 }
 
+// ENCODE AND DECODE STRINGS (optimal) --> O(n) time and O(1) space
+string encode(vector<string>& strs) {
+    string endcodedString = "";
+    for (const string& w : strs) {
+        endcodedString += to_string(w.length()) + "#" + w;
+    }
+    return endcodedString;
+}
+
+vector<string> decode(string s) {
+    vector<string> result;
+    int ptr = 0;
+
+    while (ptr < s.length()) {
+        int j = s.find("#", ptr);
+        int length = stoi(s.substr(ptr, j - ptr));
+        string word = s.substr(j + 1, length);
+        result.push_back(word);
+        ptr = j + 1 + length;
+    }
+
+    return result;
+}
+
 int main() {
     // TWO SUM
     vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
@@ -292,4 +317,15 @@ int main() {
     vector<int> seqArr = {100, 4, 200, 1, 2, 3};
     int longestSeq = longestConsecutive(seqArr);
     cout << longestSeq << endl;
+
+    // ENCODE AND DECODE STRINGS
+    vector<string> encodeDecodeArr = {"Hello", "World", "This", "Is", "A", "Test"};
+    string encodedString = encode(encodeDecodeArr);
+    cout << "Encoded String: " << encodedString << endl;
+    vector<string> decodedStrings = decode(encodedString);
+    cout << "Decoded Strings: ";
+    for (const string& str : decodedStrings) {
+        cout << str << " ";
+    }
+    cout << endl;
 }

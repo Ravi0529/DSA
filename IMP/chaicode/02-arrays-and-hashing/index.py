@@ -185,6 +185,28 @@ def longestConsecutive(arr: list[int]) -> int:
     return best
 
 
+# ENCODE AND DECODE STRINGS (optimal) --> O(n) time and O(1) space
+def encode(strs: list[str]) -> str:
+    encodedString = ""
+    for w in strs:
+        encodedString += f"{len(w)}#{w}"
+    return encodedString
+
+
+def decode(s: str) -> list[str]:
+    result = []
+    ptr = 0
+
+    while ptr < len(s):
+        j = s.find("#", ptr)
+        length = int(s[ptr:j])
+        word = s[j + 1 : j + 1 + length]
+        result.append(word)
+        ptr = j + 1 + length
+
+    return result
+
+
 def main():
     # TWO SUM
     twoSumArr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -224,6 +246,15 @@ def main():
     seqArr: list[int] = [100, 4, 200, 1, 2, 3]
     longestSeq: int = longestConsecutive(seqArr)
     print(longestSeq)
+
+    # ENCODE AND DECODE STRINGS
+    encodeDecodeArr: list[str] = ["Hello", "World", "This", "Is", "A", "Test"]
+    encodedString: str = encode(encodeDecodeArr)
+    print(f"Encoded String: {encodedString}")
+    decodedStrings: list[str] = decode(encodedString)
+    print("Decoded Strings: ", end="")
+    for s in decodedStrings:
+        print(s, end=" ")
 
 
 main()

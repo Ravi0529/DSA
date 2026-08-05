@@ -227,6 +227,30 @@ function longestConsecutive(arr: number[]): number {
   return best;
 }
 
+// ENCODE AND DECODE STRINGS (optimal) --> O(n) time and O(1) space
+function encode(strs: string[]): string {
+  let encodedString = "";
+  for (const w of strs) {
+    encodedString += `${w.length}#${w}`;
+  }
+  return encodedString;
+}
+
+function decode(s: string): string[] {
+  const result: string[] = [];
+  let ptr = 0;
+
+  while (ptr < s.length) {
+    const j = s.indexOf("#", ptr);
+    const length = parseInt(s.substring(ptr, j), 10);
+    const word = s.substring(j + 1, j + 1 + length);
+    result.push(word);
+    ptr = j + 1 + length;
+  }
+
+  return result;
+}
+
 function main() {
   // TWO SUM
   const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
@@ -267,6 +291,20 @@ function main() {
   const seqArr: number[] = [100, 4, 200, 1, 2, 3];
   const longestSeq: number = longestConsecutive(seqArr);
   console.log(longestSeq);
+
+  // ENCODE AND DECODE STRINGS
+  const encodeDecodeArr: string[] = [
+    "Hello",
+    "World",
+    "This",
+    "Is",
+    "A",
+    "Test",
+  ];
+  const encodedString: string = encode(encodeDecodeArr);
+  console.log(`Encoded String: ${encodedString}`);
+  const decodedStrings: string[] = decode(encodedString);
+  console.log("Decoded Strings: ", decodedStrings.join(" "));
 }
 
 main();
