@@ -121,6 +121,70 @@ def topKFrequency(nums: list[int], k: int) -> list[int]:
     return result
 
 
+# PRODUCT OF ARRAY EXCEPT SELF (brute force) --> O(n^2) time and O(1) space
+def productExceptSelf0(arr: list[int]) -> list[int]:
+    n: int = len(arr)
+    ans: list[int] = [1] * n
+
+    for i in range(n):
+        for j in range(n):
+            if i != j:
+                ans[i] *= arr[j]
+
+    return ans
+
+
+# PRODUCT OF ARRAY EXCEPT SELF (optimal) --> O(n) time and O(1) space
+def productExceptSelf(arr: list[int]) -> list[int]:
+    n: int = len(arr)
+    ans: list[int] = [1] * n
+
+    prefix: int = 1
+    for i in range(n):
+        ans[i] = prefix
+        prefix *= arr[i]
+
+    suffix: int = 1
+    for i in range(n - 1, -1, -1):
+        ans[i] *= suffix
+        suffix *= arr[i]
+
+    return ans
+
+
+# LONGEST CONSECUTIVE SEQUENCE (brute force) --> O(n log n) time and O(n) space
+def longestConsecutive0(arr: list[int]) -> int:
+    sorted(arr)
+
+    streak: int = 1
+    best: int = 1
+    for i in range(1, len(arr)):
+        if arr[i] == arr[i - 1] + 1:
+            streak += 1
+        else:
+            streak = 1
+        best = max(streak, best)
+
+    return best
+
+
+# LONGEST CONSECUTIVE SEQUENCE (optimal) --> O(n) time and O(n) space
+def longestConsecutive(arr: list[int]) -> int:
+    numSet = set(arr)
+    best: int = 0
+
+    for n in numSet:
+        if (n - 1) not in numSet:
+            length = 1
+
+            while (n + length) in numSet:
+                length += 1
+
+            best = max(length, best)
+
+    return best
+
+
 def main():
     # TWO SUM
     twoSumArr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -150,6 +214,16 @@ def main():
     k: int = 2
     topFrequencies: list[int] = topKFrequency(frequencies, k)
     print(topFrequencies)
+
+    # PRODUCT OF ARRAY EXCEPT SELF
+    numsArr: list[int] = [1, 2, 3, 4]
+    productArr: list[int] = productExceptSelf(numsArr)
+    print(productArr)
+
+    # LONGEST CONSECUTIVE SEQUENCE
+    seqArr: list[int] = [100, 4, 200, 1, 2, 3]
+    longestSeq: int = longestConsecutive(seqArr)
+    print(longestSeq)
 
 
 main()

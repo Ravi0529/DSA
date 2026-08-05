@@ -152,6 +152,81 @@ function topKFrequency(nums: number[], k: number): number[] {
   return result;
 }
 
+// PRODUCT OF ARRAY EXCEPT SELF (brute force) --> O(n^2) time and O(1) space
+function productExceptSelf0(arr: number[]): number[] {
+  const n: number = arr.length;
+  const ans = new Array(n).fill(1);
+
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      if (i !== j) {
+        ans[i] *= arr[j];
+      }
+    }
+  }
+
+  return ans;
+}
+
+// PRODUCT OF ARRAY EXCEPT SELF (optimal) --> O(n) time and O(1) space
+function productExceptSelf(arr: number[]): number[] {
+  const n: number = arr.length;
+  const ans: number[] = new Array(n).fill(1);
+
+  let prefix: number = 1;
+  for (let i = 0; i < n; i++) {
+    ans[i] = prefix;
+    prefix *= arr[i];
+  }
+
+  let suffix: number = 1;
+  for (let i = n - 1; i >= 0; i--) {
+    ans[i] *= suffix;
+    suffix *= arr[i];
+  }
+
+  return ans;
+}
+
+// LONGEST CONSECUTIVE SEQUENCE (brute force) --> O(n log n) time and O(n) space
+function longestConsecutive0(arr: number[]): number {
+  arr.sort((a: number, b: number) => a - b);
+
+  let streak: number = 1;
+  let best: number = 1;
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] === arr[i - 1] + 1) {
+      streak++;
+    } else {
+      streak = 1;
+    }
+    best = Math.max(best, streak);
+  }
+
+  return best;
+}
+
+// LONGEST CONSECUTIVE SEQUENCE (optimal) --> O(n) time and O(n) space
+function longestConsecutive(arr: number[]): number {
+  const numSet = new Set(arr);
+  let best = 0;
+
+  for (const n of numSet) {
+    if (!numSet.has(n - 1)) {
+      let length = 1;
+
+      while (numSet.has(n + length)) {
+        length++;
+      }
+
+      best = Math.max(length, best);
+    }
+  }
+
+  return best;
+}
+
 function main() {
   // TWO SUM
   const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
@@ -182,6 +257,16 @@ function main() {
   const k: number = 2;
   const topFrequencies: number[] = topKFrequency(frequencies, k);
   console.log(topFrequencies);
+
+  // PRODUCT OF ARRAY EXCEPT SELF
+  const numsArr: number[] = [1, 2, 3, 4];
+  const productArr: number[] = productExceptSelf(numsArr);
+  console.log(productArr);
+
+  // LONGEST CONSECUTIVE SEQUENCE
+  const seqArr: number[] = [100, 4, 200, 1, 2, 3];
+  const longestSeq: number = longestConsecutive(seqArr);
+  console.log(longestSeq);
 }
 
 main();

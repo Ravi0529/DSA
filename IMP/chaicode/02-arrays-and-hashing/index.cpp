@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <set>
 #include <algorithm>
+#include <unordered_set>
 using namespace std;
 
 // TWO SUM
@@ -163,6 +164,82 @@ vector<int> topKFrequency(vector<int>& arr, int k) {
     return result;
 }
 
+// PRODUCT OF ARRAY EXCEPT SELF (brute force) --> O(n^2) time and O(1) space
+vector<int> productExceptSelf0(vector<int>& arr) {
+    int n = arr.size();
+    vector<int> ans(n, 1);
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i != j) {
+                ans[i] *= arr[j];
+            }
+        }
+    }
+
+    return ans;
+}
+
+// PRODUCT OF ARRAY EXCEPT SELF (optimal) --> O(n) time and O(1) space
+vector<int> productExceptSelf(vector<int>& arr) {
+    int n = arr.size();
+    vector<int> ans(n, 1);
+
+    int prefix = 1;
+    for (int i = 0; i < n; i++) {
+        ans[i] = prefix;
+        prefix *= arr[i];
+    }
+
+    int suffix = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        ans[i] *= suffix;
+        suffix *= arr[i];
+    }
+
+    return ans;
+}
+
+// LONGEST CONSECUTIVE SEQUENCE (brute force) --> O(n log n) time and O(n) space
+int longestConsecutive0(vector<int>& arr) {
+    int n = arr.size();
+    sort(arr.begin(), arr.end());
+
+    int streak = 1;
+    int best = 1;
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] == arr[i - 1] + 1) {
+            streak++;
+        } else {
+            streak = 1;
+        }
+        best = max(streak, best);
+    }
+
+    return best;
+}
+
+// LONGEST CONSECUTIVE SEQUENCE (optimal) --> O(n) time and O(n) space
+int longestConsecutive(vector<int>& arr) {
+    unordered_set<int> numSet(arr.begin(), arr.end());
+    int best = 0;
+
+    for (int n : numSet) {
+        if (numSet.find(n - 1) == numSet.end()) {
+            int length = 1;
+
+            while (numSet.find(n + length) != numSet.end()) {
+                length++;
+            }
+            
+            best = max(length, best);
+        }
+    }
+
+    return best;
+}
+
 int main() {
     // TWO SUM
     vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
@@ -202,4 +279,17 @@ int main() {
         cout << topFrequencies[i] << " ";
     }
     cout << endl;
+
+    // PRODUCT OF ARRAY EXCEPT SELF
+    vector<int> numsArr = {1, 2, 3, 4};
+    vector<int> productArr = productExceptSelf(numsArr);
+    for (int i = 0; i < productArr.size(); i++) {
+        cout << productArr[i] << " ";
+    }
+    cout << endl;
+
+    // LONGEST CONSECUTIVE SEQUENCE
+    vector<int> seqArr = {100, 4, 200, 1, 2, 3};
+    int longestSeq = longestConsecutive(seqArr);
+    cout << longestSeq << endl;
 }
