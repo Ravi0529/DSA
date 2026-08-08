@@ -94,16 +94,46 @@ long long maximumSubarraySum(vector<int>& arr, int k) {
     return maxSum;
 }
 
+// MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (optimal) --> O(n) time and O(1) space
+int maxScore(vector<int>& arr, int k) {
+    int leftSum = 0;
+    int rightSum = 0;
+    int maxSum = 0;
+
+    for (int i = 0; i < k; i++) {
+        leftSum += arr[i];
+    }
+
+    maxSum = leftSum;
+    int rightIndex = arr.size() - 1;
+
+    for (int i = k - 1; i >= 0; i--) {
+        leftSum -= arr[i];
+        rightSum += arr[rightIndex];
+        rightIndex--;
+
+        maxSum = max(maxSum, leftSum + rightSum);
+    }
+
+    return maxSum;
+}
+
 int main() {
     // MAXIMUM AVERAGE SUBARRAY I
     vector<int> arrRange = {1, 12, -5, -6, 50, 3};
-    int k = 4;
-    double maxAvg = findMaxAverage(arrRange, k);
+    int k1 = 4;
+    double maxAvg = findMaxAverage(arrRange, k1);
     cout << maxAvg << endl;
 
     // MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K
     vector<int> arr1 = {1, 5, 4, 2, 9, 9, 9};
-    int k = 3;
-    long long maxSubArr = maximumSubarraySum(arr1, k);
+    int k2 = 3;
+    long long maxSubArr = maximumSubarraySum(arr1, k2);
     cout << maxSubArr << endl;
+
+    // MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS
+    vector<int> cardPoints = {1, 2, 3, 4, 5, 6, 1};
+    int k3 = 3;
+    int finalScore = maxScore(cardPoints, k3);
+    cout << finalScore << endl;
 }

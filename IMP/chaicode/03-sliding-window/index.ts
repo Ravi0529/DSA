@@ -83,18 +83,48 @@ function maximumSubarraySum(arr: number[], k: number): number {
   return maxSum;
 }
 
+// MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (optimal) --> O(n) time and O(1) space
+function maxScore(arr: number[], k: number): number {
+  let leftSum = 0;
+  let rightSum = 0;
+  let maxSum = 0;
+
+  for (let i = 0; i < k; i++) {
+    leftSum += arr[i];
+  }
+
+  maxSum = leftSum;
+  let rightIndex = arr.length - 1;
+
+  for (let i = k - 1; i >= 0; i--) {
+    leftSum -= arr[i];
+    rightSum += arr[rightIndex];
+    rightIndex--;
+
+    maxSum = Math.max(maxSum, leftSum + rightSum);
+  }
+
+  return maxSum;
+}
+
 function main() {
   // MAXIMUM AVERAGE SUBARRAY I
   const arrRange: number[] = [1, 12, -5, -6, 50, 3];
-  const kNo: number = 4;
-  const maxAvg = findMaxAverage(arrRange, kNo);
+  const k1: number = 4;
+  const maxAvg = findMaxAverage(arrRange, k1);
   console.log(maxAvg);
 
   // MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K
   const arr1: number[] = [1, 5, 4, 2, 9, 9, 9];
-  const k: number = 3;
-  const maxSubArr: number = maximumSubarraySum(arr1, k);
+  const k2: number = 3;
+  const maxSubArr: number = maximumSubarraySum(arr1, k2);
   console.log(maxSubArr);
+
+  // MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS
+  const cardPoints: number[] = [1, 2, 3, 4, 5, 6, 1];
+  const k3: number = 3;
+  const finalScore: number = maxScore(cardPoints, k3);
+  console.log(finalScore);
 }
 
 main();

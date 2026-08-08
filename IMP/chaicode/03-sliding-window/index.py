@@ -73,18 +73,42 @@ def maximumSubArraySum(arr: list[int], k: int) -> int:
     return maxSum
 
 
+# MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (optimal) --> O(n) time and O(1) space
+def maxScore(arr: list[int], k: int) -> int:
+    leftSum = sum(arr[:k])
+    rightSum = 0
+    maxSum = leftSum
+
+    rightIndex = len(arr) - 1
+
+    for i in range(k - 1, -1, -1):
+        leftSum -= arr[i]
+        rightSum += arr[rightIndex]
+        rightIndex -= 1
+
+        maxSum = max(maxSum, leftSum + rightSum)
+
+    return maxSum
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
-    k: int = 4
-    maxAvg: float = findMaxAverage(arrRange, k)
+    k1: int = 4
+    maxAvg: float = findMaxAverage(arrRange, k1)
     print(maxAvg)
 
     # MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K
     arr1: list[int] = [1, 5, 4, 2, 9, 9, 9]
-    k: int = 3
-    maxSubArr: int = maximumSubArraySum(arr1, k)
+    k2: int = 3
+    maxSubArr: int = maximumSubArraySum(arr1, k2)
     print(maxSubArr)
+
+    # MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS
+    cardPoints: list[int] = [1, 2, 3, 4, 5, 6, 1]
+    k3: int = 3
+    finalScore: int = maxScore(cardPoints, k3)
+    print(finalScore)
 
 
 main()
