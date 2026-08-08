@@ -28,12 +28,63 @@ def findMaxAverage(arr: list[int], k: int) -> float:
     return maxSum / k
 
 
+# MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K (brute force) --> O(n.k) time and O(k)
+def maximumSubArraySum0(arr: list[int], k: int) -> int:
+    maxSum: int = 0
+    n: int = len(arr)
+
+    for i in range(n - k + 1):
+        window = set()
+        currSum = 0
+        isValid = True
+
+        for j in range(i, i + k):
+            if arr[j] in window:
+                isValid = False
+                break
+            window.add(arr[j])
+            currSum += arr[j]
+
+        if isValid:
+            maxSum = max(maxSum, currSum)
+
+    return maxSum
+
+
+# MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K (optimal) --> O(n) time and O(k)
+def maximumSubArraySum(arr: list[int], k: int) -> int:
+    maxSum: int = 0
+    currSum: int = 0
+    window = set()
+    left: int = 0
+
+    for right in range(len(arr)):
+        while arr[right] in window or (right - left + 1) > k:
+            currSum -= arr[left]
+            window.remove(arr[left])
+            left += 1
+
+        currSum += arr[right]
+        window.add(arr[right])
+
+        if (right - left + 1) == k:
+            maxSum = max(currSum, maxSum)
+
+    return maxSum
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
     k: int = 4
     maxAvg: float = findMaxAverage(arrRange, k)
     print(maxAvg)
+
+    # MAXIMUM SUM OF DISTINCT SUBARRAYS WITH LENGTH K
+    arr1: list[int] = [1, 5, 4, 2, 9, 9, 9]
+    k: int = 3
+    maxSubArr: int = maximumSubArraySum(arr1, k)
+    print(maxSubArr)
 
 
 main()
