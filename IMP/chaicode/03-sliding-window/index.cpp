@@ -137,8 +137,8 @@ int lengthOfLongestSubstring0(string s) {
     return maxLen;
 }
 
-// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
-int lengthOfLongestSubstring(string s) {
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (better) --> O(n) time and O(min(n, m)) space
+int lengthOfLongestSubstring1(string s) {
     unordered_set<char> window;
     int maxLen = 0;
     int left = 0;
@@ -151,6 +151,24 @@ int lengthOfLongestSubstring(string s) {
 
         window.insert(s[right]);
         maxLen = max(maxLen, right - left + 1);
+    }
+
+    return maxLen;
+}
+
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(charset) space
+int lengthOfLongestSubstring(string s) {
+    vector<int> last(256, -1);
+    int maxLen = 0;
+    int l = 0;
+
+    for (int r = 0; r < s.length(); r++) {
+        if (last[s[r]] >= l) {
+            l = last[s[r]] + 1;
+        }
+
+        last[s[r]] = r;
+        maxLen = max(maxLen, r - l + 1);
     }
 
     return maxLen;

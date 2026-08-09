@@ -126,8 +126,8 @@ function lengthOfLongestSubstring0(s: string): number {
   return maxLen;
 }
 
-// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
-function lengthOfLongestSubstring(s: string): number {
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (better) --> O(n) time and O(min(n, m)) space
+function lengthOfLongestSubstring1(s: string): number {
   const window = new Set<string>();
   let left = 0;
   let maxLen = 0;
@@ -140,6 +140,27 @@ function lengthOfLongestSubstring(s: string): number {
 
     window.add(s[right]);
     maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
+}
+
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(charset) space
+function lengthOfLongestSubstring(s: string): number {
+  const last = new Map<string, number>();
+  let maxLen = 0;
+  let L = 0;
+
+  for (let R = 0; R < s.length; R++) {
+    const char = s[R];
+    const lastSeen = last.get(char);
+
+    if (lastSeen !== undefined && lastSeen >= L) {
+      L = lastSeen + 1;
+    }
+    last.set(char, R);
+
+    maxLen = Math.max(maxLen, R - L + 1);
   }
 
   return maxLen;

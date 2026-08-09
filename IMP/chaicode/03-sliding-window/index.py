@@ -108,8 +108,8 @@ def lengthOfLongestSubstring0(s: str) -> int:
     return maxLen
 
 
-# LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
-def lengthOfLongestSubstring(s: str) -> int:
+# LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (better) --> O(n) time and O(min(n, m)) space
+def lengthOfLongestSubstring1(s: str) -> int:
     window = set()
     maxLen = 0
     left = 0
@@ -121,6 +121,23 @@ def lengthOfLongestSubstring(s: str) -> int:
 
         window.add(s[right])
         maxLen = max(maxLen, right - left + 1)
+
+    return maxLen
+
+
+# LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(charset) space
+def lengthOfLongestSubstring(s: str) -> int:
+    last = {}
+    maxLen = 0
+    l = 0
+
+    for r in range(len(s)):
+        char = s[r]
+        if char in last and last[char] >= l:
+            l = last[char] + 1
+
+        last[char] = r
+        maxLen = max(maxLen, r - l + 1)
 
     return maxLen
 
