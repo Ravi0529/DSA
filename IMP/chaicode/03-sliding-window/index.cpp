@@ -118,6 +118,44 @@ int maxScore(vector<int>& arr, int k) {
     return maxSum;
 }
 
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (brute force (using set)) --> O(n) time and O(min(n, m)) space
+int lengthOfLongestSubstring0(string s) {
+    int maxLen = 0;
+
+    for (int i = 0; i < s.length(); i++) {
+        unordered_set<char> seen;
+
+        for (int j = i; j < s.length(); j++) {
+            if (seen.count(s[j])) {
+                break;
+            }
+            seen.insert(s[j]);
+            maxLen = max(maxLen, j - i + 1);
+        }
+    }
+
+    return maxLen;
+}
+
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
+int lengthOfLongestSubstring(string s) {
+    unordered_set<char> window;
+    int maxLen = 0;
+    int left = 0;
+
+    for (int right = 0; right < s.length(); right++) {
+        while (window.count(s[right])) {
+            window.erase(s[left]);
+            left++;
+        }
+
+        window.insert(s[right]);
+        maxLen = max(maxLen, right - left + 1);
+    }
+
+    return maxLen;
+}
+
 int main() {
     // MAXIMUM AVERAGE SUBARRAY I
     vector<int> arrRange = {1, 12, -5, -6, 50, 3};
@@ -136,4 +174,9 @@ int main() {
     int k3 = 3;
     int finalScore = maxScore(cardPoints, k3);
     cout << finalScore << endl;
+
+    // LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+    string alphabets = "abcabcbb";
+    int longestSubStr = lengthOfLongestSubstring(alphabets);
+    cout << longestSubStr << endl;
 }

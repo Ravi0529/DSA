@@ -107,6 +107,44 @@ function maxScore(arr: number[], k: number): number {
   return maxSum;
 }
 
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (brute force (using set)) --> O(n) time and O(min(n, m)) space
+function lengthOfLongestSubstring0(s: string): number {
+  let maxLen = 0;
+
+  for (let i = 0; i < s.length; i++) {
+    const seen = new Set<string>();
+
+    for (let j = i; j < s.length; j++) {
+      if (seen.has(s[j])) {
+        break;
+      }
+      seen.add(s[j]);
+      maxLen = Math.max(maxLen, j - i + 1);
+    }
+  }
+
+  return maxLen;
+}
+
+// LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
+function lengthOfLongestSubstring(s: string): number {
+  const window = new Set<string>();
+  let left = 0;
+  let maxLen = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    while (window.has(s[right])) {
+      window.delete(s[left]);
+      left++;
+    }
+
+    window.add(s[right]);
+    maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
+}
+
 function main() {
   // MAXIMUM AVERAGE SUBARRAY I
   const arrRange: number[] = [1, 12, -5, -6, 50, 3];
@@ -125,6 +163,11 @@ function main() {
   const k3: number = 3;
   const finalScore: number = maxScore(cardPoints, k3);
   console.log(finalScore);
+
+  // LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+  const alphabets: string = "abcabcbb";
+  const longestSubStr: number = lengthOfLongestSubstring(alphabets);
+  console.log(longestSubStr);
 }
 
 main();

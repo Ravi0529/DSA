@@ -91,6 +91,40 @@ def maxScore(arr: list[int], k: int) -> int:
     return maxSum
 
 
+# LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (brute force (using set)) --> O(n) time and O(min(n, m)) space
+def lengthOfLongestSubstring0(s: str) -> int:
+    maxLen = 0
+
+    for i in range(len(s)):
+        seen = set()
+
+        for j in range(i, len(s)):
+            if s[j] in seen:
+                break
+
+            seen.add(s[j])
+            maxLen = max(maxLen, j - i + 1)
+
+    return maxLen
+
+
+# LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (optimal) --> O(n) time and O(min(n, m)) space
+def lengthOfLongestSubstring(s: str) -> int:
+    window = set()
+    maxLen = 0
+    left = 0
+
+    for right in range(len(s)):
+        while s[right] in window:
+            window.remove(s[left])
+            left += 1
+
+        window.add(s[right])
+        maxLen = max(maxLen, right - left + 1)
+
+    return maxLen
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
@@ -109,6 +143,11 @@ def main():
     k3: int = 3
     finalScore: int = maxScore(cardPoints, k3)
     print(finalScore)
+
+    # LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+    alphabets: str = "abcabcbb"
+    longestSubStr: int = lengthOfLongestSubstring(alphabets)
+    print(longestSubStr)
 
 
 main()
