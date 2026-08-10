@@ -174,6 +174,54 @@ int lengthOfLongestSubstring(string s) {
     return maxLen;
 }
 
+// LONGEST REPEATING CHARACTER REPLACEMENT (brute force) --> O(n^2) time and O(26) space
+int characterReplacement0(string s, int k) {
+    int n = s.size();
+    int ans = 0;
+
+    for (int i = 0; i < n; i++) {
+        vector<int> freq(26, 0);
+        int maxFreq = 0;
+
+        for (int j = i; j < n; j++) {
+            freq[s[j] - 'A']++;
+            maxFreq = max(maxFreq, freq[s[j] - 'A']);
+
+            int window = j - i + 1;
+
+            if (window - maxFreq <= k) {
+                ans = max(ans, window);
+            }
+        }
+    }
+
+    return ans;
+}
+
+// LONGEST REPEATING CHARACTER REPLACEMENT (optimal) --> O(n) time and O(26) space
+int characterReplacement(string s, int k) {
+    vector<int> freq(26, 0);
+
+    int left = 0;
+    int maxFreq = 0;
+    int ans = 0;
+
+    for (int right = 0; right < s.size(); right++) {
+        freq[s[right] - 'A']++;
+
+        maxFreq = max(maxFreq, freq[s[right] - 'A']);
+
+        while ((right - left + 1) - maxFreq > k) {
+            freq[s[left] - 'A']--;
+            left++;
+        }
+
+        ans = max(ans, right - left + 1);
+    }
+
+    return ans;
+}
+
 int main() {
     // MAXIMUM AVERAGE SUBARRAY I
     vector<int> arrRange = {1, 12, -5, -6, 50, 3};
@@ -197,4 +245,9 @@ int main() {
     string alphabets = "abcabcbb";
     int longestSubStr = lengthOfLongestSubstring(alphabets);
     cout << longestSubStr << endl;
+
+    // LONGEST REPEATING CHARACTER REPLACEMENT
+    string chars = "ABAABABBA";
+    int charReplacement = characterReplacement(chars, 1);
+    cout << charReplacement << endl;
 }

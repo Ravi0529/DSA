@@ -142,6 +142,48 @@ def lengthOfLongestSubstring(s: str) -> int:
     return maxLen
 
 
+# LONGEST REPEATING CHARACTER REPLACEMENT (brute force) --> O(n^2) time and O(26) space
+def characterReplacement0(s: str, k: int) -> int:
+    n = len(s)
+    ans = 0
+
+    for i in range(n):
+        freq = [0] * 26
+        max_freq = 0
+
+        for j in range(i, n):
+            idx = ord(s[j]) - ord("A")
+            freq[idx] += 1
+            max_freq = max(max_freq, freq[idx])
+
+            window = j - i + 1
+
+            if window - max_freq <= k:
+                ans = max(ans, window)
+
+    return ans
+
+
+# LONGEST REPEATING CHARACTER REPLACEMENT (optimal) --> O(n) time and O(26) space
+def characterReplacement(s: str, k: int) -> int:
+    freq = [0] * 26
+    left, maxFreq, ans = 0
+
+    for right in range(len(s)):
+        idx = ord(s[right]) - ord("A")
+        freq[idx] += 1
+
+        maxFreq = max(maxFreq, freq[idx])
+
+        while (right - left + 1) - maxFreq > k:
+            freq[ord(s[right]) - ord("A")] -= 1
+            left += 1
+
+        ans = max(ans, right - left + 1)
+
+    return ans
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
@@ -165,6 +207,11 @@ def main():
     alphabets: str = "abcabcbb"
     longestSubStr: int = lengthOfLongestSubstring(alphabets)
     print(longestSubStr)
+
+    # LONGEST REPEATING CHARACTER REPLACEMENT
+    chars: str = "AABABABBAA"
+    charReplacement: int = characterReplacement(chars, 1)
+    print(charReplacement)
 
 
 main()

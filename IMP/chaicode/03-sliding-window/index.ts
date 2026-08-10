@@ -166,6 +166,57 @@ function lengthOfLongestSubstring(s: string): number {
   return maxLen;
 }
 
+// LONGEST REPEATING CHARACTER REPLACEMENT (brute force) --> O(n^2) time and O(26) space
+function characterReplacement0(s: string, k: number): number {
+  const n = s.length;
+  let ans = 0;
+
+  for (let i = 0; i < n; i++) {
+    const freq = new Array(26).fill(0);
+    let maxFreq = 0;
+
+    for (let j = i; j < n; j++) {
+      const idx = s.charCodeAt(j) - 65;
+      freq[idx]++;
+
+      maxFreq = Math.max(maxFreq, freq[idx]);
+
+      const window = j - i + 1;
+
+      if (window - maxFreq <= k) {
+        ans = Math.max(ans, window);
+      }
+    }
+  }
+
+  return ans;
+}
+
+// LONGEST REPEATING CHARACTER REPLACEMENT (optimal) --> O(n) time and O(26) space
+function characterReplacement(s: string, k: number): number {
+  const freq = new Array(26).fill(0);
+
+  let left = 0;
+  let maxFreq = 0;
+  let ans = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    const idx = s.charCodeAt(right) - 65;
+    freq[idx]++;
+
+    maxFreq = Math.max(maxFreq, freq[idx]);
+
+    while (right - left + 1 - maxFreq > k) {
+      freq[s.charCodeAt(left) - 65]--;
+      left++;
+    }
+
+    ans = Math.max(ans, right - left + 1);
+  }
+
+  return ans;
+}
+
 function main() {
   // MAXIMUM AVERAGE SUBARRAY I
   const arrRange: number[] = [1, 12, -5, -6, 50, 3];
@@ -189,6 +240,11 @@ function main() {
   const alphabets: string = "abcabcbb";
   const longestSubStr: number = lengthOfLongestSubstring(alphabets);
   console.log(longestSubStr);
+
+  // LONGEST REPEATING CHARACTER REPLACEMENT
+  const chars: string = "AABABABBAA";
+  const charReplacement: number = characterReplacement(chars, 1);
+  console.log(charReplacement);
 }
 
 main();
