@@ -222,6 +222,55 @@ int characterReplacement(string s, int k) {
     return ans;
 }
 
+// MINIMUM WINDOW SUBSTRING (optimal) --> O(|s| + |t|) time and O(|t|) space
+string minimumWindowSubstring(string s, string t) {
+    if (s.empty() || t.empty()) return "";
+
+    vector<int> need(128, 0);
+    int required = 0;
+
+    for (char c : t) {
+        if (need[c] == 0) {
+            required++;
+        }
+        need[c]++;
+    }
+
+    vector<int> window(128, 0);
+    int have = 0;
+    int left = 0;
+
+    int minLen = INT_MAX;
+    int minStart = 0;
+
+    for (int right = 0; right < s.length(); right++) {
+        char c = s[right];
+        window[c]++;
+
+        if (need[c] > 0 && window[c] == need[c]) {
+            have++;
+        }
+
+        while (have == required) {
+            if (right - left + 1 < minLen) {
+                minLen = right - left + 1;
+                minStart = left;
+            }
+
+            char leftChar = s[left];
+            window[leftChar]--;
+
+            if (need[leftChar] > 0 && window[leftChar] < need[leftChar]) {
+                have--;
+            }
+
+            left++;
+        }
+    }
+
+    return minLen == INT_MAX ? "" : s.substr(minStart, minLen);
+}
+
 int main() {
     // MAXIMUM AVERAGE SUBARRAY I
     vector<int> arrRange = {1, 12, -5, -6, 50, 3};
@@ -250,4 +299,10 @@ int main() {
     string chars = "ABAABABBA";
     int charReplacement = characterReplacement(chars, 1);
     cout << charReplacement << endl;
+
+    // MINIMUM WINDOW SUBSTRING
+    string s = "BANCABYUHNFRDCAB";
+    string t = "ABC";
+    string minWindow = minimumWindowSubstring(s, t);
+    cout << minWindow << endl;
 }

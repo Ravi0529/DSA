@@ -217,6 +217,51 @@ function characterReplacement(s: string, k: number): number {
   return ans;
 }
 
+// MINIMUM WINDOW SUBSTRING (optimal) --> O(|s| + |t|) time and O(|t|) space
+function minimumWindowString(s: string, t: string): string {
+  if (s.length === 0 || t.length === 0) return "";
+
+  const need = new Map<string, number>();
+  for (let i = 0; i < t.length; i++) {
+    const char = t[i];
+    need.set(char, (need.get(char) || 0) + 1);
+  }
+
+  const required = need.size;
+  let have = 0;
+  const window = new Map<string, number>();
+
+  let left = 0;
+  let minLen = Infinity;
+  let minStart = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    const char = s[right];
+    window.set(char, (window.get(char) || 0) + 1);
+
+    if (need.has(char) && window.get(char) === need.get(char)) {
+      have++;
+    }
+
+    while (have === required) {
+      if (right - left + 1 < minLen) {
+        minLen = right - left + 1;
+        minStart = left;
+      }
+
+      const leftChar = s[left];
+      window.set(leftChar, window.get(leftChar)! - 1);
+
+      if (need.has(leftChar) && window.get(leftChar)! < need.get(leftChar)!) {
+        have--;
+      }
+      left++;
+    }
+  }
+
+  return minLen === Infinity ? "" : s.substring(minStart, minStart + minLen);
+}
+
 function main() {
   // MAXIMUM AVERAGE SUBARRAY I
   const arrRange: number[] = [1, 12, -5, -6, 50, 3];
@@ -245,6 +290,12 @@ function main() {
   const chars: string = "AABABABBAA";
   const charReplacement: number = characterReplacement(chars, 1);
   console.log(charReplacement);
+
+  // MINIMUM WINDOW SUBSTRING
+  const s: string = "BANCFERSNBVASEF";
+  const t: string = "ABC";
+  const minWindow: string = minimumWindowString(s, t);
+  console.log(minWindow);
 }
 
 main();

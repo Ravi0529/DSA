@@ -184,6 +184,47 @@ def characterReplacement(s: str, k: int) -> int:
     return ans
 
 
+# MINIMUM WINDOW SUBSTRING (optimal) --> O(|s| + |t|) time and O(|t|) space
+def minimumWindowSubstring(s: str, t: str) -> int:
+    if not t or not s:
+        return ""
+
+    need = {}
+    for char in t:
+        need[char] = need.get(char, 0) + 1
+
+    required = len(need)
+    window = {}
+    have = 0
+    left = 0
+
+    min_len = float("inf")
+    best_indices = [-1, -1]
+
+    for right in range(len(s)):
+        char = s[right]
+        window[char] = window.get(char, 0) + 1
+
+        if char in need and window[char] == need[char]:
+            have += 1
+
+        while have == required:
+            if (right - left + 1) < min_len:
+                min_len = right - left + 1
+                best_indices = [left, right]
+
+            left_char = s[left]
+            window[left_char] -= 1
+
+            if left_char in need and window[left_char] < need[left_char]:
+                have -= 1
+
+            left += 1
+
+    l, r = best_indices
+    return s[l : r + 1] if min_len != float("inf") else ""
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
@@ -212,6 +253,12 @@ def main():
     chars: str = "AABABABBAA"
     charReplacement: int = characterReplacement(chars, 1)
     print(charReplacement)
+
+    # MINIMUM WINDOW SUBSTRING
+    s: str = "BANCFETGAXCBWAC"
+    t: str = "ABC"
+    minWindow: str = minimumWindowSubstring(s, t)
+    print(minWindow)
 
 
 main()
