@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <unordered_set>
 #include <string>
+#include <deque>
 #include <climits>
 using namespace std;
 
@@ -271,6 +272,55 @@ string minimumWindowSubstring(string s, string t) {
     return minLen == INT_MAX ? "" : s.substr(minStart, minLen);
 }
 
+// PERMUTATION IN STRING (optimal) --> O(n) time and O(k) space
+bool checkInclusion(string s1, string s2) {
+    int k = s1.length();
+    int n = s2.length();
+    if (k > n) return false;
+
+    vector<int> target(26, 0);
+    vector<int> window(26, 0);
+
+    for (int i = 0; i < k; i++) {
+        target[s1[i] - 'a']++;
+        window[s2[i] - 'a']++;
+    }
+
+    if (target == window) return true;
+
+    for (int right = k; right < n; right++) {
+        window[s2[right] - 'a']++;
+        window[s2[right - k] - 'a']--;
+        if (target == window) return true;
+    }
+
+    return false;
+}
+
+// SLIDING WINDOW MAXIMUM (optimal) --> O(n) time and O(1) space
+vector<int> maxSlidingWindow(vector<int>& nums, int k) {
+    vector<int> ans;
+    deque<int> dq;
+        
+    for (int i = 0; i < nums.size(); i++) {
+        while (!dq.empty() && nums[dq.back()] <= nums[i]) {
+            dq.pop_back();
+        }
+            
+        dq.push_back(i);
+            
+        if (dq.front() <= i - k) {
+            dq.pop_front();
+        }
+            
+        if (i >= k - 1) {
+            ans.push_back(nums[dq.front()]);
+        }
+    }
+        
+    return ans;
+}
+
 int main() {
     // MAXIMUM AVERAGE SUBARRAY I
     vector<int> arrRange = {1, 12, -5, -6, 50, 3};
@@ -305,4 +355,19 @@ int main() {
     string t = "ABC";
     string minWindow = minimumWindowSubstring(s, t);
     cout << minWindow << endl;
+
+    // PERMUTATION IN STRING
+    string s1 = "abc";
+    string s2 = "eidbaooo";
+    bool permutationStr = checkInclusion(s1, s2);
+    cout << permutationStr << endl;
+    
+    // SLIDING WINDOW MAXIMUM
+    vector<int> numsArr = {1, 3, -1, 3, 5, 6, 7};
+    int k4 = 3;
+    vector<int> maxOutputs = maxSlidingWindow(numsArr, k4);
+    for (int num : maxOutputs) {
+        cout << num << " ";
+    }
+    cout << endl;
 }

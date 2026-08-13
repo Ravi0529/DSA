@@ -262,6 +262,63 @@ function minimumWindowString(s: string, t: string): string {
   return minLen === Infinity ? "" : s.substring(minStart, minStart + minLen);
 }
 
+// PERMUTATION IN STRING (optimal) --> O(n) time and O(k) space
+function checkInclusion(s1: string, s2: string): boolean {
+  const k = s1.length;
+  const n = s2.length;
+  if (k > n) return false;
+
+  const target = new Array(26).fill(0);
+  const window = new Array(26).fill(0);
+
+  for (let i = 0; i < k; i++) {
+    target[s1.charCodeAt(i) - 97]++;
+    window[s2.charCodeAt(i) - 97]++;
+  }
+
+  const isMatch = () => {
+    for (let i = 0; i < 26; i++) {
+      if (target[i] !== window[i]) return false;
+    }
+    return true;
+  };
+
+  if (isMatch()) return true;
+
+  for (let right = k; right < n; right++) {
+    window[s2.charCodeAt(right) - 97]++;
+    window[s2.charCodeAt(right - k) - 97]--;
+
+    if (isMatch()) return true;
+  }
+
+  return false;
+}
+
+// SLIDING WINDOW MAXIMUM (optimal) --> O(n) time and O(1) space
+function maxSlidingWindow(nums: number[], k: number): number[] {
+  const ans: number[] = [];
+  const dq: number[] = [];
+  let head = 0;
+
+  for (let i = 0; i < nums.length; i++) {
+    while (dq.length > head && nums[dq[dq.length - 1]] <= nums[i]) {
+      dq.pop();
+    }
+
+    dq.push(i);
+
+    if (dq[head] <= i - k) {
+      head++;
+    }
+    if (i >= k - 1) {
+      ans.push(nums[dq[head]]);
+    }
+  }
+
+  return ans;
+}
+
 function main() {
   // MAXIMUM AVERAGE SUBARRAY I
   const arrRange: number[] = [1, 12, -5, -6, 50, 3];
@@ -296,6 +353,18 @@ function main() {
   const t: string = "ABC";
   const minWindow: string = minimumWindowString(s, t);
   console.log(minWindow);
+
+  // PERMUTATION IN STRING
+  const s1: string = "ab";
+  const s2: string = "eidbaooo";
+  const isPermutation: boolean = checkInclusion(s1, s2);
+  console.log(isPermutation);
+
+  // SLIDING WINDOW MAXIMUM
+  const numsArr: number[] = [1, 3, -1, 3, 5, 6, 7];
+  const k4: number = 3;
+  const maxOutputs: number[] = maxSlidingWindow(numsArr, k4);
+  console.log(maxOutputs);
 }
 
 main();

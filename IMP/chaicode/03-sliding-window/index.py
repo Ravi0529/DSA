@@ -225,6 +225,55 @@ def minimumWindowSubstring(s: str, t: str) -> int:
     return s[l : r + 1] if min_len != float("inf") else ""
 
 
+# PERMUTATION IN STRING (optimal) --> O(n) time and O(k) space
+from collections import deque
+
+
+def checkInclusion(s1: str, s2: str) -> bool:
+    k = len(s1)
+    n = len(s2)
+    if k > n:
+        return False
+
+    target = [0] * 26
+    window = [0] * 26
+
+    for i in range(k):
+        target[ord(s1[i]) - ord("a")] += 1
+        window[ord(s2[i]) - ord("a")] += 1
+
+    if target == window:
+        return True
+
+    for right in range(k, n):
+        window[ord(s2[right]) - ord("a")] += 1
+        window[ord(s2[right - k]) - ord("a")] -= 1
+
+        if target == window:
+            return True
+
+    return False
+
+
+# SLIDING WINDOW MAXIMUM (optimal) --> O(n) time and O(1) space
+def maxSlidingWindow(nums: list[int], k: int) -> list[int]:
+    ans = []
+    dq = deque()
+
+    for i in range(len(nums)):
+        while dq and nums[dq[-1]] <= nums[i]:
+            dq.pop()
+
+        dq.append(i)
+
+        if dq[0] <= i - k:
+            dq.popleft()
+        if i >= k - 1:
+            ans.append(nums[dq[0]])
+
+    return ans
+
+
 def main():
     # MAXIMUM AVERAGE SUBARRAY I
     arrRange: list[int] = [1, 12, -5, -6, 50, 3]
@@ -259,6 +308,18 @@ def main():
     t: str = "ABC"
     minWindow: str = minimumWindowSubstring(s, t)
     print(minWindow)
+
+    # PERMUTATION IN STRING
+    s1: str = "ab"
+    s2: str = "eidbaooo"
+    isPermutation: bool = checkInclusion(s1, s2)
+    print(isPermutation)
+
+    # SLIDING WINDOW MAXIMUM
+    numsArr: list[int] = [1, 3, -1, 3, 5, 6, 7]
+    k4: int = 3
+    maxOutputs: list[int] = maxSlidingWindow(numsArr, k4)
+    print(maxOutputs)
 
 
 main()
