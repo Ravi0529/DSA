@@ -39,11 +39,47 @@ function isValid(s: string): boolean {
   return stack.length === 0;
 }
 
+// DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
+function decodeString(s: string): string {
+  const counts: number[] = [];
+  const strings: string[] = [];
+
+  let currentString = "";
+  let k = 0;
+
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+
+    if (ch >= "0" && ch <= "9") {
+      k = k * 10 + parseInt(ch, 10);
+    } else if (ch === "[") {
+      counts.push(k);
+      strings.push(currentString);
+      k = 0;
+      currentString = "";
+    } else if (ch === "]") {
+      const prevString = strings.pop()!;
+      const count = counts.pop()!;
+
+      currentString = prevString + currentString.repeat(count);
+    } else {
+      currentString += ch;
+    }
+  }
+
+  return currentString;
+}
+
 function main() {
   // VALID PARENTHESES
   const parentheses: string = "[({})]";
   const isValidStr: boolean = isValid(parentheses);
   console.log(isValidStr);
+
+  // DECODED STRING
+  const str1: string = "3[a2[c]]";
+  const decodedStr: string = decodeString(str1);
+  console.log(decodedStr);
 }
 
 main();

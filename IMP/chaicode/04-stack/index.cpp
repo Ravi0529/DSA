@@ -54,9 +54,51 @@ bool isValid(string s) {
     return st.empty();
 }
 
+// DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
+string decodeString(string s) {
+    stack<int> counts;
+    stack<string> strings;
+    string currentString = "";
+    int k = 0;
+
+    for (char ch : s) {
+        if (isdigit(ch)) {
+            k = k * 10 + (ch - '0');
+        } else if (ch == '[') {
+            counts.push(k);
+            strings.push(currentString);
+            k = 0;
+            currentString = "";
+        } else if (ch == ']') {
+            string decodedString = strings.top();
+            strings.pop();
+
+            int count = counts.top();
+            counts.pop();
+
+            for (int i = 0; i < count; i++) {
+                decodedString += currentString;
+            }
+            currentString = decodedString;
+        } else {
+            currentString += ch;
+        }
+    }
+
+    return currentString;
+}
+
 int main() {
      // VALID PARENTHESE
      string parentheses = "{[()]}";
      bool isValidStr = isValid(parentheses);
      cout << isValidStr << endl;
+
+     // DECODE STRING
+     string str1 = "3[a2[c]]";
+     string decodedStr = decodeString(str1);
+     for (char c : decodedStr) {
+        cout << c;
+     }
+     cout << endl;
 }

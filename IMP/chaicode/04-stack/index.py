@@ -29,11 +29,38 @@ def isValid(s: str) -> bool:
     return not stack
 
 
+# DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
+def decodeString(s: str) -> str:
+    stack = []
+    curr_str = ""
+    curr_num = 0
+
+    for ch in s:
+        if ch.isdigit():
+            curr_num = curr_num * 10 + int(ch)
+        elif ch == "[":
+            stack.append((curr_num, curr_str))
+            curr_num = 0
+            curr_str = ""
+        elif ch == "]":
+            prev_num, prev_str = stack.pop()
+            curr_str = prev_str + (curr_str * prev_num)
+        else:
+            curr_str += ch
+
+    return curr_str
+
+
 def main():
     # VALID PARENTHESE
     parentheses: str = "({[]})"
     isValidStr: bool = isValid(parentheses)
     print(isValidStr)
+
+    # DECODED STRING
+    str1: str = "3[a2[c]]"
+    decodedStr: str = decodeString(str1)
+    print(decodedStr)
 
 
 main()
