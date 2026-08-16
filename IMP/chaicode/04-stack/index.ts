@@ -70,6 +70,28 @@ function decodeString(s: string): string {
   return currentString;
 }
 
+// LONGEST VALID PARENTHESES (optimal) --> O(n) time and space
+function longestValidParentheses(s: string): number {
+  const stack: number[] = [-1];
+  let best = 0;
+
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] == "(") {
+      stack.push(i);
+    } else {
+      stack.pop();
+
+      if (stack.length === 0) {
+        stack.push(i);
+      } else {
+        best = Math.max(best, i - stack[stack.length - 1]);
+      }
+    }
+  }
+
+  return best;
+}
+
 function main() {
   // VALID PARENTHESES
   const parentheses: string = "[({})]";
@@ -80,6 +102,11 @@ function main() {
   const str1: string = "3[a2[c]]";
   const decodedStr: string = decodeString(str1);
   console.log(decodedStr);
+
+  // LONGEST VALID PARENTHESES
+  const str2: string = ")()())";
+  const longestParentheses: number = longestValidParentheses(str2);
+  console.log(longestParentheses);
 }
 
 main();

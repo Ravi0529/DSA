@@ -88,6 +88,29 @@ string decodeString(string s) {
     return currentString;
 }
 
+// LONGEST VALID PARENTHESES (optimal) --> O(n) time and space
+int longestValidParentheses(string s) {
+    stack<int> st;
+    st.push(-1);
+    int best = 0;
+
+    for (int i = 0; i < s.length(); i++) {
+        if (s[i] == '(') {
+            st.push(i);
+        } else {
+            st.pop();
+
+            if (st.empty()) {
+                st.push(i);
+            } else {
+                best = max(best, i - st.top());
+            }
+        }
+    }
+
+    return best;
+}
+
 int main() {
      // VALID PARENTHESE
      string parentheses = "{[()]}";
@@ -101,4 +124,9 @@ int main() {
         cout << c;
      }
      cout << endl;
+
+     // LONGEST VALID PARENTHESES
+     string str2 = ")()())";
+     int longestParentheses = longestValidParentheses(str2);
+     cout << longestParentheses << endl;
 }

@@ -51,6 +51,25 @@ def decodeString(s: str) -> str:
     return curr_str
 
 
+# LONGEST VALID PARENTHESES (optimal) --> O(n) time and space
+def longestValidParentheses(s: str) -> int:
+    stack = [-1]
+    best = 0
+
+    for i in range(len(s)):
+        if s[i] == "(":
+            stack.append(i)
+        else:
+            stack.pop()
+
+            if not stack:
+                stack.append(i)
+            else:
+                best = max(best, i - stack[-1])
+
+    return best
+
+
 def main():
     # VALID PARENTHESE
     parentheses: str = "({[]})"
@@ -61,6 +80,11 @@ def main():
     str1: str = "3[a2[c]]"
     decodedStr: str = decodeString(str1)
     print(decodedStr)
+
+    # Longest Valid Parentheses
+    str2: str = ")()())"
+    longestParentheses: int = longestValidParentheses(str2)
+    print(longestParentheses)
 
 
 main()
