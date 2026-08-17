@@ -70,6 +70,22 @@ def longestValidParentheses(s: str) -> int:
     return best
 
 
+# DAILY TEMPERATURES (optimal) --> O(n) time and space
+def dailyTemperatures(temp: list[int]) -> list[int]:
+    n: int = len(temp)
+    ans = [0] * n
+    stack = []
+
+    for i in range(n):
+        while stack and temp[stack[-1]] < temp[i]:
+            j = stack.pop()
+            ans[j] = i - j
+
+        stack.append(i)
+
+    return ans
+
+
 def main():
     # VALID PARENTHESE
     parentheses: str = "({[]})"
@@ -85,6 +101,11 @@ def main():
     str2: str = ")()())"
     longestParentheses: int = longestValidParentheses(str2)
     print(longestParentheses)
+
+    # DAILY TEMPERATURES
+    temp: list[int] = [73, 74, 75, 71, 69, 72, 76, 73]
+    tempResult: list[int] = dailyTemperatures(temp)
+    print(tempResult)
 
 
 main()

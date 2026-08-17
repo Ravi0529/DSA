@@ -92,6 +92,28 @@ function longestValidParentheses(s: string): number {
   return best;
 }
 
+// DAILY TEMPERATURES (optimal) --> O(n) time and space
+function dailyTemperatures(temp: number[]): number[] {
+  const n: number = temp.length;
+  let ans: number[] = new Array(n).fill(0);
+  let stack: number[] = [];
+
+  for (let i = 0; i < n; i++) {
+    while (stack.length > 0 && temp[stack[stack.length - 1]] < temp[i]) {
+      const j = stack.pop();
+
+      if (j === undefined) {
+        continue;
+      }
+
+      ans[j] = i - j;
+    }
+    stack.push(i);
+  }
+
+  return ans;
+}
+
 function main() {
   // VALID PARENTHESES
   const parentheses: string = "[({})]";
@@ -107,6 +129,11 @@ function main() {
   const str2: string = ")()())";
   const longestParentheses: number = longestValidParentheses(str2);
   console.log(longestParentheses);
+
+  // DAILY TEMPERATURES
+  const temp: number[] = [73, 74, 75, 71, 69, 72, 76, 73];
+  const tempResult: number[] = dailyTemperatures(temp);
+  console.log(tempResult);
 }
 
 main();

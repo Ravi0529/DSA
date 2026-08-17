@@ -111,6 +111,25 @@ int longestValidParentheses(string s) {
     return best;
 }
 
+// DAILY TEMPERATURES (optimal) --> O(n) time and space
+vector<int> dailyTemperatures(vector<int>& temp) {
+    int n = temp.size();
+
+    vector<int> ans(n, 0);
+    stack<int> st;
+
+    for (int i = 0; i < n; i++) {
+        while (!st.empty() && temp[st.top()] < temp[i]) {
+            int j = st.top();
+            st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+
+    return ans;
+}
+
 int main() {
      // VALID PARENTHESE
      string parentheses = "{[()]}";
@@ -129,4 +148,12 @@ int main() {
      string str2 = ")()())";
      int longestParentheses = longestValidParentheses(str2);
      cout << longestParentheses << endl;
+
+     // DAILY TEMPERATURES
+     vector<int> temp = {73, 74, 75, 71, 69, 72, 76, 73};
+     vector<int> tempResult = dailyTemperatures(temp);
+     for (int s : tempResult) {
+        cout << s;
+     }
+     cout << endl;
 }
