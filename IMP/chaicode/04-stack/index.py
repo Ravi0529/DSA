@@ -86,6 +86,26 @@ def dailyTemperatures(temp: list[int]) -> list[int]:
     return ans
 
 
+# LARGEST RECTANGLE IN HISTOGRAM (optimal) --> O(n) time and space
+def largestRectangleArea(arr: list[int]) -> int:
+    stack: list[int] = []
+    maxArea: int = 0
+    n: int = len(arr)
+
+    for i in range(n + 1):
+        currHeight = 0 if i == n else arr[i]
+
+        while stack and currHeight < arr[stack[-1]]:
+            h = arr[stack.pop()]
+            w = i if not stack else i - stack[-1] - 1
+
+            maxArea = max(maxArea, h * w)
+
+        stack.append(i)
+
+    return maxArea
+
+
 def main():
     # VALID PARENTHESE
     parentheses: str = "({[]})"
@@ -106,6 +126,11 @@ def main():
     temp: list[int] = [73, 74, 75, 71, 69, 72, 76, 73]
     tempResult: list[int] = dailyTemperatures(temp)
     print(tempResult)
+
+    # LARGEST RECTANGLE IN HISTOGRAM
+    hist: list[int] = [2, 1, 5, 6, 2, 3]
+    largestArea: int = largestRectangleArea(hist)
+    print(largestArea)
 
 
 main()

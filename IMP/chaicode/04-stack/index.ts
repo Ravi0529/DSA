@@ -114,6 +114,26 @@ function dailyTemperatures(temp: number[]): number[] {
   return ans;
 }
 
+// LARGEST RECTANGLE IN HISTOGRAM (optimal) --> O(n) time and space
+function largestRectangleArea(arr: number[]): number {
+  let stack: number[] = [];
+  let maxArea: number = 0;
+  const n: number = arr.length;
+
+  for (let i = 0; i <= n; i++) {
+    let currHeight = i == n ? 0 : arr[i];
+
+    while (stack.length > 0 && currHeight < arr[stack.length - 1]) {
+      const h = arr[stack.pop()!];
+      const w = stack.length === 0 ? i : i - stack[stack.length - 1] - 1;
+
+      maxArea = Math.max(maxArea, h * w);
+    }
+  }
+
+  return maxArea;
+}
+
 function main() {
   // VALID PARENTHESES
   const parentheses: string = "[({})]";
@@ -134,6 +154,11 @@ function main() {
   const temp: number[] = [73, 74, 75, 71, 69, 72, 76, 73];
   const tempResult: number[] = dailyTemperatures(temp);
   console.log(tempResult);
+
+  // LARGEST RECTANGLE IN HISTOGRAM
+  const hist: number[] = [2, 1, 5, 6, 2, 3];
+  const largestArea: number = largestRectangleArea(hist);
+  console.log(largestArea);
 }
 
 main();

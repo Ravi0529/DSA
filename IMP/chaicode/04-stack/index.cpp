@@ -130,6 +130,28 @@ vector<int> dailyTemperatures(vector<int>& temp) {
     return ans;
 }
 
+// LARGEST RECTANGLE IN HISTOGRAM (optimal) --> O(n) time and space
+int largestRectangleArea(vector<int>& arr) {
+    stack<int> st;
+    int maxArea = 0;
+    int n = arr.size();
+
+    for (int i = 0; i <= n; i++) {
+        int currHeight = (i == n) ? 0 : arr[i];
+
+        while (!st.empty() && currHeight < arr[st.top()]) {
+            int h = arr[st.top()];
+            st.pop();
+
+            int w = st.empty() ? i : i - st.top() - 1;
+            maxArea = max(maxArea, h * w);
+        }
+        st.push(i);
+    }
+
+    return maxArea;
+}
+
 int main() {
      // VALID PARENTHESE
      string parentheses = "{[()]}";
@@ -156,4 +178,9 @@ int main() {
         cout << s;
      }
      cout << endl;
+
+     // LARGEST RECTANGLE IN HISTOGRAM
+     vector<int> hist = {2, 1, 5, 6, 2, 3};
+     int largestArea = largestRectangleArea(hist);
+     cout << largestArea;
 }
