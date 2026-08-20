@@ -106,6 +106,54 @@ def largestRectangleArea(arr: list[int]) -> int:
     return maxArea
 
 
+# MIN STACK (optimal) --> O(1) time per operation and O(n) space
+class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.minStack = []
+
+        def push(self, val: int) -> None:
+            self.stack.append(val)
+
+            if not self.minStack:
+                self.minStack.append(val)
+            else:
+                self.minStack.append(min(val, self.minStack[-1]))
+
+        def pop(self) -> None:
+            self.stack.pop()
+            self.minStack.pop()
+
+        def top(self) -> int:
+            return self.stack[-1]
+
+        def getMin(self) -> int:
+            return self.minStack[-1]
+
+
+# EVALUATE REVERSE POLISH NOTATION (optimal) --> O(n) time and space
+def evalRPN(tokens: list[str]) -> int:
+    stack = []
+
+    for token in tokens:
+        if token in {"+", "-", "*", "/"}:
+            right = stack.pop()
+            left = stack.pop()
+
+            if token == "+":
+                stack.append(left + right)
+            elif token == "-":
+                stack.append(left - right)
+            elif token == "*":
+                stack.append(left * right)
+            elif token == "/":
+                stack.append(int(left / right))
+        else:
+            stack.append(int(token))
+
+    return stack[0]
+
+
 def main():
     # VALID PARENTHESE
     parentheses: str = "({[]})"
@@ -131,6 +179,21 @@ def main():
     hist: list[int] = [2, 1, 5, 6, 2, 3]
     largestArea: int = largestRectangleArea(hist)
     print(largestArea)
+
+    # MIN STACK
+    minStack: MinStack = MinStack()
+    minStack.push(-2)
+    minStack.push(0)
+    minStack.push(-3)
+    print(minStack.getMin())  # return -3
+    minStack.pop()
+    print(minStack.top())  # return 0
+    print(minStack.getMin())  # return -2
+
+    # EVALUATE REVERSE POLISH NOTATION
+    tokens: list[str] = ["3", "2", "+", "1", "/"]
+    finalResult: int = evalRPN(tokens)
+    print(finalResult)
 
 
 main()

@@ -134,6 +134,60 @@ function largestRectangleArea(arr: number[]): number {
   return maxArea;
 }
 
+// MIN STACK (optimal) --> O(1) time per operation and O(n) space
+class MinStack {
+  private stack: number[] = [];
+  private minStack: number[] = [];
+
+  constructor() {}
+
+  push(val: number): void {
+    this.stack.push(val);
+
+    if (this.minStack.length === 0) {
+      this.minStack.push(val);
+    } else {
+      this.minStack.push(
+        Math.min(val, this.minStack[this.minStack.length - 1]),
+      );
+    }
+  }
+
+  pop(): void {
+    this.stack.pop();
+    this.minStack.pop();
+  }
+
+  top(): number {
+    return this.stack[this.stack.length - 1];
+  }
+
+  getMin(): number {
+    return this.minStack[this.minStack.length - 1];
+  }
+}
+
+// EVALUATE REVERSE POLISH NOTATION (optimal) --> O(n) time and space
+function evalRPN(tokens: string[]): number {
+  const stack: number[] = [];
+
+  for (const token of tokens) {
+    if (token === "+" || token === "-" || token === "*" || token === "/") {
+      const b = stack.pop()!;
+      const a = stack.pop()!;
+
+      if (token === "+") stack.push(a + b);
+      else if (token === "-") stack.push(a - b);
+      else if (token === "*") stack.push(a * b);
+      else if (token === "/") stack.push(Math.trunc(a / b));
+    } else {
+      stack.push(parseInt(token, 10));
+    }
+  }
+
+  return stack[0];
+}
+
 function main() {
   // VALID PARENTHESES
   const parentheses: string = "[({})]";
@@ -159,6 +213,21 @@ function main() {
   const hist: number[] = [2, 1, 5, 6, 2, 3];
   const largestArea: number = largestRectangleArea(hist);
   console.log(largestArea);
+
+  // MIN STACK
+  const minStack: MinStack = new MinStack();
+  minStack.push(-2);
+  minStack.push(0);
+  minStack.push(-3);
+  console.log(minStack.getMin());
+  minStack.pop();
+  console.log(minStack.top());
+  console.log(minStack.getMin());
+
+  // EVALUATE REVERSE POLISH NOTATION
+  const tokens: string[] = ["3", "2", "+", "1", "/"];
+  const finalResult: number = evalRPN(tokens);
+  console.log(finalResult);
 }
 
 main();
