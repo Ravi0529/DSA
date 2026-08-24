@@ -33,6 +33,82 @@ class Solution:
 
         return newHead
 
+    # MERGE TWO SORTED LINKED LISTS (brute force) --> O((m + n) log(m + n)) time and O(m + n) space
+    def mergeTwoLists(
+        self, list1: Optional[ListNode], list2: Optional[ListNode]
+    ) -> Optional[ListNode]:
+        mergedList = []
+        while list1 and list2:
+            if list1.val < list2.val:
+                mergedList.append(list1.val)
+                list1 = list1.next
+            else:
+                mergedList.append(list2.val)
+                list2 = list2.next
+
+        while list1:
+            mergedList.append(list1.val)
+            list1 = list1.next
+
+        while list2:
+            mergedList.append(list2.val)
+            list2 = list2.next
+
+        dummyHead = ListNode(0)
+        curr = dummyHead
+        for val in mergedList:
+            curr.next = ListNode(val)
+            curr = curr.next
+
+        return dummyHead.next
+
+    # MERGE TWO SORTED LINKED LISTS (brute force) --> O(m + n) time and O(1) space
+    def mergeTwoListsTwoPointers(
+        self, list1: Optional[ListNode], list2: Optional[ListNode]
+    ) -> Optional[ListNode]:
+        dummyHead = ListNode(0)
+        curr = dummyHead
+
+        while list1 and list2:
+            if list1.val < list2.val:
+                curr.next = list1
+                list1 = list1.next
+            else:
+                curr.next = list2
+                list2 = list2.next
+            curr = curr.next
+
+        if list1:
+            curr.next = list1
+        elif list2:
+            curr.next = list2
+
+        return dummyHead.next
+
+    # ADD TWO NUMBERS (optimal) --> O(max(m, n)) time and space
+    def addTwoNumbers(
+        self, l1: Optional[ListNode], l2: Optional[ListNode]
+    ) -> Optional[ListNode]:
+        dummyHead = ListNode(0)
+        curr = dummyHead
+        carry = 0
+
+        while l1 or l2 or carry:
+            val1 = l1.val if l1 else 0
+            val2 = l2.val if l2 else 0
+
+            total = val1 + val2 + carry
+            carry = total // 10
+            curr.next = ListNode(total % 10)
+            curr = curr.next
+
+            if l1:
+                l1 = l1.next
+            if l2:
+                l2 = l2.next
+
+        return dummyHead.next
+
 
 def main():
     # REVERSE LINKED LIST
@@ -55,6 +131,49 @@ def main():
 
     print("Reversed Linked List (Recursive):")
     curr = reversedRecursiveList
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
+
+    # MERGE TWO SORTED LINKED LISTS
+    list1 = ListNode(1)
+    list1.next = ListNode(2)
+    list1.next.next = ListNode(4)
+
+    list2 = ListNode(1)
+    list2.next = ListNode(3)
+    list2.next.next = ListNode(4)
+
+    mergedList = sol.mergeTwoLists(list1, list2)
+    mergedTwoPointers = sol.mergeTwoListsTwoPointers(list1, list2)
+
+    print("Merged Linked List (Brute Force):")
+    curr = mergedList
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
+
+    print("Merged Linked List (Two Pointers):")
+    curr = mergedTwoPointers
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
+
+    # ADD TWO NUMBERS
+    l1 = ListNode(2)
+    l1.next = ListNode(4)
+    l1.next.next = ListNode(3)
+
+    l2 = ListNode(5)
+    l2.next = ListNode(6)
+    l2.next.next = ListNode(4)
+
+    sumList = sol.addTwoNumbers(l1, l2)
+    print("Sum of Two Numbers:")
+    curr = sumList
     while curr:
         print(curr.val, end=" -> ")
         curr = curr.next

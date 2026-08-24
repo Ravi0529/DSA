@@ -37,30 +37,162 @@ function reverseListRecursive(head: ListNode | null): ListNode | null {
   return newHead;
 }
 
+// MERGE TWO SORTED LINKED LISTS (brute force) --> O((m + n) log(m + n)) time and O(m + n) space
+function mergeTwoLists(
+  list1: ListNode | null,
+  list2: ListNode | null,
+): ListNode | null {
+  const mergedList: number[] = [];
+
+  while (list1 !== null) {
+    mergedList.push(list1.val);
+    list1 = list1.next;
+  }
+
+  while (list2 !== null) {
+    mergedList.push(list2.val);
+    list2 = list2.next;
+  }
+
+  mergedList.sort((a, b) => a - b);
+
+  const dummy: ListNode = new ListNode(0);
+  let current: ListNode = dummy;
+
+  for (const val of mergedList) {
+    current.next = new ListNode(val);
+    current = current.next;
+  }
+
+  return dummy.next;
+}
+// MERGE TWO SORTED LINKED LISTS (brute force) --> O(m + n) time and O(1) space
+function mergeTwoListsTwoPointers(
+  list1: ListNode | null,
+  list2: ListNode | null,
+): ListNode | null {
+  const dummy: ListNode = new ListNode(0);
+  let current: ListNode = dummy;
+
+  while (list1 !== null && list2 !== null) {
+    if (list1.val < list2.val) {
+      current.next = list1;
+      list1 = list1.next;
+    } else {
+      current.next = list2;
+      list2 = list2.next;
+    }
+    current = current.next;
+  }
+
+  if (list1 !== null) {
+    current.next = list1;
+  } else if (list2 !== null) {
+    current.next = list2;
+  }
+
+  return dummy.next;
+}
+
+// ADD TWO NUMBERS (optimal) --> O(max(m, n)) time and space
+function addTwoNumbers(
+  l1: ListNode | null,
+  l2: ListNode | null,
+): ListNode | null {
+  const dummyHead: ListNode = new ListNode(0);
+  let curr: ListNode | null = dummyHead;
+  let carry: number = 0;
+
+  while (l1 || l2 || carry) {
+    const val1: number = l1 ? l1.val : 0;
+    const val2: number = l2 ? l2.val : 0;
+
+    const total: number = val1 + val2 + carry;
+    carry = Math.floor(total / 10);
+    curr.next = new ListNode(total % 10);
+    curr = curr.next;
+
+    if (l1) {
+      l1 = l1.next;
+    }
+    if (l2) {
+      l2 = l2.next;
+    }
+  }
+
+  return dummyHead.next;
+}
+
 function main() {
-    // REVERSE LINKED LIST
-    const head: ListNode = new ListNode(1);
-    head.next = new ListNode(2);
-    head.next.next = new ListNode(3);
-    head.next.next.next = new ListNode(4);
-    head.next.next.next.next = new ListNode(5);
+  // REVERSE LINKED LIST
+  const head: ListNode = new ListNode(1);
+  head.next = new ListNode(2);
+  head.next.next = new ListNode(3);
+  head.next.next.next = new ListNode(4);
+  head.next.next.next.next = new ListNode(5);
 
-    const reversed: ListNode | null = reverseList(head);
-    const reversedRecursive: ListNode | null = reverseListRecursive(reversed);
+  const reversed: ListNode | null = reverseList(head);
+  const reversedRecursive: ListNode | null = reverseListRecursive(reversed);
 
-    console.log("Reversed Linked List (Iterative):");
-    let curr: ListNode | null = reversed;
-    while (curr !== null) {
-        console.log(curr.val);
-        curr = curr.next;
-    }
+  console.log("Reversed Linked List (Iterative):");
+  let curr: ListNode | null = reversed;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
 
-    console.log("Reversed Linked List (Recursive):");
-    curr = reversedRecursive;
-    while (curr !== null) {
-        console.log(curr.val);
-        curr = curr.next;
-    }
+  console.log("Reversed Linked List (Recursive):");
+  curr = reversedRecursive;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
+
+  // MERGE TWO SORTED LINKED LISTS
+  const list1: ListNode = new ListNode(1);
+  list1.next = new ListNode(2);
+  list1.next.next = new ListNode(4);
+
+  const list2: ListNode = new ListNode(1);
+  list2.next = new ListNode(3);
+  list2.next.next = new ListNode(4);
+
+  const merged: ListNode | null = mergeTwoLists(list1, list2);
+  const mergedTwoPointers: ListNode | null = mergeTwoListsTwoPointers(
+    list1,
+    list2,
+  );
+
+  console.log("Merged Linked List (Brute Force):");
+  curr = merged;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
+
+  console.log("Merged Linked List (Two Pointers):");
+  curr = mergedTwoPointers;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
+
+  // ADD TWO NUMBERS
+  const l1: ListNode = new ListNode(2);
+  l1.next = new ListNode(4);
+  l1.next.next = new ListNode(3);
+
+  const l2: ListNode = new ListNode(5);
+  l2.next = new ListNode(6);
+  l2.next.next = new ListNode(4);
+
+  const sum: ListNode | null = addTwoNumbers(l1, l2);
+  console.log("Sum of Two Numbers:");
+  curr = sum;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
 }
 
 main();
