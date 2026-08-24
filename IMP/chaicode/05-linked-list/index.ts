@@ -144,6 +144,44 @@ function hasCycle(head: ListNode | null): boolean {
   return false;
 }
 
+// PALINDROME LINKED LIST (optimal) --> O(n) time and O(1) space
+function isPalindrome(head: ListNode | null): boolean {
+  if (head === null || head.next === null) {
+    return true;
+  }
+
+  let slow: ListNode | null = head;
+  let fast: ListNode | null = head;
+
+  while (fast !== null && fast.next !== null) {
+    slow = slow!.next;
+    fast = fast.next.next;
+  }
+
+  let prev: ListNode | null = null;
+  let curr: ListNode | null = slow;
+
+  while (curr !== null) {
+    const nextNode: ListNode | null = curr.next;
+    curr.next = prev;
+    prev = curr;
+    curr = nextNode;
+  }
+
+  let p1: ListNode | null = head;
+  let p2: ListNode | null = prev;
+
+  while (p2 !== null) {
+    if (p1!.val !== p2.val) {
+      return false;
+    }
+    p1 = p1!.next;
+    p2 = p2.next;
+  }
+
+  return true;
+}
+
 function main() {
   // REVERSE LINKED LIST
   const head: ListNode = new ListNode(1);
@@ -224,6 +262,15 @@ function main() {
 
   const cycleDetected: boolean = hasCycle(cycleList);
   console.log("Linked List has cycle:", cycleDetected ? "true" : "false");
+
+  // PALINDROME LINKED LIST
+  const palindromeList: ListNode = new ListNode(1);
+  palindromeList.next = new ListNode(2);
+  palindromeList.next.next = new ListNode(2);
+  palindromeList.next.next.next = new ListNode(1);
+
+  const isPalin: boolean = isPalindrome(palindromeList);
+  console.log("Linked List is palindrome:", isPalin ? "true" : "false");
 }
 
 main();

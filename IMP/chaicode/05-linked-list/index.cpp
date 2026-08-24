@@ -150,6 +150,44 @@ public:
 
         return false;
     }
+
+    // PALINDROME LINKED LIST (optimal) --> O(n) time and O(1) space
+    bool isPalindrom(ListNode* head) {
+        if (head == nullptr || head->next == nullptr) {
+            return true;
+        }
+
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        ListNode* prev = nullptr;
+        ListNode* curr = slow;
+
+        while (curr != nullptr) {
+            ListNode* nextNode = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = nextNode;
+        }
+
+        ListNode* p1 = head;
+        ListNode* p2 = prev;
+
+        while (p2 != nullptr) {
+            if (p1->val != p2->val) {
+                return false;
+            }
+            p1 = p1->next;
+            p2 = p2->next;
+        }
+
+        return true;
+    }
 };
 
 int main() {
@@ -216,4 +254,13 @@ int main() {
 
     bool hasCycle = sol.hasCycle(cycleList);
     cout << "Linked List has cycle: " << (hasCycle ? "true" : "false") << endl;
+
+    // PALINDROME LINKED LIST
+    ListNode* palindromeList = new ListNode(1);
+    palindromeList->next = new ListNode(2);
+    palindromeList->next->next = new ListNode(2);
+    palindromeList->next->next->next = new ListNode(1);
+    
+    bool isPalindrome = sol.isPalindrom(palindromeList);
+    cout << "Linked List is palindrome: " << (isPalindrome ? "true" : "false") << endl;
 }
