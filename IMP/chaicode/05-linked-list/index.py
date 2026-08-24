@@ -109,6 +109,22 @@ class Solution:
 
         return dummyHead.next
 
+    # LINKED LIST CYCLE DETECTION (Floyd's Tortoise and Hare) --> O(n) time and O(1) space
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        if not head or not head.next:
+            return False
+
+        slow = head
+        fast = head.next
+
+        while slow != fast:
+            if not fast or not fast.next:
+                return False
+            slow = slow.next
+            fast = fast.next.next
+
+        return True
+
 
 def main():
     # REVERSE LINKED LIST
@@ -178,6 +194,16 @@ def main():
         print(curr.val, end=" -> ")
         curr = curr.next
     print("None")
+
+    # LINKED LIST CYCLE DETECTION
+    cycleList = ListNode(3)
+    cycleList.next = ListNode(2)
+    cycleList.next.next = ListNode(0)
+    cycleList.next.next.next = ListNode(-4)
+    cycleList.next.next.next.next = cycleList.next  # Create a cycle
+
+    hasCycle = sol.hasCycle(cycleList)
+    print("Linked List has cycle:", "true" if hasCycle else "false")
 
 
 main()

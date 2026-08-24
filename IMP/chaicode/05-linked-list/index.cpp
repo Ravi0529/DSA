@@ -129,6 +129,27 @@ public:
 
         return dummy.next;
     }
+
+    // LINKED LIST CYCLE DETECTION (Floyd's Tortoise and Hare) --> O(n) time and O(1) space
+    bool hasCycle(ListNode* head) {
+        if (head == nullptr || head->next == nullptr) {
+            return false;
+        }
+
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+
+            if (slow == fast) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 };
 
 int main() {
@@ -185,4 +206,14 @@ int main() {
         sum = sum->next;
     }
     cout << endl;
+
+    // LINKED LIST CYCLE DETECTION
+    ListNode* cycleList = new ListNode(3);
+    cycleList->next = new ListNode(2);
+    cycleList->next->next = new ListNode(0);
+    cycleList->next->next->next = new ListNode(-4);
+    cycleList->next->next->next->next = cycleList->next; // Create a cycle
+
+    bool hasCycle = sol.hasCycle(cycleList);
+    cout << "Linked List has cycle: " << (hasCycle ? "true" : "false") << endl;
 }

@@ -123,6 +123,27 @@ function addTwoNumbers(
   return dummyHead.next;
 }
 
+// LINKED LIST CYCLE DETECTION (Floyd's Cycle Detection Algorithm) --> O(n) time and O(1) space
+function hasCycle(head: ListNode | null): boolean {
+  if (head === null) {
+    return false;
+  }
+
+  let slow: ListNode | null = head;
+  let fast: ListNode | null = head;
+
+  while (fast !== null && fast.next !== null) {
+    slow = slow!.next;
+    fast = fast.next.next;
+
+    if (slow === fast) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 function main() {
   // REVERSE LINKED LIST
   const head: ListNode = new ListNode(1);
@@ -193,6 +214,16 @@ function main() {
     console.log(curr.val);
     curr = curr.next;
   }
+
+  // LINKED LIST CYCLE DETECTION
+  const cycleList: ListNode = new ListNode(3);
+  cycleList.next = new ListNode(2);
+  cycleList.next.next = new ListNode(0);
+  cycleList.next.next.next = new ListNode(-4);
+  cycleList.next.next.next.next = cycleList.next; // Create a cycle
+
+  const cycleDetected: boolean = hasCycle(cycleList);
+  console.log("Linked List has cycle:", cycleDetected ? "true" : "false");
 }
 
 main();
