@@ -154,6 +154,55 @@ class Solution:
 
         return True
 
+    # REMOVE NTH NODE FROM END OF LIST (optimal) --> O(n) time and O(1) space
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        dummy = ListNode(0)
+        dummy.next = head
+        slow = dummy
+        fast = dummy
+
+        for _ in range(n + 1):
+            fast = fast.next
+
+        while fast:
+            slow = slow.next
+            fast = fast.next
+
+        slow.next = slow.next.next
+
+        return dummy.next
+
+    # REORDER LIST (optimal) --> O(n) time and O(1) space
+    def reorderList(self, head: Optional[ListNode]) -> None:
+        if not head or not head.next:
+            return
+
+        slow = head
+        fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        prev = None
+        curr = slow
+        while curr:
+            nextNode = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nextNode
+
+        first = head
+        second = prev
+        while second.next:
+            temp1 = first.next
+            temp2 = second.next
+
+            first.next = second
+            second.next = temp1
+
+            first = temp1
+            second = temp2
+
 
 def main():
     # REVERSE LINKED LIST
@@ -242,6 +291,36 @@ def main():
 
     isPalindrome = sol.isPalindrom(palindromeList)
     print("Linked List is palindrome:", "true" if isPalindrome else "false")
+
+    # REMOVE NTH NODE FROM END OF LIST
+    removeList = ListNode(1)
+    removeList.next = ListNode(2)
+    removeList.next.next = ListNode(3)
+    removeList.next.next.next = ListNode(4)
+    removeList.next.next.next.next = ListNode(5)
+
+    removedList = sol.removeNthFromEnd(removeList, 2)
+    print("Linked List after removing nth node from end:")
+    curr = removedList
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
+
+    # REORDER LIST
+    reorderList = ListNode(1)
+    reorderList.next = ListNode(2)
+    reorderList.next.next = ListNode(3)
+    reorderList.next.next.next = ListNode(4)
+    reorderList.next.next.next.next = ListNode(5)
+
+    sol.reorderList(reorderList)
+    print("Reordered Linked List:")
+    curr = reorderList
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
 
 
 main()

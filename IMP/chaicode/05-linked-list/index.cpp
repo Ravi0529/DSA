@@ -188,6 +188,98 @@ public:
 
         return true;
     }
+
+    // REMOVE NTH NODE FROM END OF LIST (brute force) --> O(n)*2 time and O(1) space
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        int L = 0;
+        ListNode* curr = head;
+
+        while (curr != nullptr) {
+            L++;
+            curr = curr->next;
+        }
+
+        if (L == n) {
+            ListNode* newHead = head->next;
+            delete head;
+            return newHead;
+        }
+
+        curr = head;
+        for (int i = 1; i < L - n; i++) {
+            curr = curr->next;
+        }
+
+        ListNode* nodeToDelete = curr->next;
+        curr->next = curr->next->next;
+        delete nodeToDelete;
+
+        return head;
+    }
+
+    // REMOVE NTH NODE FROM END OF LIST (optimal) --> O(n) time and O(1) space
+    ListNode* removeNthFromEndOptimal(ListNode* head, int n) {
+        ListNode dummy(0);
+        dummy.next = head;
+
+        ListNode* slow = &dummy;
+        ListNode* fast = &dummy;
+
+        for (int i = 0; i <= n; i++) {
+            fast = fast->next;
+        }
+
+        while (fast != nullptr) {
+            slow = slow->next;
+            fast = fast->next;
+        }
+
+        ListNode* nodeToDelete = slow->next;
+        slow->next = slow->next->next;
+        delete nodeToDelete;
+
+        return dummy.next;
+    }
+
+    // REORDER LIST (optimal) --> O(n) time and O(1) space
+    void reorderList(ListNode* head) {
+        if(!head || !head->next) {
+            return;
+        }
+
+        ListNode* slow = head;
+        ListNode* fast = head->next;
+
+        while(fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        ListNode* second = slow->next;
+        slow->next = nullptr;
+
+        ListNode* prev = nullptr;
+        while(second != nullptr) {
+            ListNode* nextNode = second->next;
+            second->next = prev;
+            prev = second;
+            second = nextNode;
+        }
+
+        ListNode* first = head;
+        second = prev;
+
+        while(second != nullptr) {
+            ListNode* temp1 = first->next;
+            ListNode* temp2 = second->next;
+
+            first->next = second;
+            second->next = temp1;
+
+            first = temp1;
+            second = temp2;
+        }
+    }
 };
 
 int main() {
@@ -263,4 +355,34 @@ int main() {
     
     bool isPalindrome = sol.isPalindrom(palindromeList);
     cout << "Linked List is palindrome: " << (isPalindrome ? "true" : "false") << endl;
+
+    // REMOVE NTH NODE FROM END OF LIST
+    ListNode* removeList = new ListNode(1);
+    removeList->next = new ListNode(2);
+    removeList->next->next = new ListNode(3);
+    removeList->next->next->next = new ListNode(4);
+    removeList->next->next->next->next = new ListNode(5);
+
+    int n = 2;
+    ListNode* updatedList = sol.removeNthFromEnd(removeList, n);
+    cout << "Linked List after removing " << n << "th node from end:" << endl;
+    while (updatedList != nullptr) {
+        cout << updatedList->val << " ";
+        updatedList = updatedList->next;
+    }
+    cout << endl;
+
+    // REORDER LIST
+    ListNode* reorderList = new ListNode(1);
+    reorderList->next = new ListNode(2);
+    reorderList->next->next = new ListNode(3);
+    reorderList->next->next->next = new ListNode(4);
+    sol.reorderList(reorderList);
+
+    cout << "Reordered Linked List: ";
+    while (reorderList != nullptr) {
+        cout << reorderList->val << " ";
+        reorderList = reorderList->next;
+    }
+    cout << endl;
 }

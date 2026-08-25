@@ -182,6 +182,64 @@ function isPalindrome(head: ListNode | null): boolean {
   return true;
 }
 
+// REMOVE NTH NODE FROM END OF LIST (optimal) --> O(n) time and O(1) space
+function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
+  const dummy: ListNode = new ListNode(0);
+  dummy.next = head;
+  let slow: ListNode | null = dummy;
+  let fast: ListNode | null = dummy;
+
+  for (let i = 0; i <= n; i++) {
+    fast = fast!.next;
+  }
+
+  while (fast !== null) {
+    slow = slow!.next;
+    fast = fast.next;
+  }
+
+  slow!.next = slow!.next!.next;
+
+  return dummy.next;
+}
+
+// REORDER LIST (optimal) --> O(n) time and O(1) space
+function reorderList(head: ListNode | null): void {
+  if (head === null || head.next === null) {
+    return;
+  }
+
+  let slow: ListNode | null = head;
+  let fast: ListNode | null = head;
+
+  while (fast !== null && fast.next !== null) {
+    slow = slow!.next;
+    fast = fast.next.next;
+  }
+
+  let prev: ListNode | null = null;
+  let curr: ListNode | null = slow;
+
+  while (curr !== null) {
+    const nextNode: ListNode | null = curr.next;
+    curr.next = prev;
+    prev = curr;
+    curr = nextNode;
+  }
+
+  let first: ListNode | null = head;
+  let second: ListNode | null = prev;
+
+  while (second !== null) {
+    const temp1: ListNode | null = first!.next;
+    const temp2: ListNode | null = second.next;
+    first!.next = second;
+    second.next = temp1;
+    first = temp1;
+    second = temp2;
+  }
+}
+
 function main() {
   // REVERSE LINKED LIST
   const head: ListNode = new ListNode(1);
@@ -271,6 +329,37 @@ function main() {
 
   const isPalin: boolean = isPalindrome(palindromeList);
   console.log("Linked List is palindrome:", isPalin ? "true" : "false");
+
+  // REMOVE NTH NODE FROM END OF LIST
+  const removeList: ListNode = new ListNode(1);
+  removeList.next = new ListNode(2);
+  removeList.next.next = new ListNode(3);
+  removeList.next.next.next = new ListNode(4);
+  removeList.next.next.next.next = new ListNode(5);
+
+  const n: number = 2;
+  const updatedList: ListNode | null = removeNthFromEnd(removeList, n);
+  console.log(`Linked List after removing ${n}th node from end:`);
+  curr = updatedList;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
+
+  // REORDER LIST
+  const reorderListHead: ListNode = new ListNode(1);
+  reorderListHead.next = new ListNode(2);
+  reorderListHead.next.next = new ListNode(3);
+  reorderListHead.next.next.next = new ListNode(4);
+  reorderListHead.next.next.next.next = new ListNode(5);
+
+  reorderList(reorderListHead);
+  console.log("Reordered Linked List:");
+  curr = reorderListHead;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
 }
 
 main();
