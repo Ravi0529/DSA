@@ -280,6 +280,103 @@ public:
             second = temp2;
         }
     }
+
+    // SWAP NODES IN PAIRS (optimal) --> O(n) time and O(1) space
+    ListNode* swapPairs(ListNode* head) {
+        ListNode dummy(0);
+        dummy.next = head;
+        
+        ListNode* prev = &dummy;
+
+        while(prev->next != nullptr && prev->next->next != nullptr) {
+            ListNode* first = prev->next;
+            ListNode* second = prev->next->next;
+
+            first->next = second->next;
+            second->next = first;
+
+            prev->next = second;
+            prev = first;
+        }
+
+        return dummy.next;
+    }
+};
+
+// LRU CACHE --> O(1) time and O(capacity) space
+class LRUCache {
+private:
+    struct Node {
+        int key;
+        int val;
+        Node* prev;
+        Node* next;
+        Node(int k, int v) : key(k), val(v), prev(nullptr), next(nullptr) {}
+    };
+
+    int capacity;
+    unordered_map<int, Node*> cache;
+    Node* head;
+    Node* tail;
+
+    void removeNode(Node* node) {
+        Node* prevNode = node->prev;
+        Node* nextNode = node->next;
+        prevNode->next = nextNode;
+        nextNode->prev = prevNode;
+    }
+
+    void insertToFront(Node* node) {
+        Node* nextNode = head->next;
+        head->next = node;
+        node->prev = head;
+        node->next = nextNode;
+        nextNode->prev = node;
+    }
+
+public:
+    LRUCache(int capacity) {
+        this->capacity = capacity;
+        head = new Node(-1, -1);
+        tail = new Node(-1, -1);
+
+        head->next = tail;
+        tail->prev = head;
+    }
+
+    int get(int key) {
+        if (cache.find(key) == cache.end()) {
+            return -1;
+        }
+
+        Node* node = cache[key];
+
+        removeNode(node);
+        insertToFront(node);
+
+        return node->val;
+    }
+
+    void put(int key, int value) {
+        if (cache.find(key) != cache.end()) {
+            Node* node = cache[key];
+            node->val = value;
+            removeNode(node);
+            insertToFront(node);
+        } else {
+            if (cache.size() == capacity) {
+                Node* lru = tail->prev;
+
+                cache.erase(lru->key);
+                removeNode(lru);
+                delete lru;
+            }
+
+            Node* newNode = new Node(key, value);
+            insertToFront(newNode);
+            cache[key] = newNode;
+        }
+    }
 };
 
 int main() {
@@ -385,4 +482,30 @@ int main() {
         reorderList = reorderList->next;
     }
     cout << endl;
+
+    // SWAP NODES IN PAIRS
+    ListNode* swapList = new ListNode(1);
+    swapList->next = new ListNode(2);
+    swapList->next->next = new ListNode(3);
+    swapList->next->next->next = new ListNode(4);
+    ListNode* swappedList = sol.swapPairs(swapList);
+
+    cout << "Swapped Linked List in Pairs: ";
+    while (swappedList != nullptr) {
+        cout << swappedList->val << " ";
+        swappedList = swappedList->next;
+    }
+    cout << endl;
+
+    // LRU CACHE
+    LRUCache lruCache(2);
+    lruCache.put(1, 1);
+    lruCache.put(2, 2);
+    cout << "LRU Cache Get(1): " << lruCache.get(1) << endl; // returns 1
+    lruCache.put(3, 3); // evicts key 2
+    cout << "LRU Cache Get(2): " << lruCache.get(2) << endl; // returns -1 (not found)
+    lruCache.put(4, 4); // evicts key 1
+    cout << "LRU Cache Get(1): " << lruCache.get(1) << endl; // returns -1 (not found)
+    cout << "LRU Cache Get(3): " << lruCache.get(3) << endl; // returns 3
+    cout << "LRU Cache Get(4): " << lruCache.get(4) << endl; // returns 4
 }

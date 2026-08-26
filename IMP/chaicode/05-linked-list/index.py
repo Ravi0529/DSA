@@ -203,6 +203,54 @@ class Solution:
             first = temp1
             second = temp2
 
+    # SWAP NODES IN PAIRS (optimal) --> O(n) time and O(1) space
+    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        dummy = ListNode(0)
+        dummy.next = head
+        prev = dummy
+
+        while prev.next and prev.next.next:
+            first = prev.next
+            second = prev.next.next
+
+            first.next = second.next
+            second.next = first
+            prev.next = second
+
+            prev = first
+
+        return dummy.next
+
+
+# LRU CACHE --> O(1) time and O(capacity) space
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def LRUCache(self, capacity: int):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def get(self, key: int) -> int:
+        if key in self.cache:
+            self.order.remove(key)
+            self.order.append(key)
+            return self.cache[key]
+        return -1
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self.order.remove(key)
+        elif len(self.cache) >= self.capacity:
+            oldest_key = self.order.pop(0)
+            del self.cache[oldest_key]
+
+        self.cache[key] = value
+        self.order.append(key)
+
 
 def main():
     # REVERSE LINKED LIST
@@ -321,6 +369,32 @@ def main():
         print(curr.val, end=" -> ")
         curr = curr.next
     print("None")
+
+    # SWAP NODES IN PAIRS
+    swapList = ListNode(1)
+    swapList.next = ListNode(2)
+    swapList.next.next = ListNode(3)
+    swapList.next.next.next = ListNode(4)
+
+    swappedList = sol.swapPairs(swapList)
+    print("Swapped Linked List in Pairs:")
+    curr = swappedList
+    while curr:
+        print(curr.val, end=" -> ")
+        curr = curr.next
+    print("None")
+
+    # LRU CACHE
+    lruCache = LRUCache(2)
+    lruCache.put(1, 1)
+    lruCache.put(2, 2)
+    print("LRU Cache Get(1):", lruCache.get(1))  # returns 1
+    lruCache.put(3, 3)  # evicts key 2
+    print("LRU Cache Get(2):", lruCache.get(2))  # returns -1 (not found)
+    lruCache.put(4, 4)  # evicts key 1
+    print("LRU Cache Get(1):", lruCache.get(1))  # returns -1 (not found)
+    print("LRU Cache Get(3):", lruCache.get(3))  # returns 3
+    print("LRU Cache Get(4):", lruCache.get(4))  # returns 4
 
 
 main()

@@ -2,6 +2,7 @@
 class ListNode {
   val: number;
   next: ListNode | null;
+  prev!: ListNode;
   constructor(val?: number, next?: ListNode | null) {
     this.val = val === undefined ? 0 : val;
     this.next = next === undefined ? null : next;
@@ -240,6 +241,96 @@ function reorderList(head: ListNode | null): void {
   }
 }
 
+// SWAP NODES IN PAIRS (optimal) --> O(n) time and O(1) space
+function swapPairs(head: ListNode | null): ListNode | null {
+  const dummy: ListNode = new ListNode(0);
+  dummy.next = head;
+  let prev: ListNode = dummy;
+
+  while (prev.next && prev.next.next) {
+    const first: ListNode = prev.next;
+    const second: ListNode = prev.next.next;
+
+    first.next = second.next;
+    second.next = first;
+    prev.next = second;
+
+    prev = first;
+  }
+
+  return dummy.next;
+}
+
+// LRU CACHE --> O(1) time and O(capacity) space
+class LRUCache {
+  private capacity: number;
+  private cache: Map<number, ListNode>;
+  private head: ListNode;
+  private tail: ListNode;
+
+  constructor(capacity: number) {
+    this.capacity = capacity;
+    this.cache = new Map();
+    this.head = new ListNode(0);
+    this.tail = new ListNode(0);
+    this.head.next = this.tail;
+    this.tail.prev = this.head;
+  }
+
+  get(key: number): number {
+    if (this.cache.has(key)) {
+      const node: ListNode = this.cache.get(key)!;
+      this.moveToFront(node);
+      return node.val;
+    }
+    return -1;
+  }
+
+  put(key: number, value: number): void {
+    if (this.cache.has(key)) {
+      const node: ListNode = this.cache.get(key)!;
+      node.val = value;
+      this.moveToFront(node);
+    } else {
+      const newNode: ListNode = new ListNode(value);
+      this.cache.set(key, newNode);
+      this.addToFront(newNode);
+      if (this.cache.size > this.capacity) {
+        const lastNode: ListNode | null = this.removeFromBack();
+        if (lastNode) {
+          this.cache.delete(lastNode.val);
+        }
+      }
+    }
+  }
+
+  private moveToFront(node: ListNode): void {
+    this.removeFromList(node);
+    this.addToFront(node);
+  }
+
+  private addToFront(node: ListNode): void {
+    node.next = this.head.next;
+    node.prev = this.head;
+    this.head.next!.prev = node;
+    this.head.next = node;
+  }
+
+  private removeFromList(node: ListNode): void {
+    node.prev.next = node.next;
+    node.next!.prev = node.prev;
+  }
+
+  private removeFromBack(): ListNode | null {
+    if (this.tail.prev === this.head) {
+      return null;
+    }
+    const lastNode: ListNode = this.tail.prev;
+    this.removeFromList(lastNode);
+    return lastNode;
+  }
+}
+
 function main() {
   // REVERSE LINKED LIST
   const head: ListNode = new ListNode(1);
@@ -360,6 +451,32 @@ function main() {
     console.log(curr.val);
     curr = curr.next;
   }
+
+  // SWAP NODES IN PAIRS
+  const swapList: ListNode = new ListNode(1);
+  swapList.next = new ListNode(2);
+  swapList.next.next = new ListNode(3);
+  swapList.next.next.next = new ListNode(4);
+
+  const swappedList: ListNode | null = swapPairs(swapList);
+  console.log("Swapped Linked List in Pairs:");
+  curr = swappedList;
+  while (curr !== null) {
+    console.log(curr.val);
+    curr = curr.next;
+  }
+
+  // LRU CACHE
+  const lruCache: LRUCache = new LRUCache(2);
+  lruCache.put(1, 1);
+  lruCache.put(2, 2);
+  console.log("LRU Cache Get(1):", lruCache.get(1)); // returns 1
+  lruCache.put(3, 3); // evicts key 2
+  console.log("LRU Cache Get(2):", lruCache.get(2)); // returns -1 (not found)
+  lruCache.put(4, 4); // evicts key 1
+  console.log("LRU Cache Get(1):", lruCache.get(1)); // returns -1 (not found)
+  console.log("LRU Cache Get(3):", lruCache.get(3)); // returns 3
+  console.log("LRU Cache Get(4):", lruCache.get(4)); // returns 4
 }
 
 main();
