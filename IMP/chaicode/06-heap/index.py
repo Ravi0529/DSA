@@ -21,6 +21,49 @@ def findKthLargestOptimal(arr: list[int], k: int) -> int:
     return minHeap[0]
 
 
+# K CLOSEST POINTS TO ORIGIN (optimal (USING HEAP)) --> O(nlogk) time and O(k) space
+def kClosest(points: list[list[int]], k: int) -> list[list[int]]:
+    maxHeap = []
+
+    for point in points:
+        distSquared = point[0] ** 2 + point[1] ** 2
+
+        if len(maxHeap) < k:
+            heapq.heappush(maxHeap, (-distSquared, point))
+        elif distSquared < -maxHeap[0][0]:
+            heapq.heapreplace(maxHeap, (-distSquared, point))
+
+    return [point for _, point in maxHeap]
+
+
+# K CLOSEST POINTS TO ORIGIN (optimal (USING QUICK SELECT)) --> O(n) time and O(1) space
+def kClosestQuickSelect(points: list[list[int]], k: int) -> list[list[int]]:
+    def partition(left: int, right: int, pivot_index: int) -> int:
+        pivot_distance = points[pivot_index][0] ** 2 + points[pivot_index][1] ** 2
+        points[pivot_index], points[right] = points[right], points[pivot_index]
+        store_index = left
+
+        for i in range(left, right):
+            if points[i][0] ** 2 + points[i][1] ** 2 < pivot_distance:
+                points[store_index], points[i] = points[i], points[store_index]
+                store_index += 1
+
+        points[right], points[store_index] = points[store_index], points[right]
+        return store_index
+
+    left, right = 0, len(points) - 1
+    while True:
+        pivot_index = partition(left, right, left)
+        if pivot_index == k:
+            break
+        elif pivot_index < k:
+            left = pivot_index + 1
+        else:
+            right = pivot_index - 1
+
+    return points[:k]
+
+
 def main():
     # KTH LARGEST ELEMENT IN AN ARRAY
     arr = [3, 2, 1, 5, 6, 4]
@@ -28,6 +71,13 @@ def main():
 
     print(findKthLargest(arr, k))  # Output: 5
     print(findKthLargestOptimal(arr, k))  # Output: 5
+
+    # K CLOSEST POINTS TO ORIGIN
+    points = [[1, 3], [-2, 2], [5, 8], [0, 1]]
+    k = 2
+
+    print(kClosest(points, k))  # Output: [[-2, 2], [0, 1]]
+    print(kClosestQuickSelect(points, k))  # Output: [[-2, 2], [0, 1]]
 
 
 main()
