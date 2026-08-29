@@ -64,6 +64,49 @@ def kClosestQuickSelect(points: list[list[int]], k: int) -> list[list[int]]:
     return points[:k]
 
 
+# FIND K CLOSEST ELEMENTS (optimal(USING HEAP)) --> O(nlogk) time and O(k) space
+def findClosestElements(arr: list[int], k: int, x: int) -> list[int]:
+    maxHeap = []
+
+    for num in arr:
+        diff = abs(num - x)
+
+        if len(maxHeap) < k:
+            heapq.heappush(maxHeap, (-diff, -num))
+        elif diff < -maxHeap[0][0]:
+            heapq.heappop(maxHeap)
+            heapq.heappush(maxHeap, (-diff, -num))
+
+    return sorted([-num for _, num in maxHeap])
+
+
+# FIND K CLOSEST ELEMENTS (optimal(USING TWO POINTERS)) --> O(n) time and O(1) space
+def findClosestElementsTwoPointers(arr: list[int], k: int, x: int) -> list[int]:
+    left, right = 0, len(arr) - 1
+
+    while right - left >= k:
+        if abs(arr[left] - x) > abs(arr[right] - x):
+            left += 1
+        else:
+            right -= 1
+
+    return arr[left : right + 1]
+
+
+# FIND K CLOSEST ELEMENTS (optimal(USING BINARY SEARCH)) --> O(log(n-k)+k) time and O(1) space
+def findClosestElementsBinarySearch(arr: list[int], k: int, x: int) -> list[int]:
+    left, right = 0, len(arr) - k
+
+    while left < right:
+        mid = (left + right) // 2
+        if x - arr[mid] > arr[mid + k] - x:
+            left = mid + 1
+        else:
+            right = mid
+
+    return arr[left : left + k]
+
+
 def main():
     # KTH LARGEST ELEMENT IN AN ARRAY
     arr = [3, 2, 1, 5, 6, 4]
@@ -78,6 +121,15 @@ def main():
 
     print(kClosest(points, k))  # Output: [[-2, 2], [0, 1]]
     print(kClosestQuickSelect(points, k))  # Output: [[-2, 2], [0, 1]]
+
+    # FIND K CLOSEST ELEMENTS
+    arr = [1, 2, 3, 4, 5]
+    k = 4
+    x = 3
+
+    print(findClosestElements(arr, k, x))  # Output: [1, 2, 3, 4]
+    print(findClosestElementsTwoPointers(arr, k, x))  # Output: [1, 2, 3, 4]
+    print(findClosestElementsBinarySearch(arr, k, x))  # Output: [1, 2, 3, 4]
 
 
 main()

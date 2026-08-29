@@ -67,6 +67,66 @@ vector<vector<int>> kClosestCheatCode(vector<vector<int>>& points, int k) {
     return vector<vector<int>> (points.begin(), points.begin() + k);
 }
 
+// FIND K CLOSEST ELEMENTS (optimal(USING HEAP)) --> O(nlogk) time and O(k) space
+vector<int> findClosestElements(vector<int>& arr, int k, int x) {
+    priority_queue<pair<int, int>> maxHeap;
+
+    for (int num : arr) {
+        int dist = abs(num - x);
+
+        if (maxHeap.size() < k) {
+            maxHeap.push({dist, num});
+        } else if (dist < maxHeap.top().first) {
+            maxHeap.pop();
+            maxHeap.push({dist, num});
+        }
+    }
+
+    vector<int> ans;
+    while (!maxHeap.empty()) {
+        ans.push_back(maxHeap.top().second);
+        maxHeap.pop();
+    }
+
+    sort(ans.begin(), ans.end());
+
+    return ans;
+}
+
+// FIND K CLOSEST ELEMENTS (optimal(USING TWO POINTERS)) --> O(n) time and O(1) space
+vector<int> findClosestElementsTwoPointers(vector<int>& arr, int k, int x) {
+    int left = 0;
+    int right = arr.size() - 1;
+
+    while (right - left >= k) {
+        if (abs(arr[left] - x) > abs(arr[right] - x)) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+
+    return vector<int>(arr.begin() + left, arr.begin() + right + 1);
+}
+
+// FIND K CLOSEST ELEMENTS (optimal(USING BINARY SEARCH)) --> O(log(n-k)+k) time and O(1) space
+vector<int> findClosestElementsBS(vector<int>& arr, int k, int x) {
+    int left = 0;
+    int right = arr.size() - k;
+
+    while(left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (x - arr[mid] > arr[mid + k] - x) {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+
+    return vector<int> (arr.begin() + left, arr.begin() + left + k);
+}
+
 int main() {
     // KTH LARGEST ELEMENT IN AN ARRAY
     vector<int> arr = {3, 2, 1, 5, 6, 4};
@@ -92,4 +152,30 @@ int main() {
     for (const auto& point : closestPointsCheatCode) {
         cout << "[" << point[0] << ", " << point[1] << "]" << endl;
     }
+
+    // FIND K CLOSEST ELEMENTS
+    vector<int> arr2 = {1, 2, 3, 4, 5};
+    int kElements = 4;
+    int x = 3;
+
+    vector<int> closestElements = findClosestElements(arr2, kElements, x);
+    cout << "K closest elements to " << x << ":" << endl;
+    for (int num : closestElements) {
+        cout << num << " ";
+    }
+    cout << endl;
+
+    vector<int> closestElementsTwoPointers = findClosestElementsTwoPointers(arr2, kElements, x);
+    cout << "K closest elements to " << x << " (two pointers):" << endl;
+    for (int num : closestElementsTwoPointers) {
+        cout << num << " ";
+    }
+    cout << endl;
+
+    vector<int> closestElementsBS = findClosestElementsBS(arr2, kElements, x);
+    cout << "K closest elements to " << x << " (binary search):" << endl;
+    for (int num : closestElementsBS) {
+        cout << num << " ";
+    }
+    cout << endl;
 }
