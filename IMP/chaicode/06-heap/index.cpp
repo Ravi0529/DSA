@@ -11,6 +11,14 @@
 #include <queue>
 using namespace std;
 
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode() : val(0), next(nullptr) {}
+    ListNode(int x) : val(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : val(x), next(next) {}
+};
+
 // KTH LARGEST ELEMENT IN AN ARRAY (brute force) --> O(nlogn) time and O(1) space
 int findKthLargest(vector<int>& arr, int k) {
     int n = arr.size();
@@ -127,6 +135,43 @@ vector<int> findClosestElementsBS(vector<int>& arr, int k, int x) {
     return vector<int> (arr.begin() + left, arr.begin() + left + k);
 }
 
+// MERGE K SORTED LISTS (optimal) --> O(nlogk) time and O(k) space
+class Solution {
+    struct CompareNode {
+        bool operator()(ListNode* const& p1, ListNode* const& p2) {
+            return p1->val > p2-> val;
+        }
+    };
+
+public:
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        priority_queue<ListNode*, vector<ListNode*>, CompareNode> minHeap;
+
+        for (ListNode* head : lists) {
+            if (head != nullptr) {
+                minHeap.push(head);
+            }
+        }
+
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
+
+        while (!minHeap.empty()) {
+            ListNode* smallest = minHeap.top();
+            minHeap.pop();
+
+            tail->next = smallest;
+            tail = tail->next;
+
+            if (smallest->next != nullptr) {
+                minHeap.push(smallest->next);
+            }
+        }
+
+        return dummy.next;
+    }
+};
+
 int main() {
     // KTH LARGEST ELEMENT IN AN ARRAY
     vector<int> arr = {3, 2, 1, 5, 6, 4};
@@ -176,6 +221,21 @@ int main() {
     cout << "K closest elements to " << x << " (binary search):" << endl;
     for (int num : closestElementsBS) {
         cout << num << " ";
+    }
+    cout << endl;
+
+    // MERGE K SORTED LISTS
+    ListNode* list1 = new ListNode(1, new ListNode(4, new ListNode(5)));
+    ListNode* list2 = new ListNode(1, new ListNode(3, new ListNode(4)));
+    ListNode* list3 = new ListNode(2, new ListNode(6));
+
+    vector<ListNode*> lists = {list1, list2, list3};
+    Solution solution;
+    ListNode* mergedList = solution.mergeKLists(lists);
+    cout << "Merged K sorted lists:" << endl;
+    while (mergedList != nullptr) {
+        cout << mergedList->val << " ";
+        mergedList = mergedList->next;
     }
     cout << endl;
 }

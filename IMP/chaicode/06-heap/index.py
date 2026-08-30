@@ -1,5 +1,7 @@
 import heapq
 
+ListNode = list[int]  # Type alias for a list of integers
+
 
 # KTH LARGEST ELEMENT IN AN ARRAY (brute force) --> O(nlogn) time and O(1) space
 def findKthLargest(arr: list[int], k: int) -> int:
@@ -107,6 +109,30 @@ def findClosestElementsBinarySearch(arr: list[int], k: int, x: int) -> list[int]
     return arr[left : left + k]
 
 
+# MERGE K SORTED LISTS (optimal) --> O(nlogk) time and O(k) space
+class Solution:
+    def mergeKLists(self, lists: list[ListNode]) -> ListNode:
+        minHeap = []
+
+        for i in range(len(lists)):
+            if lists[i]:
+                heapq.heappush(minHeap, (lists[i][0], i))
+
+        dummy = []
+        current = dummy
+
+        while minHeap:
+            val, idx = heapq.heappop(minHeap)
+            current.append(val)
+            current = current[1:]
+
+            if lists[idx][1:]:
+                lists[idx] = lists[idx][1:]
+                heapq.heappush(minHeap, (lists[idx][0], idx))
+
+        return dummy
+
+
 def main():
     # KTH LARGEST ELEMENT IN AN ARRAY
     arr = [3, 2, 1, 5, 6, 4]
@@ -130,6 +156,12 @@ def main():
     print(findClosestElements(arr, k, x))  # Output: [1, 2, 3, 4]
     print(findClosestElementsTwoPointers(arr, k, x))  # Output: [1, 2, 3, 4]
     print(findClosestElementsBinarySearch(arr, k, x))  # Output: [1, 2, 3, 4]
+
+    # MERGE K SORTED LISTS
+    lists = [[1, 4, 5], [1, 3, 4], [2, 6]]
+    solution = Solution()
+    merged_list = solution.mergeKLists(lists)
+    print(merged_list)  # Output: [1, 1, 2, 3, 4, 4, 5, 6]
 
 
 main()
