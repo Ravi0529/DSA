@@ -172,6 +172,72 @@ public:
     }
 };
 
+// FIND MEDIAN FROM DATA STREAM (optimal) --> O(logn) time and O(n) space
+class MedianFinder {
+private:
+    priority_queue<int> leftHeap;
+    priority_queue<int, vector<int>, greater<int>> rightHeap;
+public:
+    MedianFinder() {}
+    
+    void addNum(int num) {
+        leftHeap.push(num);
+
+        rightHeap.push(leftHeap.top());
+        leftHeap.pop();
+
+        if (leftHeap.size() < rightHeap.size()) {
+            leftHeap.push(rightHeap.top());
+            rightHeap.pop();
+        }
+    }
+    
+    double findMedian() {
+        if (leftHeap.size() > rightHeap.size()) {
+            return leftHeap.top();
+        } else {
+            return (leftHeap.top() + rightHeap.top()) / 2.0;
+        }
+    }
+};
+
+// TASK SCHEDULER (optimal) --> O(n) where "n" is the total number of tasks. The heap operations are bounded by O(log26) which is O(1) constant time, because there are only 26 uppercase English letters.
+int leastInterval(vector<char>& tasks, int n) {
+    unordered_map<char, int> counts;
+    for(char task : tasks) {
+        counts[task]++;
+    }
+
+    priority_queue<int> maxHeap;
+    for(auto& pair : counts) {
+        maxHeap.push(pair.second);
+    }
+
+    queue<pair<int, int>> cooldown;
+    int time = 0;
+
+    while(!maxHeap.empty() || !cooldown.empty()) {
+        time++;
+
+        if(!maxHeap.empty()) {
+            int count = maxHeap.top();
+            maxHeap.pop();
+            count--;
+
+            if(count > 0) {
+                cooldown.push({count, time + n});
+            }
+        }
+
+        if(!cooldown.empty() && cooldown.front().second == time) {
+            maxHeap.push(cooldown.front().first);
+            cooldown.pop();
+        }
+    }
+
+    return time;
+}
+
 int main() {
     // KTH LARGEST ELEMENT IN AN ARRAY
     vector<int> arr = {3, 2, 1, 5, 6, 4};
@@ -238,4 +304,18 @@ int main() {
         mergedList = mergedList->next;
     }
     cout << endl;
+
+    // FIND MEDIAN FROM DATA STREAM
+    MedianFinder medianFinder;
+    medianFinder.addNum(1);
+    medianFinder.addNum(2);
+    cout << "Median after adding 1 and 2: " << medianFinder.findMedian() << endl; // Output: 1.5
+    medianFinder.addNum(3);
+    cout << "Median after adding 3: " << medianFinder.findMedian() << endl; // Output: 2.0
+
+    // TASK SCHEDULER
+    vector<char> tasks = {'A', 'A', 'A', 'B', 'B', 'B'};
+    int nCooldown = 2;
+
+    cout << "Least interval to finish all tasks: " << leastInterval(tasks, nCooldown) << endl; // Output: 8
 }

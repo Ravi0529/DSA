@@ -133,6 +133,46 @@ class Solution:
         return dummy
 
 
+# FIND MEDIAN FROM DATA STREAM (optimal) --> O(logn) time and O(n) space
+class MedianFinder:
+    def __init__(self):
+        self.minHeap = []  # to store the larger half
+        self.maxHeap = []  # to store the smaller half
+
+    def addNum(self, num: int) -> None:
+        if not self.maxHeap or num <= -self.maxHeap[0]:
+            heapq.heappush(self.maxHeap, -num)
+        else:
+            heapq.heappush(self.minHeap, num)
+
+        # Rebalance the heaps
+        if len(self.maxHeap) > len(self.minHeap) + 1:
+            heapq.heappush(self.minHeap, -heapq.heappop(self.maxHeap))
+        elif len(self.minHeap) > len(self.maxHeap) + 1:
+            heapq.heappush(self.maxHeap, -heapq.heappop(self.minHeap))
+
+    def findMedian(self) -> float:
+        if len(self.maxHeap) == len(self.minHeap):
+            return (-self.maxHeap[0] + self.minHeap[0]) / 2.0
+        elif len(self.maxHeap) > len(self.minHeap):
+            return -self.maxHeap[0]
+        else:
+            return self.minHeap[0]
+
+
+# TASK SCHEDULER (optimal) --> O(n) time and O(1) space
+def leastInterval(tasks: list[str], n: int) -> int:
+    task_counts = {}
+    for task in tasks:
+        task_counts[task] = task_counts.get(task, 0) + 1
+
+    max_count = max(task_counts.values())
+    max_count_tasks = sum(1 for count in task_counts.values() if count == max_count)
+
+    intervals = (max_count - 1) * (n + 1) + max_count_tasks
+    return max(intervals, len(tasks))
+
+
 def main():
     # KTH LARGEST ELEMENT IN AN ARRAY
     arr = [3, 2, 1, 5, 6, 4]
@@ -162,6 +202,19 @@ def main():
     solution = Solution()
     merged_list = solution.mergeKLists(lists)
     print(merged_list)  # Output: [1, 1, 2, 3, 4, 4, 5, 6]
+
+    # FIND MEDIAN FROM DATA STREAM
+    medianFinder = MedianFinder()
+    medianFinder.addNum(1)
+    medianFinder.addNum(2)
+    print(medianFinder.findMedian())  # Output: 1.5
+    medianFinder.addNum(3)
+    print(medianFinder.findMedian())  # Output: 2.0
+
+    # TASK SCHEDULER
+    tasks = ["A", "A", "A", "B", "B", "B"]
+    n = 2
+    print(leastInterval(tasks, n))  # Output: 8
 
 
 main()
