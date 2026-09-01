@@ -1,0 +1,146 @@
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <unordered_set>
+#include <algorithm>
+#include <climits>
+
+using namespace std;
+
+// largest element
+int largestEle(vector<int>& arr, int n) {
+    int max = INT_MIN;
+
+    for(int i = 0; i < n; i++) {
+        if(arr[i] > max) {
+            max = arr[i];
+        }
+    }
+
+    return max;
+}
+
+// 2nd largest element
+int secondLargestEle(vector<int>& arr, int n) {
+    int l = INT_MIN;
+    int sl = INT_MIN;
+
+    if(n < 2) return -1;
+
+    for(int i = 0; i < n; i++) {
+        if(arr[i] > l) {
+            sl = l;
+            l = arr[i];
+        } else if(arr[i] > sl && arr[i] != l) {
+            sl = arr[i];
+        }
+    }
+
+    return sl;
+}
+
+// check if arr is sorted
+bool checkSorted(vector<int>& arr, int n) {
+    for(int i = 1; i < n; i++) {
+        if(arr[i] < arr[i - 1]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// check if the arr is sorted and rotated (1752) -----
+bool isSortedAndRotated(vector<int>& arr, int n) {
+    int count = 0;
+
+    for(int i = 0; i < n; i++) {
+        if(arr[i] > arr[(i + 1) % arr.size()]) {
+            count++;
+        }
+        
+        if(count > 1) return false;
+    }
+
+    return true;
+}
+
+// remove duplicates from sorted arr (26) (better soln (O(n) time and space))
+int removeDup(vector<int>& arr) {
+    unordered_set<int> st(arr.begin(), arr.end());
+
+    return st.size();
+}
+
+// remove duplicates from sorted arr (26) (optimal) -----
+int removeDupOptimal(vector<int>& arr, int n) {
+    int i = 0;
+
+    for(int j = 1; j < n; j++) {
+        if(arr[j] != arr[i]) {
+            arr[i + 1] = arr[j];
+            i++;
+        }
+    }
+
+    return i + 1;
+}
+
+// merge sorted array (88) (better soln)
+void mergeArr(vector<int>& arr1, int m, vector<int>& arr2, int n) {
+    int l = 0, r = 0;
+    vector<int> temp;
+
+    while(l < m && r < n) {
+        if(arr1[l] <= arr2[r]) {
+            temp.push_back(arr1[l]);
+            l++;
+        } else {
+            temp.push_back(arr2[r]);
+            r++;
+        }
+    }
+
+    while(l < m) {
+        temp.push_back(arr1[l]);
+        l++;
+    }
+
+    while(r < n) {
+        temp.push_back(arr2[r]);
+        r++;
+    }
+
+    for(int i = 0; i < n; i++) {
+        arr1[i] = temp[i];
+    }
+}
+
+// merge sorted array (88) (optimal) -----
+void mergeArrOptimal(vector<int>& arr1, int m, vector<int>& arr2, int n) {
+    int l = m - 1;
+    int r = n - 1;
+    int k = m + n - 1;
+
+    while(l >= 0 && r >= 0) {
+        if(arr1[l] > arr2[r]) {
+            arr1[k] = arr1[l];
+            l--;
+        } else {
+            arr1[k] = arr2[r];
+            r--;
+        }
+        k--;
+    }
+
+    while(r >= 0) {
+        arr1[k] = arr2[r];
+        r--;
+        k--;
+    }
+}
+
+// rotate array
+void rotateArr(vector<int>& arr, int n, int k) {
+
+}
