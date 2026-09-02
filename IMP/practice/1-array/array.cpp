@@ -140,7 +140,52 @@ void mergeArrOptimal(vector<int>& arr1, int m, vector<int>& arr2, int n) {
     }
 }
 
-// rotate array
+// rotate array (189) (better soln)
 void rotateArr(vector<int>& arr, int n, int k) {
+    vector<int> temp(n);
+    k = k % n; // very imp if the arr is [1] and the k is 10000
 
+    for(int i = 0; i < k; i++) {
+        temp[i] = arr[n - k + i];
+    }
+    for(int i = k; i < n; i++) {
+        temp[i] = arr[i - k];
+    }
+    for(int i = 0; i < n; i++) {
+        arr[i] = temp[i];
+    }
+}
+
+// void array (189) (optimised) -----
+void rotateArrOptimal(vector<int>& arr, int k, int n) {
+    k = k % n;
+
+    reverse(arr.begin(), arr.end());
+    reverse(arr.begin(), arr.begin() + k);
+    reverse(arr.begin() + k, arr.end());
+}
+
+// third max num (414)
+int thirdMax(vector<int>& arr) {
+    int firstmax = LLONG_MIN;
+    int secondmax = LLONG_MIN;
+    int thirdmax = LLONG_MIN;
+
+    for(int num : arr) {
+        // -----
+        if(num == firstmax || num == secondmax || num == thirdmax) continue;
+
+        if(num > firstmax) {
+            thirdmax = secondmax;
+            secondmax = firstmax;
+            firstmax = num;
+        } else if(num > secondmax) {
+            thirdmax = secondmax;
+            secondmax = num;
+        } else if(num > thirdmax) {
+            thirdmax = num;
+        }
+    }
+
+    return thirdmax == LLONG_MAX ? firstmax : thirdmax;
 }
