@@ -189,3 +189,91 @@ int thirdMax(vector<int>& arr) {
 
     return thirdmax == LLONG_MAX ? firstmax : thirdmax;
 }
+
+// triangle (120) (incorrect approach and soln (not able to understand the que))
+int minTotal(vector<vector<int>>& arr, int n) {
+    int ans = 0;
+    
+    for(auto& num : arr) {
+        int s = INT_MAX;
+        for(int i = 0; i < n; i++) {
+            if(num[i] < s) {
+                s = num[i];
+            }
+        }
+        ans += s;
+    }
+}
+
+// most consecutive 1s (485)
+int mostConsecutive(vector<int>& arr) {
+    int count = 0;
+    int maximum = 0;
+
+    for(int i = 0; i < arr.size(); i++) {
+        if(arr[i] == 1) {
+            count++;
+            maximum = max(count, maximum);
+        } else {
+            count = 0;
+        }
+    }
+    return maximum;
+}
+
+// single number (136) (got the concept but i have to refer the code for xor formula)
+int singleNo(vector<int>& arr) {
+    int xorr = 0;
+    for(int i = 0; i < arr.size(); i++) {
+        xorr = xorr ^ arr[i];
+    }
+
+    return xorr;
+}
+
+// plus one (66) -----
+vector<int> plusOne(vector<int>& arr, int n) {
+    for(int i = n - 1; i >= 0; i--) {
+        if(arr[i] < 9) {
+            arr[i]++;
+            return arr;
+        }
+        arr[i] = 0;
+    }
+    arr.insert(arr.begin(), 1);
+    return arr;
+}
+
+// best time to buy and sell stock (121) (got the approach but was not able to figure out whole piece of code)
+int bestTime(vector<int>& arr, int n) {
+    int minimum = arr[0];
+    int maxProfit = 0;
+
+    for(int i = 0; i < n; i++) {
+        int cost = arr[i] - minimum;
+        maxProfit = max(maxProfit, cost);
+        minimum = min(minimum, arr[i]);
+    }
+
+    return maxProfit;
+}
+
+// max subarr (53) -----
+int maxSubArr(vector<int>& arr, int n) {
+    int sum = 0;
+    int maximum = INT_MIN;
+
+    for(auto num : arr) {
+        sum += num;
+        maximum = max(maximum, sum);
+        if(sum < 0) sum = 0;
+    }
+
+    return maximum;
+}
+
+// --- PENDING ---
+
+// next permutation (31)
+// re-arrange arr eles by sign (2149)
+// subarr sum equals k (560)
