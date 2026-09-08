@@ -207,6 +207,24 @@ def decode(s: str) -> list[str]:
     return result
 
 
+# INTERSECTION OF TWO ARRAYS (optimal) --> O(n + m) time and O(n) space
+def intersection(nums1: list[int], nums2: list[int]) -> list[int]:
+    set1 = set(nums1)
+    result = set()
+
+    for num in nums2:
+        if num in set1:
+            result.add(num)
+
+    return list(result)
+
+
+# DISTRIBUTE CANDIES (optimal) --> O(n) time and O(n) space
+def distributeCandies(candies: list[int]) -> int:
+    uniqueCandies = set(candies)
+    return min(len(uniqueCandies), len(candies) // 2)
+
+
 def main():
     # TWO SUM
     twoSumArr: list[int] = [5, 4, 3, 12, 64, 23, 2]
@@ -255,6 +273,17 @@ def main():
     print("Decoded Strings: ", end="")
     for s in decodedStrings:
         print(s, end=" ")
+
+    # INTERSECTION OF TWO ARRAYS
+    nums1: list[int] = [1, 2, 2, 1]
+    nums2: list[int] = [2, 2]
+    intersectionArr: list[int] = intersection(nums1, nums2)
+    print(f"\nIntersection: {intersectionArr}")
+
+    # DISTRIBUTE CANDIES
+    candies: list[int] = [1, 1, 2, 2, 3, 3]
+    maxCandies: int = distributeCandies(candies)
+    print(f"Max Candies: {maxCandies}")
 
 
 main()

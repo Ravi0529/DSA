@@ -251,6 +251,26 @@ function decode(s: string): string[] {
   return result;
 }
 
+// INTERSECTION OF TWO ARRAYS (optimal) --> O(n + m) time and O(n) space
+function intersection(nums1: number[], nums2: number[]): number[] {
+  const set1: Set<number> = new Set(nums1);
+  const resultSet: Set<number> = new Set();
+
+  for (const num of nums2) {
+    if (set1.has(num)) {
+      resultSet.add(num);
+    }
+  }
+
+  return Array.from(resultSet);
+}
+
+// DISTRIBUTE CANDIES (optimal) --> O(n) time and O(n) space
+function distributeCandies(candies: number[]): number {
+  const uniqueCandies: Set<number> = new Set(candies);
+  return Math.min(uniqueCandies.size, Math.floor(candies.length / 2));
+}
+
 function main() {
   // TWO SUM
   const twoSumArr: number[] = [6, 4, 67, 34, 23, 12];
@@ -305,6 +325,17 @@ function main() {
   console.log(`Encoded String: ${encodedString}`);
   const decodedStrings: string[] = decode(encodedString);
   console.log("Decoded Strings: ", decodedStrings.join(" "));
+
+  // INTERSECTION OF TWO ARRAYS
+  const nums1: number[] = [1, 2, 2, 1];
+  const nums2: number[] = [2, 2];
+  const intersectionArr: number[] = intersection(nums1, nums2);
+  console.log(`Intersection: ${intersectionArr}`);
+
+  // DISTRIBUTE CANDIES
+  const candies: number[] = [1, 1, 2, 2, 3, 3];
+  const maxCandies: number = distributeCandies(candies);
+  console.log(`Max Candies: ${maxCandies}`);
 }
 
 main();

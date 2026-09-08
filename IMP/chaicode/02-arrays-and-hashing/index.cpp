@@ -265,6 +265,26 @@ vector<string> decode(string s) {
     return result;
 }
 
+// INTERSECTION OF TWO ARRAYS (optimal) --> O(n + m) time and O(n) space
+vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
+    unordered_set<int> set1(nums1.begin(), nums1.end());
+    unordered_set<int> resultSet;
+
+    for (int num : nums2) {
+        if (set1.find(num) != set1.end()) {
+            resultSet.insert(num);
+        }
+    }
+
+    return vector<int>(resultSet.begin(), resultSet.end());
+}
+
+// DISTRIBUTE CANDIES (optimal) --> O(n) time and O(n) space
+int distributeCandies(vector<int>& candies) {
+    unordered_set<int> uniqueCandies(candies.begin(), candies.end());
+    return min(uniqueCandies.size(), candies.size() / 2);
+}
+
 int main() {
     // TWO SUM
     vector<int> twoSumArr = {8, 4, 2, 6, 5, 1};
@@ -328,4 +348,19 @@ int main() {
         cout << str << " ";
     }
     cout << endl;
+
+    // INTERSECTION OF TWO ARRAYS
+    vector<int> nums1 = {1, 2, 2, 1};
+    vector<int> nums2 = {2, 2};
+    vector<int> intersectionArr = intersection(nums1, nums2);
+    cout << "Intersection: ";
+    for (int num : intersectionArr) {
+        cout << num << " ";
+    }
+    cout << endl;
+
+    // DISTRIBUTE CANDIES
+    vector<int> candies = {1, 1, 2, 2, 3, 3};
+    int maxCandies = distributeCandies(candies);
+    cout << "Max Candies: " << maxCandies << endl;
 }
