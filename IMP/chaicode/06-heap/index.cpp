@@ -238,6 +238,34 @@ int leastInterval(vector<char>& tasks, int n) {
     return time;
 }
 
+// RELATIVE RANKS (optimal) --> O(nlogn) time and O(n) space
+vector<string> relativeRanks(vector<int>& score) {
+    int n = score.size();
+    priority_queue<pair<int, int>> pq;
+
+    for (int i = 0; i < n; ++i) {
+        pq.push({score[i], i});
+    }
+
+    vector<string> ranks(n);
+    for (int place = 0; place < n; place++) {
+        int who = pq.top().second;
+        pq.pop();
+
+        if (place == 0) {
+            ranks[who] = "Gold Medal";
+        } else if (place == 1) {
+            ranks[who] = "Silver Medal";
+        } else if (place == 2) {
+            ranks[who] = "Bronze Medal";
+        } else {
+            ranks[who] = to_string(place + 1);
+        }
+    }
+
+    return ranks;
+}
+
 int main() {
     // KTH LARGEST ELEMENT IN AN ARRAY
     vector<int> arr = {3, 2, 1, 5, 6, 4};
@@ -318,4 +346,13 @@ int main() {
     int nCooldown = 2;
 
     cout << "Least interval to finish all tasks: " << leastInterval(tasks, nCooldown) << endl; // Output: 8
+
+    // RELATIVE RANKS
+    vector<int> scores = {10, 3, 8, 9, 4};
+    vector<string> ranks = relativeRanks(scores);
+    cout << "Relative ranks:" << endl;
+    for (const string& rank : ranks) {
+        cout << rank << " ";
+    }
+    cout << endl;
 }

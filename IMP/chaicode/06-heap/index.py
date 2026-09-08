@@ -173,6 +173,23 @@ def leastInterval(tasks: list[str], n: int) -> int:
     return max(intervals, len(tasks))
 
 
+# RELATIVE RANKS (optimal) --> O(nlogn) time and O(n) space
+def relativeRanks(scores: list[int]) -> list[str]:
+    sorted_scores = sorted(scores, reverse=True)
+    rank_map = {}
+    for i, score in enumerate(sorted_scores):
+        if i == 0:
+            rank_map[score] = "Gold Medal"
+        elif i == 1:
+            rank_map[score] = "Silver Medal"
+        elif i == 2:
+            rank_map[score] = "Bronze Medal"
+        else:
+            rank_map[score] = str(i + 1)
+
+    return [rank_map[score] for score in scores]
+
+
 def main():
     # KTH LARGEST ELEMENT IN AN ARRAY
     arr = [3, 2, 1, 5, 6, 4]
@@ -215,6 +232,11 @@ def main():
     tasks = ["A", "A", "A", "B", "B", "B"]
     n = 2
     print(leastInterval(tasks, n))  # Output: 8
+
+    # RELATIVE RANKS
+    scores = [10, 3, 8, 9, 4]
+    ranks = relativeRanks(scores)
+    print(ranks)  # Output: ['Gold Medal', '5', 'Bronze Medal', 'Silver Medal', '4']
 
 
 main()
