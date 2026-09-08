@@ -39,6 +39,28 @@ function isValid(s: string): boolean {
   return stack.length === 0;
 }
 
+// BASEBALL GAME (optimal) --> O(n) time and O(n) space
+function calPoints(ops: string[]): number {
+  const stack: number[] = [];
+
+  for (const op of ops) {
+    if (op === "+") {
+      const last = stack[stack.length - 1] || 0;
+      const secondLast = stack[stack.length - 2] || 0;
+      stack.push(last + secondLast);
+    } else if (op === "D") {
+      const last = stack[stack.length - 1] || 0;
+      stack.push(last * 2);
+    } else if (op === "C") {
+      stack.pop();
+    } else {
+      stack.push(parseInt(op, 10));
+    }
+  }
+
+  return stack.reduce((acc, score) => acc + score, 0);
+}
+
 // DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
 function decodeString(s: string): string {
   const counts: number[] = [];
@@ -228,6 +250,11 @@ function main() {
   const tokens: string[] = ["3", "2", "+", "1", "/"];
   const finalResult: number = evalRPN(tokens);
   console.log(finalResult);
+
+  // BASEBALL GAME
+  const ops: string[] = ["5", "2", "C", "D", "+"];
+  const totalPoints: number = calPoints(ops);
+  console.log(totalPoints);
 }
 
 main();

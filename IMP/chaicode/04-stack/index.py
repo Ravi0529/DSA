@@ -28,6 +28,22 @@ def isValid(s: str) -> bool:
 
     return not stack
 
+# BASEBALL GAME (optimal) --> O(n) time and O(n) space
+def calPoints(ops: list[str]) -> int:
+    stack = []
+
+    for op in ops:
+        if op == "+":
+            stack.append(stack[-1] + stack[-2])
+        elif op == "D":
+            stack.append(2 * stack[-1])
+        elif op == "C":
+            stack.pop()
+        else:
+            stack.append(int(op))
+
+    return sum(stack)
+
 
 # DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
 def decodeString(s: str) -> str:
@@ -194,6 +210,11 @@ def main():
     tokens: list[str] = ["3", "2", "+", "1", "/"]
     finalResult: int = evalRPN(tokens)
     print(finalResult)
+
+    # BASEBALL GAME
+    ops: list[str] = ["5", "2", "C", "D", "+"]
+    totalPoints: int = calPoints(ops)
+    print(totalPoints)
 
 
 main()

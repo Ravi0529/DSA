@@ -54,6 +54,34 @@ bool isValid(string s) {
     return st.empty();
 }
 
+// BASEBALL GAME (optimal) --> O(n) time and O(n) space
+int calPoints(vector<string>& ops) {
+    stack<int> st;
+
+    for (const string& op : ops) {
+        if (op == "+") {
+            int top = st.top(); st.pop();
+            int newTop = top + st.top();
+            st.push(top);
+            st.push(newTop);
+        } else if (op == "D") {
+            st.push(2 * st.top());
+        } else if (op == "C") {
+            st.pop();
+        } else {
+            st.push(stoi(op));
+        }
+    }
+
+    int total = 0;
+    while (!st.empty()) {
+        total += st.top();
+        st.pop();
+    }
+
+    return total;
+}
+
 // DECODED STRING (optimal) --> O(output) time and O(output) or O(n) space
 string decodeString(string s) {
     stack<int> counts;
@@ -255,4 +283,9 @@ int main() {
     vector<string> tokens = {"3", "2", "+", "1", "/"};
     int finalResult = evalRPN(tokens);
     cout << finalResult << endl;
+
+    // BASEBALL GAME
+    vector<string> ops = {"5", "2", "C", "D", "+"};
+    int totalPoints = calPoints(ops);
+    cout << totalPoints << endl;
 }
