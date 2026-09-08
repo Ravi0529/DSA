@@ -57,15 +57,51 @@ int minEatingSpeed(vector<int>& piles, int h) {
     return ans;
 }
 
+// SEARCH IN ROTATED SORTED ARRAY (optimal) --> O(logn) time and O(1) space
+int search(vector<int>& arr, int target) {
+    int low = 0;
+    int high = arr.size() - 1;
+
+    while(low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if(arr[mid] == target) {
+            return mid;
+        }
+
+        if(arr[mid] >= arr[low]) {
+            if(arr[low] <= target && target <= arr[mid]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        } else {
+            if(arr[mid] <= target && target <= arr[high]) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+    }
+
+    return -1;
+}
+
 int main() {
     // BINARY SEARCH
     vector<int> bs = {1, 2, 3, 4, 5, 6};
-    int search = binarySearch(bs, 5);
-    cout << search << endl;
+    int binarySearchIndex = binarySearch(bs, 5);
+    cout << binarySearchIndex << endl;
 
     // KOKO EATING BANANAS
     vector<int> piles = {3, 6, 7, 11};
     int h = 8;
     int speed = minEatingSpeed(piles, h);
     cout << speed << endl;
+
+    // SEARCH IN ROTATED SORTED ARRAY
+    vector<int> arr = {4, 5, 6, 7, 0, 1, 2};
+    int target = 0;
+    int index = search(arr, target);
+    cout << index << endl;
 }
