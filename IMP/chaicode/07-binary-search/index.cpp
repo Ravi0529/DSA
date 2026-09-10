@@ -9,6 +9,7 @@
 #include <climits>
 #include <stack>
 #include <queue>
+#include <numeric>
 
 using namespace std;
 
@@ -177,11 +178,7 @@ bool matrixSearch(vector<vector<int>>& matrix, int target) {
 // SPLIT ARRAY LARGEST SUM (optimal) --> O(n log summation) time and O(1) space
 int splitArr(vector<int>& arr, int k) {
     int low = *max_element(arr.begin(), arr.end());
-    int high = 0;
-
-    for (int val : arr) {
-        high += val;
-    }
+    int high = accumulate(arr.begin(), arr.end(), 0);
 
     long long ans = high;
 
@@ -231,6 +228,41 @@ int kthSmallest(vector<vector<int>>& matrix, int k) {
     }
 
     return low;
+}
+
+// CAPACITY TO SHIP PACKAGES WITHIN D DAYS (optimal) --> O(n log summation) time and O(1) space
+int shipWithinDays(vector<int>& weights, int days) {
+    int low = *max_element(weights.begin(), weights.end());
+    int high = accumulate(weights.begin(), weights.end(), 0);
+
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+        
+
+        if (getDays(weights, mid) <= days) {
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+
+    return low;
+}
+
+int getDays(vector<int>& weights, int capacity) {
+    int days = 1;
+    int currentLoad = 0;
+
+    for (int weight : weights) {
+        if (currentLoad + weight > capacity) {
+            days++;
+            currentLoad = weight;
+        } else {
+            currentLoad += weight;
+        }
+    }
+
+    return days;
 }
 
 int main() {
@@ -293,4 +325,10 @@ int main() {
     int kth = 8;
     int kthSmallestResult = kthSmallest(kthMatrix, kth);
     cout << kthSmallestResult << endl;
+
+    // CAPACITY TO SHIP PACKAGES WITHIN D DAYS
+    vector<int> shipWeights = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    int shipDays = 5;
+    int shipCapacityResult = shipWithinDays(shipWeights, shipDays);
+    cout << shipCapacityResult << endl;
 }

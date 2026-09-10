@@ -192,6 +192,37 @@ def kthSmallest(matrix, k):
     return low
 
 
+# CAPACITY TO SHIP PACKAGES WITHIN D DAYS (optimal) --> O(nlogm) time and O(1) space
+def getDays(weights, capacity):
+    days = 1
+    current_weight = 0
+
+    for weight in weights:
+        if current_weight + weight > capacity:
+            days += 1
+            current_weight = weight
+        else:
+            current_weight += weight
+
+    return days
+
+
+def shipWithinDays(weights, days):
+
+    low = max(weights)
+    high = sum(weights)
+
+    while low <= high:
+        mid = low + (high - low) // 2
+
+        if getDays(weights, mid) <= days:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return low
+
+
 def main():
     # BINARY SEARCH
     bs = [1, 2, 3, 4, 5, 6]
@@ -244,3 +275,9 @@ def main():
     kth = 8
     kth_smallest_result = kthSmallest(kth_matrix, kth)
     print(kth_smallest_result)
+
+    # CAPACITY TO SHIP PACKAGES WITHIN D DAYS
+    ship_weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    ship_days = 5
+    ship_capacity_result = shipWithinDays(ship_weights, ship_days)
+    print(ship_capacity_result)
