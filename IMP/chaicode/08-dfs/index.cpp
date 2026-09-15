@@ -49,6 +49,38 @@ bool hasPathSum(TreeNode* root, int targetSum) {
     return hasPathSum(root->left, remainingSum) || hasPathSum(root->right, remainingSum);
 }
 
+// VALID BINARY SEARCH (optimal) --> O(n) time and O(h) space
+bool dfs(TreeNode* node, long long low, long long high) {
+    if (node == nullptr) return true;
+
+    if (node->val <= low || node->val >= high) return false;
+
+    return dfs(node->left, low, node->val) && dfs(node->right, node->val, high);
+}
+
+bool isValidBST(TreeNode* root) {
+    return dfs(root, LLONG_MIN, LLONG_MAX);
+}
+
+// BINARY TREE TILT (optimal) --> O(n) time and O(h) space
+int total = 0;
+
+int dfs1(TreeNode* node) {
+    if (node == nullptr) return 0;
+
+    int sumL = dfs1(node->left);
+    int sumR = dfs1(node->right);
+
+    total += abs(sumL - sumR);
+
+    return node->val + sumL + sumR;
+}
+
+int findTilt(TreeNode* root) {
+    dfs1(root);
+    return total;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -89,4 +121,24 @@ int main() {
     delete root2->right;
     delete root2->left;
     delete root2;
+
+    // VALID BINARY SEARCH
+    TreeNode* root3 = new TreeNode(2);
+    root3->left = new TreeNode(1);
+    root3->right = new TreeNode(3);
+    cout << "Is valid BST: " << (isValidBST(root3) ? "Yes" : "No") << endl;
+
+    delete root3->right;
+    delete root3->left;
+    delete root3;
+
+    // BINARY TREE TILT
+    TreeNode* root4 = new TreeNode(1);
+    root4->left = new TreeNode(2);
+    root4->right = new TreeNode(3);
+    cout << "Total tilt of the binary tree is: " << findTilt(root4) << endl;
+
+    delete root4->right;
+    delete root4->left;
+    delete root4;
 }

@@ -29,6 +29,42 @@ def hasPathSum(root: TreeNode, targetSum: int) -> bool:
     return hasPathSum(root.left, remainingSum) or hasPathSum(root.right, remainingSum)
 
 
+# VALID BINARY SEARCH (optimal) --> O(n) time and O(h) space
+def dfs(node: TreeNode, lower: float, upper: float) -> bool:
+    if not node:
+        return True
+
+    if node.val <= lower or node.val >= upper:
+        return False
+
+    return dfs(node.left, lower, node.val) and dfs(node.right, node.val, upper)
+
+
+def isValidBST(root: TreeNode) -> bool:
+    return dfs(root, float("-inf"), float("inf"))
+
+
+# BINARY TREE TILT (optimal) --> O(n) time and O(h) space
+total: int = 0
+
+
+def dfs1(node: TreeNode) -> int:
+    if not node:
+        return 0
+
+    sumL: int = dfs1(node.left)
+    sumR: int = dfs1(node.right)
+
+    total += abs(sumL - sumR)
+
+    return node.val + sumL + sumR
+
+
+def findTilt(root: TreeNode) -> int:
+    dfs1(root)
+    return total
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -51,6 +87,18 @@ def main():
     targetSum = 22
 
     print("Path Sum Exists:", hasPathSum(root2, targetSum))  # Output: True
+
+    # VALID BINARY SEARCH
+    root3 = TreeNode(2)
+    root3.left = TreeNode(1)
+    root3.right = TreeNode(3)
+    print("Is Valid BST:", isValidBST(root3))  # Output: True
+
+    # BINARY TREE TILT
+    root4 = TreeNode(1)
+    root4.left = TreeNode(2)
+    root4.right = TreeNode(3)
+    print("Total Tilt of the Binary Tree:", findTilt(root4))  # Output: 1
 
 
 main()
