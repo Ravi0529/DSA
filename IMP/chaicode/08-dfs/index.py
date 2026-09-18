@@ -65,6 +65,27 @@ def findTilt(root: TreeNode) -> int:
     return total
 
 
+# DIAMETER OF A BINARY TREE (optimal) --> O(n) time ans O(h) space
+best: int = 0
+
+
+def height(node: TreeNode) -> int:
+    if not node:
+        return 0
+
+    left: int = height(node.left)
+    right: int = height(node.right)
+
+    best = max(best, (left + 1) + (right + 1))
+
+    return 1 + max(left, right)
+
+
+def diameterOfABinaryTree(root: TreeNode) -> int:
+    height(root)
+    return best
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -99,6 +120,14 @@ def main():
     root4.left = TreeNode(2)
     root4.right = TreeNode(3)
     print("Total Tilt of the Binary Tree:", findTilt(root4))  # Output: 1
+
+    # DIAMETER OF A BINARY TREE
+    root5 = TreeNode(1)
+    root5.left = TreeNode(2)
+    root5.right = TreeNode(3)
+    root5.left.left = TreeNode(4)
+    root5.left.right = TreeNode(5)
+    print("Diameter of the Binary Tree:", diameterOfABinaryTree(root5))  # Output: 4
 
 
 main()

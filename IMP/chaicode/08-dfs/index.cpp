@@ -81,6 +81,26 @@ int findTilt(TreeNode* root) {
     return total;
 }
 
+// DIAMETER OF A BINARY TREE (optimal) --> O(n) time and O(h) space
+int best = 0;
+
+int height(TreeNode* node) {
+    if (node == nullptr) {
+        return -1;
+    }
+
+    int left = height(node->left);
+    int right = height(node->right);
+
+    best = max(best, (left + 1) + (right + 1));
+    return 1 + max(left, right);
+}
+
+int diameterOfABinaryTree(TreeNode* root) {
+    height(root);
+    return best;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -141,4 +161,19 @@ int main() {
     delete root4->right;
     delete root4->left;
     delete root4;
+
+    // DIAMETER OF A BINARY TREE
+    TreeNode* root5 = new TreeNode(1);
+    root5->left = new TreeNode(2);
+    root5->right = new TreeNode(3);
+    root5->left->left = new TreeNode(4);
+    root5->left->right = new TreeNode(5);
+
+    cout << "Diameter of the binary tree is: " << diameterOfABinaryTree(root5) << endl;
+
+    delete root5->left->right;
+    delete root5->left->left;
+    delete root5->right;
+    delete root5->left;
+    delete root5;
 }
