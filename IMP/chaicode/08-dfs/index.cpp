@@ -101,6 +101,32 @@ int diameterOfABinaryTree(TreeNode* root) {
     return best;
 }
 
+// PATH SUM II (optimal) --> O(n) time and O(h) space
+vector<vector<int>> ans;
+vector<int> path;
+
+void dfs2(TreeNode* node, int remaining) {
+    if (node == nullptr) {
+        return;
+    }
+
+    path.push_back(node->val);
+
+    if (node->left == nullptr && node->right == nullptr && remaining == 0) {
+        ans.push_back(path);
+    }
+
+    dfs2(node->left, remaining);
+    dfs2(node->right, remaining);
+
+    path.pop_back();
+}
+
+vector<vector<int>> pathSum2(TreeNode* root, int TargetSum) {
+    dfs2(root, TargetSum);
+    return ans;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -176,4 +202,36 @@ int main() {
     delete root5->right;
     delete root5->left;
     delete root5;
+
+    // PATH SUM II
+    TreeNode* root6 = new TreeNode(5);
+    root6->left = new TreeNode(4);
+    root6->right = new TreeNode(8);
+    root6->left->left = new TreeNode(11);
+    root6->right->left = new TreeNode(13);
+    root6->right->right = new TreeNode(4);
+    root6->left->left->left = new TreeNode(7);
+    root6->left->left->right = new TreeNode(2);
+    root6->right->right->right = new TreeNode(1);
+
+    vector<vector<int>> result = pathSum2(root6, 22);
+    cout << "Paths with sum 22:" << endl;
+    for (const auto& path : result) {
+        cout << "[";
+        for (int i = 0; i < path.size(); ++i) {
+            cout << path[i];
+            if (i < path.size() - 1) cout << ", ";
+        }
+        cout << "]" << endl;
+    }
+
+    delete root6->right->right->right;
+    delete root6->left->left->right;
+    delete root6->left->left->left;
+    delete root6->right->right;
+    delete root6->right->left;
+    delete root6->left->left;
+    delete root6->right;
+    delete root6->left;
+    delete root6;
 }

@@ -86,6 +86,31 @@ def diameterOfABinaryTree(root: TreeNode) -> int:
     return best
 
 
+# PATH SUM II (optimal) --> O(n) time and O(h) space
+ans: list = []
+path: list = []
+
+
+def dfs2(node: TreeNode, remaining: int) -> None:
+    if not node:
+        return
+
+    path.append(node.val)
+
+    if not node.left and not node.right and remaining == 0:
+        ans.append(list(path))
+
+    dfs2(node.left, remaining)
+    dfs2(node.right, remaining)
+
+    path.pop()
+
+
+def pathSum2(root: TreeNode, targetSum: int) -> list:
+    dfs2(root, targetSum)
+    return ans
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -128,6 +153,20 @@ def main():
     root5.left.left = TreeNode(4)
     root5.left.right = TreeNode(5)
     print("Diameter of the Binary Tree:", diameterOfABinaryTree(root5))  # Output: 4
+
+    # PATH SUM II
+    root6 = TreeNode(5)
+    root6.left = TreeNode(4)
+    root6.right = TreeNode(8)
+    root6.left.left = TreeNode(11)
+    root6.right.left = TreeNode(13)
+    root6.right.right = TreeNode(4)
+    root6.left.left.left = TreeNode(7)
+    root6.left.left.right = TreeNode(2)
+    targetSum2 = 22
+    print(
+        "All Paths with Sum:", pathSum2(root6, targetSum2)
+    )  # Output: [[5, 4, 11, 2], [5, 8, 4, 5]]
 
 
 main()
