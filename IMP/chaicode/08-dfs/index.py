@@ -111,6 +111,36 @@ def pathSum2(root: TreeNode, targetSum: int) -> list:
     return ans
 
 
+# LONGEST UNIVALUE PATH (optimal) --> O(n) time and O(h) space
+bestUni = 0
+
+
+def arrow(node: TreeNode) -> int:
+    if not node:
+        return 0
+
+    lRaw: int = arrow(node.left)
+    rRaw: int = arrow(node.right)
+
+    lArm: int = 0
+    rArm: int = 0
+
+    if node.left and node.left.val == node.val:
+        lArm = lRaw + 1
+
+    if node.right and node.right.val == node.val:
+        rArm = rRaw + 1
+
+    bestUni = max(bestUni, lArm + rArm)
+
+    return max(lArm, rArm)
+
+
+def longestUnivaluePath(root: TreeNode) -> int:
+    arrow(root)
+    return bestUni
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -167,6 +197,16 @@ def main():
     print(
         "All Paths with Sum:", pathSum2(root6, targetSum2)
     )  # Output: [[5, 4, 11, 2], [5, 8, 4, 5]]
+
+    # LONGEST UNIVALUE PATH
+    root7 = TreeNode(5)
+    root7.left = TreeNode(4)
+    root7.right = TreeNode(5)
+    root7.left.left = TreeNode(1)
+    root7.left.right = TreeNode(1)
+    root7.right.right = TreeNode(5)
+
+    print("Longest Univalue Path:", longestUnivaluePath(root7))  # Output: 2
 
 
 main()

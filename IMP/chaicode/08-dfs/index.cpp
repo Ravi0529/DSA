@@ -127,6 +127,38 @@ vector<vector<int>> pathSum2(TreeNode* root, int TargetSum) {
     return ans;
 }
 
+// LONGEST UNIVALUE PATH (optimal) --> O(n) time and O(h) space
+int bestUni = 0;
+
+int arrow(TreeNode* node) {
+    if (node == nullptr) {
+        return 0;
+    }
+
+    int lRaw = arrow(node->left);
+    int rRaw = arrow(node->right);
+
+    int lArm = 0;
+    int rArm = 0;
+
+    if (node->left != nullptr && node->left->val == node->val) {
+        lArm = lRaw + 1;
+    }
+
+    if (node->right != nullptr && node->right->val == node->val) {
+        rArm = rRaw + 1;
+    }
+
+    bestUni = max(bestUni, lArm + rArm);
+
+    return max(lArm, rArm);
+}
+
+int longestUnivaluePath(TreeNode* root) {
+    arrow(root);
+    return bestUni;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -234,4 +266,21 @@ int main() {
     delete root6->right;
     delete root6->left;
     delete root6;
+
+    // LOMGEST UNIVALUE PATH
+    TreeNode* root7 = new TreeNode(5);
+    root7->left = new TreeNode(4);
+    root7->right = new TreeNode(5);
+    root7->left->left = new TreeNode(1);
+    root7->left->right = new TreeNode(1);
+    root7->right->right = new TreeNode(5);
+
+    cout << "Longest Univalue Path: " << longestUnivaluePath(root7) << endl;
+
+    delete root7->right->right;
+    delete root7->left->right;
+    delete root7->left->left;
+    delete root7->right;
+    delete root7->left;
+    delete root7;
 }
