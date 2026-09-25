@@ -141,6 +141,30 @@ def longestUnivaluePath(root: TreeNode) -> int:
     return bestUni
 
 
+# INVERT BINARY TREE (optimal) --> O(n) time and O(h) space
+def invertBinaryTree(root: TreeNode) -> TreeNode:
+    if not root:
+        return None
+
+    root.left, root.right = invertBinaryTree(root.right), invertBinaryTree(root.left)
+
+    return root
+
+
+# SAME TREE (optimal) --> O(n) time and O(h) space
+def isSameTree(p: TreeNode, q: TreeNode) -> bool:
+    if not p and not q:
+        return True
+
+    if not p or not q:
+        return False
+
+    if p.val != q.val:
+        return False
+
+    return isSameTree(p.left, q.left) and isSameTree(p.right, q.right)
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -207,6 +231,28 @@ def main():
     root7.right.right = TreeNode(5)
 
     print("Longest Univalue Path:", longestUnivaluePath(root7))  # Output: 2
+
+    # INVERT BINARY TREE
+    root8 = TreeNode(4)
+    root8.left = TreeNode(2)
+    root8.right = TreeNode(7)
+    root8.left.left = TreeNode(1)
+    root8.left.right = TreeNode(3)
+    root8.right.left = TreeNode(6)
+    root8.right.right = TreeNode(9)
+
+    invertedRoot = invertBinaryTree(root8)
+    print("Inverted Binary Tree Root:", invertedRoot.val)  # Output: 4
+
+    # SAME TREE
+    root9 = TreeNode(1)
+    root9.left = TreeNode(2)
+    root9.right = TreeNode(3)
+    root10 = TreeNode(1)
+    root10.left = TreeNode(2)
+    root10.right = TreeNode(3)
+
+    print("Are Trees Same:", isSameTree(root9, root10))  # Output: True
 
 
 main()

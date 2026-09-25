@@ -159,6 +159,37 @@ int longestUnivaluePath(TreeNode* root) {
     return bestUni;
 }
 
+// INVERT BINARY TREE (optimal) --> O(n) time and O(h) space
+TreeNode* invertBinaryTree(TreeNode* root) {
+    if (root == nullptr) {
+        return nullptr;
+    }
+
+    swap(root->left, root->right);
+
+    invertBinaryTree(root->left);
+    invertBinaryTree(root->right);
+
+    return root;
+}
+
+// SAME TREE (optimal) --> O(n) time and O(h) space
+bool isSameTree(TreeNode* p, TreeNode* q) {
+    if (p == nullptr && q == nullptr) {
+        return true;
+    }
+
+    if (p == nullptr || q == nullptr) {
+        return false;
+    }
+
+    if (p->val != q->val) {
+        return false;
+    }
+
+    return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -283,4 +314,37 @@ int main() {
     delete root7->right;
     delete root7->left;
     delete root7;
+
+    // INVERT BINARY TREE
+    TreeNode* root8 = new TreeNode(4);
+    root8->left = new TreeNode(2);
+    root8->right = new TreeNode(7);
+    root8->left->left = new TreeNode(1);
+    root8->left->right = new TreeNode(3);
+    root8->right->left = new TreeNode(6);
+    root8->right->right = new TreeNode(9);
+
+    TreeNode* invertedRoot = invertBinaryTree(root8);
+    cout << "Inverted Binary Tree Root: " << invertedRoot->val << endl;
+
+    delete invertedRoot->right->right;
+    delete invertedRoot->right->left;
+    delete invertedRoot->left->right;
+    delete invertedRoot->left->left;
+    delete invertedRoot->right;
+    delete invertedRoot->left;
+    delete invertedRoot;
+
+    // SAME TREE
+    TreeNode* root9a = new TreeNode(1);
+    root9a->left = new TreeNode(2);
+    TreeNode* root9b = new TreeNode(1);
+    root9b->left = new TreeNode(2);
+
+    cout << "Are the two trees the same: " << (isSameTree(root9a, root9b) ? "Yes" : "No") << endl;
+
+    delete root9a->left;
+    delete root9a;
+    delete root9b->left;
+    delete root9b;
 }
