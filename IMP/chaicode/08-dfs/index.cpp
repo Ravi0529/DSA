@@ -190,6 +190,43 @@ bool isSameTree(TreeNode* p, TreeNode* q) {
     return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
 }
 
+// LOWEST COMMON ANCESTOR OF A BINARY TREE (optimal) --> O(n) time and O(h) space
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (root == nullptr || root == p || root == q) {
+        return root;
+    }
+
+    TreeNode* left = lowestCommonAncestor(root->left, p, q);
+    TreeNode* right = lowestCommonAncestor(root->right, p, q);
+
+    if (left != nullptr && right != nullptr) {
+        return root;
+    }
+
+    return left != nullptr ? left : right;
+}
+
+// BINARY TREE MAXIMUM PATH SUM (optimal) --> O(n) time and O(h) space
+int maxSum = INT_MIN;
+
+int maxGain(TreeNode* node) {
+    if (node == nullptr) {
+        return 0;
+    }
+
+    int left = max(maxGain(node->left), 0);
+    int right = max(maxGain(node->right), 0);
+
+    maxSum = max(maxSum, left + right + node->val);
+
+    return node->val + max(left, right);
+}
+
+int maxPathSum(TreeNode* root) {
+    maxGain(root);
+    return maxSum;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -347,4 +384,39 @@ int main() {
     delete root9a;
     delete root9b->left;
     delete root9b;
+
+    // LOWEST COMMON ANCESTOR OF A BINARY TREE
+    TreeNode* root10 = new TreeNode(3);
+    root10->left = new TreeNode(5);
+    root10->right = new TreeNode(1);
+    root10->left->left = new TreeNode(6);
+    root10->left->right = new TreeNode(2);
+    root10->right->left = new TreeNode(0);
+    root10->right->right = new TreeNode(8);
+
+    TreeNode* lca = lowestCommonAncestor(root10, root10->left, root10->right);
+    cout << "Lowest Common Ancestor of 5 and 1: " << lca->val << endl;
+
+    delete root10->right->right;
+    delete root10->right->left;
+    delete root10->left->right;
+    delete root10->left->left;
+    delete root10->right;
+    delete root10->left;
+    delete root10;
+
+    // BINARY TREE MAXIMUM PATH SUM
+    TreeNode* root11 = new TreeNode(-10);
+    root11->left = new TreeNode(9);
+    root11->right = new TreeNode(20);
+    root11->right->left = new TreeNode(15);
+    root11->right->right = new TreeNode(7);
+
+    cout << "Maximum Path Sum: " << maxPathSum(root11) << endl;
+
+    delete root11->right->right;
+    delete root11->right->left;
+    delete root11->right;
+    delete root11->left;
+    delete root11;
 }

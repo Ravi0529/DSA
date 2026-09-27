@@ -165,6 +165,43 @@ def isSameTree(p: TreeNode, q: TreeNode) -> bool:
     return isSameTree(p.left, q.left) and isSameTree(p.right, q.right)
 
 
+# LOWEST COMMON ANCESTOR OF A BINARY TREE (optimal) --> O(n) time and O(h) space
+def lowestCommonAncestor(root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
+    if not root or root == p or root == q:
+        return root
+
+    left: TreeNode = lowestCommonAncestor(root.left, p, q)
+    right: TreeNode = lowestCommonAncestor(root.right, p, q)
+
+    if left and right:
+        return root
+
+    return left if left else right
+
+
+# BINARY TREE MAXIMUM PATH SUM (optimal) --> O(n) time and O(h) space
+maxSum: int = float("-inf")
+
+
+def maxGain(node: TreeNode) -> int:
+    if not node:
+        return 0
+
+    leftGain: int = max(maxGain(node.left), 0)
+    rightGain: int = max(maxGain(node.right), 0)
+
+    priceNewPath: int = node.val + leftGain + rightGain
+
+    maxSum = max(maxSum, priceNewPath)
+
+    return node.val + max(leftGain, rightGain)
+
+
+def maxPathSum(root: TreeNode) -> int:
+    maxGain(root)
+    return maxSum
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -253,6 +290,30 @@ def main():
     root10.right = TreeNode(3)
 
     print("Are Trees Same:", isSameTree(root9, root10))  # Output: True
+
+    # LOWEST COMMON ANCESTOR OF A BINARY TREE
+    root11 = TreeNode(3)
+    root11.left = TreeNode(5)
+    root11.right = TreeNode(1)
+    root11.left.left = TreeNode(6)
+    root11.left.right = TreeNode(2)
+    root11.right.left = TreeNode(0)
+    root11.right.right = TreeNode(8)
+
+    p = root11.left  # Node with value 5
+    q = root11.right  # Node with value 1
+
+    lca = lowestCommonAncestor(root11, p, q)
+    print("Lowest Common Ancestor:", lca.val)  # Output: 3
+
+    # BINARY TREE MAXIMUM PATH SUM
+    root12 = TreeNode(-10)
+    root12.left = TreeNode(9)
+    root12.right = TreeNode(20)
+    root12.right.left = TreeNode(15)
+    root12.right.right = TreeNode(7)
+
+    print("Maximum Path Sum:", maxPathSum(root12))  # Output: 42
 
 
 main()
