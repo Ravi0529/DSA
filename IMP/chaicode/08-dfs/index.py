@@ -202,6 +202,38 @@ def maxPathSum(root: TreeNode) -> int:
     return maxSum
 
 
+# SERIALIZE AND DESERIALIZE BINARY TREE (optimal) --> O(n) time and O(h) space
+class Codec:
+    def serialize(self, root: TreeNode) -> str:
+        """Encodes a tree to a single string."""
+        if not root:
+            return "null"
+
+        left_serialized: str = self.serialize(root.left)
+        right_serialized: str = self.serialize(root.right)
+
+        return f"{root.val},{left_serialized},{right_serialized}"
+
+    def deserialize(self, data: str) -> TreeNode:
+        """Decodes your encoded data to tree."""
+        values: list = data.split(",")
+        self.index: int = 0
+
+        def buildTree() -> TreeNode:
+            if self.index >= len(values) or values[self.index] == "null":
+                self.index += 1
+                return None
+
+            node: TreeNode = TreeNode(int(values[self.index]))
+            self.index += 1
+            node.left = buildTree()
+            node.right = buildTree()
+
+            return node
+
+        return buildTree()
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -314,6 +346,15 @@ def main():
     root12.right.right = TreeNode(7)
 
     print("Maximum Path Sum:", maxPathSum(root12))  # Output: 42
+
+    # SERIALIZE AND DESERIALIZE BINARY TREE
+    codec = Codec()
+    serialized = codec.serialize(root12)
+    print(
+        "Serialized Tree:", serialized
+    )  # Output: "-10,9,null,null,20,15,null,null,7,null,null"
+    deserialized = codec.deserialize(serialized)
+    print("Deserialized Tree Root:", deserialized.val)  # Output: -10
 
 
 main()

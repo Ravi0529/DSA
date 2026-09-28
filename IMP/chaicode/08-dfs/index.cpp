@@ -227,6 +227,45 @@ int maxPathSum(TreeNode* root) {
     return maxSum;
 }
 
+// SERIALIZE AND DESERIALIZE BINARY TREE (optimal) --> O(n) time and O(h) space
+class Codec {
+public:
+    string serialize(TreeNode* root) {
+        if (root == nullptr) {
+            return "null";
+        }
+
+        return to_string(root->val) + "," + serialize(root->left) + "," + serialize(root->right);
+    }
+
+    TreeNode* deserialize(string data) {
+        int index = 0;
+
+        return dfs(data, index);
+    }
+
+private:
+    TreeNode* dfs(const string& data, int& index) {
+        if (index >= data.length()) {
+            return nullptr;
+        }
+
+        int comma = data.find(',', index);
+        string val = data.substr(index, comma - index);
+        index = comma + 1;
+
+        if (val == "null") {
+            return nullptr;
+        }
+
+        TreeNode* node = new TreeNode(stoi(val));
+        node->left = dfs(data, index);
+        node->right = dfs(data, index);
+
+        return node;
+    }
+};
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -419,4 +458,22 @@ int main() {
     delete root11->right;
     delete root11->left;
     delete root11;
+
+    // SERIALIZE AND DESERIALIZE BINARY TREE
+    Codec codec;
+    TreeNode* root12 = new TreeNode(1);
+    root12->left = new TreeNode(2);
+    root12->right = new TreeNode(3);
+    root12->right->left = new TreeNode(4);
+    root12->right->right = new TreeNode(5);
+    string serialized = codec.serialize(root12);
+    TreeNode* deserialized = codec.deserialize(serialized);
+
+    cout << "Serialized Tree: " << serialized << endl;
+
+    delete deserialized->right->right;
+    delete deserialized->right->left;
+    delete deserialized->right;
+    delete deserialized->left;
+    delete deserialized;
 }
