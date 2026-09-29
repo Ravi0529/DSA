@@ -23,6 +23,27 @@ struct TreeNode {
     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
 };
 
+class Node {
+public:
+    int val;
+    vector<Node*> neighbors;
+
+    Node() {
+        val = 0;
+        neighbors = vector<Node*> ();
+    }
+
+    Node(int _val) {
+        int val = _val;
+        neighbors = vector<Node*> ();
+    }
+
+    Node(int _val, vector<Node*> _neighbors) {
+        int val = _val;
+        neighbors = _neighbors;
+    }
+};
+
 // MAXIMUM DEPTH OF BINARY TREE (optimal) --> O(n) time and O(h) space
 int maxDepth(TreeNode* root) {
     if (root == nullptr) {
@@ -266,6 +287,28 @@ private:
     }
 };
 
+// CLONE GRAPH (optimal) --> O(v + e) time and O(v) space
+unordered_map<Node*, Node*> mp;
+
+Node* cloneGraph(Node* node) {
+    if (node == nullptr) {
+        return nullptr;
+    }
+
+    if (mp.count(node)) {
+        return mp[node];
+    }
+
+    Node* clone = new Node(node->val);
+    mp[node] = clone;
+
+    for (Node* neighbor : node->neighbors) {
+        node->neighbors.push_back(cloneGraph(neighbor));
+    }
+
+    return clone;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -476,4 +519,20 @@ int main() {
     delete deserialized->right;
     delete deserialized->left;
     delete deserialized;
+
+    // CLONE GRAPH
+    Node* node1 = new Node(1);
+    Node* node2 = new Node(2);
+    Node* node3 = new Node(3);
+    node1->neighbors.push_back(node2);
+    node1->neighbors.push_back(node3);
+    node2->neighbors.push_back(node1);
+    node3->neighbors.push_back(node1);
+
+    Node* copiedGraph = cloneGraph(node1);
+    cout << "Copied Graph Node Value: " << copiedGraph->val << endl;
+
+    delete copiedGraph->neighbors[1];
+    delete copiedGraph->neighbors[0];
+    delete copiedGraph;
 }

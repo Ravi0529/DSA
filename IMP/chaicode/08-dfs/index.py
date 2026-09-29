@@ -6,6 +6,12 @@ class TreeNode:
         self.right = right
 
 
+class Node:
+    def __init__(self, val=0, neighbors=None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+
 # MAXIMUM DEPTH OF BINARY TREE (optimal) --> O(n) time and O(h) space
 def maxDepth(root: TreeNode) -> int:
     if not root:
@@ -234,6 +240,26 @@ class Codec:
         return buildTree()
 
 
+# CLONE GRAPH (optimal) --> O(v + e) time and O(v) space
+mp = {}
+
+
+def cloneGraph(node: Node) -> Node:
+    if not node:
+        return None
+
+    if node in mp:
+        return mp[node]
+
+    copy: Node = Node(node.val)
+    mp[node] = copy
+
+    for neighbor in node.neighbors:
+        copy.neighbors.append(cloneGraph(neighbor))
+
+    return copy
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -355,6 +381,15 @@ def main():
     )  # Output: "-10,9,null,null,20,15,null,null,7,null,null"
     deserialized = codec.deserialize(serialized)
     print("Deserialized Tree Root:", deserialized.val)  # Output: -10
+
+    # CLONE GRAPH
+    node1 = Node(1)
+    node2 = Node(2)
+    node3 = Node(3)
+    node1.neighbors = [node2, node3]
+
+    copiedGraph = cloneGraph(node1)
+    print("Copied Graph Node Value:", copiedGraph.val)  # Output: 1
 
 
 main()
