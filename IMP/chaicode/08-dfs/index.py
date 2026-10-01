@@ -260,6 +260,67 @@ def cloneGraph(node: Node) -> Node:
     return copy
 
 
+# FLOOD FILL (optimal) --> O(r.c) time and O(r.c) space
+def dfsFloodFill(
+    image: list, sr: int, sc: int, newColor: int, originalColor: int
+) -> None:
+    if (
+        sr < 0
+        or sr >= len(image)
+        or sc < 0
+        or sc >= len(image[0])
+        or image[sr][sc] != originalColor
+    ):
+        return
+
+    image[sr][sc] = newColor
+
+    dfsFloodFill(image, sr + 1, sc, newColor, originalColor)
+    dfsFloodFill(image, sr - 1, sc, newColor, originalColor)
+    dfsFloodFill(image, sr, sc + 1, newColor, originalColor)
+    dfsFloodFill(image, sr, sc - 1, newColor, originalColor)
+
+
+def floodFill(image: list, sr: int, sc: int, newColor: int) -> list:
+    if not image or sr < 0 or sr >= len(image) or sc < 0 or sc >= len(image[0]):
+        return image
+
+    originalColor = image[sr][sc]
+    if originalColor == newColor:
+        return image
+
+    dfsFloodFill(image, sr, sc, newColor, originalColor)
+    return image
+
+
+# NUMBER OF ISLANDS (optimal) --> O(r.c) time and O(r.c) space
+def dfsIslands(grid: list, r: int, c: int) -> None:
+    if r < 0 or r >= len(grid) or c < 0 or c >= len(grid[0]) or grid[r][c] != "1":
+        return
+
+    grid[r][c] = "0"
+
+    dfsIslands(grid, r + 1, c)
+    dfsIslands(grid, r - 1, c)
+    dfsIslands(grid, r, c + 1)
+    dfsIslands(grid, r, c - 1)
+
+
+def numIslands(grid: list) -> int:
+    if not grid or not grid[0]:
+        return 0
+
+    count: int = 0
+
+    for r in range(len(grid)):
+        for c in range(len(grid[0])):
+            if grid[r][c] == "1":
+                count += 1
+                dfsIslands(grid, r, c)
+
+    return count
+
+
 def main():
     # MAXIMUM DEPTH OF BINARY TREE
     root = TreeNode(3)
@@ -390,6 +451,23 @@ def main():
 
     copiedGraph = cloneGraph(node1)
     print("Copied Graph Node Value:", copiedGraph.val)  # Output: 1
+
+    # FLOOD FILL
+    image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]]
+    sr, sc, newColor = 1, 1, 2
+    filledImage = floodFill(image, sr, sc, newColor)
+    print(
+        "Flood Filled Image:", filledImage
+    )  # Output: [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
+
+    # NUMBER OF ISLANDS
+    grid = [
+        ["1", "1", "0", "0", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "1", "0", "0"],
+        ["0", "0", "0", "1", "1"],
+    ]
+    print("Number of Islands:", numIslands(grid))  # Output: 3
 
 
 main()

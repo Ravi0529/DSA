@@ -309,6 +309,72 @@ Node* cloneGraph(Node* node) {
     return clone;
 }
 
+// FLOOD FILL (optimal) --> O(r.c) time and O(r.c) space
+void dfsFloodFill(vector<vector<int>>& image, int r, int c, int oldColor, int newColor) {
+    if (r < 0 || r >= image.size() || c < 0 || c >= image.size()) {
+        return;
+    }
+
+    if (image[r][c] != oldColor) {
+        return;
+    }
+
+    image[r][c] = newColor;
+
+    dfsFloodFill(image, r - 1, c, oldColor, newColor);
+    dfsFloodFill(image, r + 1, c, oldColor, newColor);
+    dfsFloodFill(image, r, c - 1, oldColor, newColor);
+    dfsFloodFill(image, r, c + 1, oldColor, newColor);
+}
+
+vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+    int oldColor = image[sr][sc];
+
+    if (oldColor == color) {
+        return image;
+    }
+
+    dfsFloodFill(image, sr, sc, oldColor, color);
+
+    return image;
+}
+
+// NUMBER OF ISLANDS (optimal) --> O(r.c) time and O(r.c) space
+void dfsIsland(vector<vector<char>>& grid, int r, int c) {
+    if (r < 0 || r >= grid.size() || c < 0 || c >= grid[0].size()) {
+        return;
+    }
+
+    if (grid[r][c] == '0') {
+        return;
+    }
+
+    grid[r][c] = '0';
+
+    dfsIsland(grid, r - 1, c);
+    dfsIsland(grid, r + 1, c);
+    dfsIsland(grid, r, c - 1);
+    dfsIsland(grid, r, c + 1);
+}
+
+int numIsland(vector<vector<char>>& grid, int r, int c) {
+    int count = 0;
+
+    for (int r = 0; r < grid.size(); r++) {
+        for (int c = 0; c < grid[0].size(); c++) {
+            if (grid[r][c] == '0') {
+                continue;
+            }
+
+            count++;
+
+            dfsIsland(grid, r, c);
+        }
+    }
+
+    return count;
+}
+
 int main() {
     // MAXIMUM DEPTH OF BINARY TREE
     TreeNode* root = new TreeNode(3);
@@ -535,4 +601,25 @@ int main() {
     delete copiedGraph->neighbors[1];
     delete copiedGraph->neighbors[0];
     delete copiedGraph;
+
+    // FLOOD FILL
+    vector<vector<int>> image = {{1, 1, 1}, {1, 1, 0}, {1, 0, 1}};
+    vector<vector<int>> filledImage = floodFill(image, 1, 1, 2);
+    cout << "Flood Filled Image:" << endl;
+
+    for (const auto& row : filledImage) {
+        for (int pixel : row) {
+            cout << pixel << " ";
+        }
+        cout << endl;
+    }
+
+    // NUMBER OF ISLANDS
+    vector<vector<char>> grid = {{'1', '1', '0', '0', '0'},
+                                 {'1', '1', '0', '0', '0'},
+                                 {'0', '0', '1', '0', '0'},
+                                 {'0', '0', '0', '1', '1'}};
+
+    int islandCount = numIsland(grid, grid.size(), grid[0].size());
+    cout << "Number of Islands: " << islandCount << endl;
 }
