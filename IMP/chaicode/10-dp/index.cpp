@@ -52,6 +52,81 @@ int climbingStairs(int n) {
     return dp[n];
 }
 
+// COMBINATION SUM 4 (DICE COMBINATION -> optimal) --> approx O(n^2) time and O(n) space
+int combinationSum4(vector<int>& nums, int target) {
+    vector<int> dp(target + 1, 0);
+
+    dp[0] = 1;
+
+    for (int i = 1; i <= target; i++) {
+        long long ways = 0;
+
+        for (int num : nums) {
+            if (num <= i) {
+                ways += dp[i - num];
+            }
+        }
+
+        dp[i] = ways;
+    }
+
+    return dp[target];
+}
+
+// 2nd way of writing using MOD
+int combinationSum4newWay(vector<int>& nums, int target) {
+    const long long MOD = 1e9 + 7;
+
+    vector<long long> dp(target + 1, 0);
+
+    dp[0] = 1;
+
+    for (int i = 1; i <= target; i++) {
+        for (int num : nums) {
+            if (num <= i) {
+                dp[i] = (dp[i] + dp[i - num]) % MOD;
+            }
+        }
+    }
+
+    return dp[target];
+}
+
+// MAXIMUM SUBARRAY (optimal) --> O(n) time and O(1) space --> (KADANE'S ALGO)
+int maxSubArr(vector<int>& nums) {
+    int n = nums.size();
+
+    int curr = nums[0];
+    int best = nums[0];
+
+    for (int i = 1; i < n; i++) {
+        curr = max(nums[i], curr + nums[i]);
+        best = max(best, curr);
+    }
+
+    return best;
+}
+
+// HOUSE ROBBER (optimal) --> O(n) time and space
+int houseRobber(vector<int>& nums) {
+    int n = nums.size();
+
+    if (n == 1) {
+        return nums[0];
+    }
+
+    vector<int> dp(n, 0);
+
+    dp[0] = nums[0];
+    dp[1] = max(nums[0], nums[1]);
+
+    for (int i = 2; i < n; i++) {
+        dp[i] = max(dp[i - 1], dp[i - 2] + nums[i]);
+    }
+
+    return dp[n - 1];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -68,4 +143,20 @@ int main() {
     int n = 5;
     int ways = climbingStairs(n);
     cout << "Number of ways to climb " << n << " stairs: " << ways << endl;
+
+    // COMBINATION SUM 4
+    vector<int> nums = {1, 2, 3};
+    int target = 4;
+    int combinationWays = combinationSum4(nums, target);
+    cout << "Number of combinations to reach target " << target << ": " << combinationWays << endl;
+
+    // MAXIMUM SUBARRAY
+    vector<int> arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+    int maxSum = maxSubArr(arr);
+    cout << "Maximum subarray sum: " << maxSum << endl;
+
+    // HOUSE ROBBER
+    vector<int> houses = {2, 7, 9, 3, 1};
+    int maxRobbedAmount = houseRobber(houses);
+    cout << "Maximum amount that can be robbed: " << maxRobbedAmount << endl;
 }

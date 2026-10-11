@@ -33,6 +33,48 @@ def climbing_stairs(n):
     return dp[n]
 
 
+# COMBINATION SUM 4 (DICE COMBINATION --> optimal) --> O(n * k) time and O(n) space
+def combination_sum4(nums, target):
+    dp = [0] * (target + 1)
+    dp[0] = 1
+
+    for i in range(1, target + 1):
+        for num in nums:
+            if i - num >= 0:
+                dp[i] += dp[i - num]
+
+    return dp[target]
+
+
+# MAXIMUM SUBARRAY (optimal) --> O(n) time and O(1) space
+def max_subarray(nums):
+    max_sum = nums[0]
+    current_sum = nums[0]
+
+    for i in range(1, len(nums)):
+        current_sum = max(nums[i], current_sum + nums[i])
+        max_sum = max(max_sum, current_sum)
+
+    return max_sum
+
+
+# HOUSE ROBBER (optimal) --> O(n) time and O(n) space
+def rob(nums):
+    if not nums:
+        return 0
+    if len(nums) == 1:
+        return nums[0]
+
+    dp = [0] * len(nums)
+    dp[0] = nums[0]
+    dp[1] = max(nums[0], nums[1])
+
+    for i in range(2, len(nums)):
+        dp[i] = max(dp[i - 1], dp[i - 2] + nums[i])
+
+    return dp[-1]
+
+
 def main():
     # PASCAL TRIANGLE
     num_rows = 5
@@ -45,6 +87,24 @@ def main():
     n = 5
     ways = climbing_stairs(n)
     print(f"Number of ways to climb {n} stairs: {ways}")
+
+    # COMBINATION SUM 4
+    nums = [1, 2, 3]
+    target = 4
+    combinations = combination_sum4(nums, target)
+    print(
+        f"Number of combinations to reach target {target} using {nums}: {combinations}"
+    )
+
+    # MAXIMUM SUBARRAY
+    nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+    max_sum = max_subarray(nums)
+    print(f"Maximum subarray sum: {max_sum}")
+
+    # HOUSE ROBBER
+    houses = [2, 7, 9, 3, 1]
+    max_robbed_amount = rob(houses)
+    print(f"Maximum amount that can be robbed: {max_robbed_amount}")
 
 
 main()
