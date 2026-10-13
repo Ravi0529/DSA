@@ -127,6 +127,23 @@ int houseRobber(vector<int>& nums) {
     return dp[n - 1];
 }
 
+// COIN CHANGE (optimal) --> O(n * amount) time and O(amount) space
+int coinChange(vector<int>& coins, int amount) {
+    vector<int> dp(amount + 1, INT_MAX);
+
+    dp[0] = 0;
+
+    for (int i = 1; i <= amount; i++) {
+        for (int coin : coins) {
+            if (i - coin >= 0 && dp[i - coin] != INT_MAX) {
+                dp[i] = min(dp[i], dp[i - coin] + 1);
+            }
+        }
+    }
+
+    return dp[amount] > amount ? -1 : dp[amount];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -159,4 +176,10 @@ int main() {
     vector<int> houses = {2, 7, 9, 3, 1};
     int maxRobbedAmount = houseRobber(houses);
     cout << "Maximum amount that can be robbed: " << maxRobbedAmount << endl;
+
+    // COIN CHANGE
+    vector<int> coins = {1, 2, 5};
+    int amount = 11;
+    int minCoins = coinChange(coins, amount);
+    cout << "Minimum number of coins to make amount " << amount << ": " << minCoins << endl;
 }
