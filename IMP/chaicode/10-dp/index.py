@@ -88,6 +88,21 @@ def coinChange(coins, amount):
     return dp[amount] if dp[amount] != float("inf") else -1
 
 
+# LONGEST COMMON SUBSEQUENCE (optimal) --> O(m * n) time and O(m * n) space
+def longestCommonSubsequence(text1, text2):
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if text1[i - 1] == text2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+
+    return dp[m][n]
+
+
 def main():
     # PASCAL TRIANGLE
     num_rows = 5
@@ -124,6 +139,14 @@ def main():
     amount = 11
     min_coins = coinChange(coins, amount)
     print(f"Minimum number of coins to make amount {amount}: {min_coins}")
+
+    # LONGEST COMMON SUBSEQUENCE
+    text1 = "abcde"
+    text2 = "ace"
+    lcs_length = longestCommonSubsequence(text1, text2)
+    print(
+        f'Length of longest common subsequence between "{text1}" and "{text2}": {lcs_length}'
+    )
 
 
 main()

@@ -144,6 +144,26 @@ int coinChange(vector<int>& coins, int amount) {
     return dp[amount] > amount ? -1 : dp[amount];
 }
 
+// LONGEST COMMON SUBSEQUENCE (optimal) --> O(n * m) time and space
+int longestCommonSubsequence(string text1, string text2) {
+    int n = text1.size();
+    int m = text2.size();
+
+    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (text1[i - 1] == text2[j - 1]) {
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+
+    return dp[n][m];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -182,4 +202,10 @@ int main() {
     int amount = 11;
     int minCoins = coinChange(coins, amount);
     cout << "Minimum number of coins to make amount " << amount << ": " << minCoins << endl;
+
+    // LONGEST COMMON SUBSEQUENCE
+    string text1 = "abcde";
+    string text2 = "ace";
+    int lcsLength = longestCommonSubsequence(text1, text2);
+    cout << "Length of longest common subsequence between \"" << text1 << "\" and \"" << text2 << "\": " << lcsLength << endl;
 }
