@@ -164,6 +164,49 @@ int longestCommonSubsequence(string text1, string text2) {
     return dp[n][m];
 }
 
+// EDIT DISTANCE (optimal) --> O(n^2) time and space
+int minDistance(string word1, string word2) {
+    int n = word1.length();
+    int m = word2.length();
+
+    vector<vector<int>> dp(n + 1, vector<int> (m + 1, 0));
+
+    for (int i = 0; i <= n; i++) {
+        dp[i][0] = 0;
+    }
+
+    for (int j = 0; j <= m; j++) {
+        dp[0][j] = 0;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (word1[i - 1] == word2[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + min({
+                    dp[i - 1][j - 1],
+                    dp[i - 1][j],
+                    dp[i][j - 1]
+                });
+            }
+        }
+    }
+
+    return dp[n][m];
+}
+
+// COUNTING BITS (optimal) --> O(n) time and space
+vector<int> countingBits(int n) {
+    vector<int> dp(n + 1, 0);
+
+    for (int i = 1; i <= n; i++) {
+        dp[i] = dp[i >> 1] + (i & 1);
+    }
+
+    return dp;
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -208,4 +251,19 @@ int main() {
     string text2 = "ace";
     int lcsLength = longestCommonSubsequence(text1, text2);
     cout << "Length of longest common subsequence between \"" << text1 << "\" and \"" << text2 << "\": " << lcsLength << endl;
+
+    // EDIT DISTANCE
+    string word1 = "horse";
+    string word2 = "ros";
+    int editDistance = minDistance(word1, word2);
+    cout << "Minimum edit distance between \"" << word1 << "\" and \"" << word2 << "\": " << editDistance << endl;
+
+    // COUNTING BITS
+    int countBitsNum = 5;
+    vector<int> bitCounts = countingBits(countBitsNum);
+    cout << "Counting bits for numbers from 0 to " << countBitsNum << ": ";
+    for (int count : bitCounts) {
+        cout << count << " ";
+    }
+    cout << endl;
 }
