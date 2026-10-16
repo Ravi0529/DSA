@@ -207,6 +207,75 @@ vector<int> countingBits(int n) {
     return dp;
 }
 
+// DECODE WAYS (optimal) --> O(n) time and space
+int numDecodings(string s) {
+    int n = s.size();
+    if (n == 0 || s[0] == '0') return 0;
+
+    vector<int> dp(n + 1, 0);
+    dp[0] = 1; // Base case: empty string
+    dp[1] = 1; // Base case: first character is valid
+
+    for (int i = 2; i <= n; i++) {
+        int oneDigit = stoi(s.substr(i - 1, 1));
+        int twoDigits = stoi(s.substr(i - 2, 2));
+
+        if (oneDigit >= 1) {
+            dp[i] += dp[i - 1];
+        }
+        if (twoDigits >= 10 && twoDigits <= 26) {
+            dp[i] += dp[i - 2];
+        }
+    }
+
+    return dp[n];
+}
+
+// OR
+int numDecoding2(string s) {
+    if (s.empty()) return 0;
+
+    int n = s.length();
+    vector<int> dp(n + 1, 0);
+    dp[0] = 1;
+
+    for (int i = 1; i <= n; i++) {
+        if (s[i - 1] != '0') {
+            dp[i] += dp[i - 1];
+        }
+        if (i >= 2) {
+            int twoDigit = stoi(s.substr(i - 2, 2));
+            if (twoDigit >= 10 && twoDigit <= 26) {
+                dp[i] += dp[i - 2];
+            }
+        }
+    }
+    return dp[n];
+}
+
+// UNIQUE PATHS (optimal) --> O(m * n) time and space
+int uniquePaths(int m, int n) {
+    if (m == 0 || n == 0) return 0;
+
+    vector<vector<int>> dp(m, vector<int>(n, 1));
+
+    for (int i = 1; i < m; i++) {
+        dp[i][0] = 1;
+    }
+
+    for (int j = 1; j < n; j++) {
+        dp[0][j] = 1;
+    }
+
+    for (int i = 1; i < m; i++) {
+        for (int j = 1; j < n; j++) {
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+        }
+    }
+
+    return dp[m - 1][n - 1];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -266,4 +335,14 @@ int main() {
         cout << count << " ";
     }
     cout << endl;
+
+    // DECODE WAYS
+    string decodeString = "226";
+    int decodeWays = numDecodings(decodeString);
+    cout << "Number of ways to decode \"" << decodeString << "\": " << decodeWays << endl;
+
+    // UNIQUE PATHS
+    int m = 3, n2 = 7;
+    int uniquePathsCount = uniquePaths(m, n2);
+    cout << "Number of unique paths in a " << m << "x" << n2 << " grid: " << uniquePathsCount << endl;
 }
