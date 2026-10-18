@@ -276,6 +276,59 @@ int uniquePaths(int m, int n) {
     return dp[m - 1][n - 1];
 }
 
+// MAXIMUM SQUARES (optimal) --> O(n * m) time and space
+int maximalSquare(vector<vector<char>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) return 0;
+
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+    vector<vector<int>> dp(rows, vector<int>(cols, 0));
+    int maxSide = 0;
+
+    for (int i = 0; i < rows; i++) {
+        dp[i][0] = matrix[i][0] - '0';
+        maxSide = max(maxSide, dp[i][0]);
+    }
+
+    for (int j = 0; j < cols; j++) {
+        dp[0][j] = matrix[0][j] - '0';
+        maxSide = max(maxSide, dp[0][j]);
+    }
+
+    for (int i = 1; i < rows; i++) {
+        for (int j = 1; j < cols; j++) {
+            if (matrix[i][j] == '0') {
+                dp[i][j] = 0;
+            } else {
+                dp[i][j] = min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]}) + 1;
+            }
+            maxSide = max(maxSide, dp[i][j]);
+        }
+    }
+
+    return maxSide * maxSide;
+}
+
+// LONGEST INCREASING SUBSEQUENCE (optimal) --> O(n^2) time and O(n) space
+int lengthOfLIS(vector<int>& nums) {
+    if (nums.empty()) return 0;
+
+    int n = nums.size();
+    vector<int> dp(n, 1);
+    int maxLength = 1;
+
+    for (int i = 1; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (nums[i] > nums[j]) {
+                dp[i] = max(dp[i], dp[j] + 1);
+            }
+        }
+        maxLength = max(maxLength, dp[i]);
+    }
+
+    return maxLength;
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -345,4 +398,19 @@ int main() {
     int m = 3, n2 = 7;
     int uniquePathsCount = uniquePaths(m, n2);
     cout << "Number of unique paths in a " << m << "x" << n2 << " grid: " << uniquePathsCount << endl;
+
+    // MAXIMUM SQUARES
+    vector<vector<char>> matrix = {
+        {'1', '0', '1', '0', '0'},
+        {'1', '0', '1', '1', '1'},
+        {'1', '1', '1', '1', '1'},
+        {'1', '0', '0', '1', '0'}
+    };
+    int maxSquareArea = maximalSquare(matrix);
+    cout << "Area of the largest square containing only 1's: " << maxSquareArea << endl;
+
+    // LONGEST INCREASING SUBSEQUENCE
+    vector<int> lisArr = {10, 9, 2, 5, 3, 7, 101, 18};
+    int lisLength = lengthOfLIS(lisArr);
+    cout << "Length of longest increasing subsequence: " << lisLength << endl;
 }

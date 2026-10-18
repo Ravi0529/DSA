@@ -172,6 +172,43 @@ def uniquePaths(m, n):
     return dp[m - 1][n - 1]
 
 
+# MAXIMUM SQUARES (optimal) --> O(m * n) time and space
+def maximalSquare(matrix):
+    if not matrix or not matrix[0]:
+        return 0
+
+    m, n = len(matrix), len(matrix[0])
+    dp = [[0] * n for _ in range(m)]
+    max_side = 0
+
+    for i in range(m):
+        for j in range(n):
+            if matrix[i][j] == "1":
+                if i == 0 or j == 0:
+                    dp[i][j] = 1
+                else:
+                    dp[i][j] = min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]) + 1
+                max_side = max(max_side, dp[i][j])
+
+    return max_side * max_side
+
+
+# LONGEST INCREASING SUBSEQUENCE (optimal) --> O(n^2) time and O(n) space
+def lengthOfLIS(nums):
+    if not nums:
+        return 0
+
+    n = len(nums)
+    dp = [1] * n
+
+    for i in range(1, n):
+        for j in range(i):
+            if nums[i] > nums[j]:
+                dp[i] = max(dp[i], dp[j] + 1)
+
+    return max(dp)
+
+
 def main():
     # PASCAL TRIANGLE
     num_rows = 5
@@ -238,6 +275,21 @@ def main():
     n = 7
     unique_paths_count = uniquePaths(m, n)
     print(f"Number of unique paths in a {m}x{n} grid: {unique_paths_count}")
+
+    # MAXIMUM SQUARES
+    matrix = [
+        ["1", "0", "1", "0", "0"],
+        ["1", "0", "1", "1", "1"],
+        ["1", "1", "1", "1", "1"],
+        ["1", "0", "0", "1", "0"],
+    ]
+    max_square_area = maximalSquare(matrix)
+    print(f"Area of the largest square containing only 1's: {max_square_area}")
+
+    # LONGEST INCREASING SUBSEQUENCE
+    nums = [10, 9, 2, 5, 3, 7, 101, 18]
+    lis_length = lengthOfLIS(nums)
+    print(f"Length of longest increasing subsequence: {lis_length}")
 
 
 main()
