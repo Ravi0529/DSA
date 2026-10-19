@@ -209,6 +209,22 @@ def lengthOfLIS(nums):
     return max(dp)
 
 
+# WORD BREAK (optimal) --> O(n^3) time and O(n) space
+def wordBreak(s, wordDict):
+    word_set = set(wordDict)
+    n = len(s)
+    dp = [False] * (n + 1)
+    dp[0] = True
+
+    for i in range(1, n + 1):
+        for j in range(i):
+            if dp[j] and s[j:i] in word_set:
+                dp[i] = True
+                break
+
+    return dp[n]
+
+
 def main():
     # PASCAL TRIANGLE
     num_rows = 5
@@ -290,6 +306,14 @@ def main():
     nums = [10, 9, 2, 5, 3, 7, 101, 18]
     lis_length = lengthOfLIS(nums)
     print(f"Length of longest increasing subsequence: {lis_length}")
+
+    # WORD BREAK
+    word_break_str = "leetcode"
+    word_dict = ["leet", "code"]
+    can_break = wordBreak(word_break_str, word_dict)
+    print(
+        f'Can the string "{word_break_str}" be segmented into words from the dictionary? {"Yes" if can_break else "No"}'
+    )
 
 
 main()

@@ -329,6 +329,25 @@ int lengthOfLIS(vector<int>& nums) {
     return maxLength;
 }
 
+// WORD BREAK (optimal) --> O(n^3) time and O(n) space
+bool wordBreak(string s, vector<string>& wordDict) {
+    unordered_set<string> wordSet(wordDict.begin(), wordDict.end());
+    int n = s.size();
+    vector<bool> dp(n + 1, false);
+    dp[0] = true;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (dp[j] && wordSet.count(s.substr(j, i - j))) {
+                dp[i] = true;
+                break;
+            }
+        }
+    }
+
+    return dp[n];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -413,4 +432,10 @@ int main() {
     vector<int> lisArr = {10, 9, 2, 5, 3, 7, 101, 18};
     int lisLength = lengthOfLIS(lisArr);
     cout << "Length of longest increasing subsequence: " << lisLength << endl;
+
+    // WORD BREAK
+    string wordBreakStr = "leetcode";
+    vector<string> wordDict = {"leet", "code"};
+    bool canBreak = wordBreak(wordBreakStr, wordDict);
+    cout << "Can the string \"" << wordBreakStr << "\" be segmented into words from the dictionary? " << (canBreak ? "Yes" : "No") << endl;
 }
