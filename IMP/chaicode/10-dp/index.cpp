@@ -10,6 +10,7 @@
 #include <stack>
 #include <queue>
 #include <numeric>
+#include <array>
 
 using namespace std;
 
@@ -348,6 +349,54 @@ bool wordBreak(string s, vector<string>& wordDict) {
     return dp[n];
 }
 
+// MAXIMUM PROFIT IN JOB SCHEDULING (optimal) --> O(n log n) time and O(n) space
+int jobScheduling(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {
+    int n = startTime.size();
+    vector<array<int, 3>> jobs;
+
+    for (int i = 0; i < n; i++) {
+        jobs.push_back({startTime[i], endTime[i], profit[i]});
+    }
+
+    sort(jobs.begin(), jobs.end(), [](const auto& a, const auto& b) {
+        return a[1] < b[1];
+    });
+
+    vector<int> dp(n, 0);
+
+    for (int i = 0; i < n; i++) {
+        int start = jobs[i][0];
+        int currentProfit = jobs[i][2];
+
+        int left = 0;
+        int right = i - 1;
+        int p = -1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (jobs[mid][1] <= start) {
+                p = mid;
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        int skip = (i > 0) ? dp[i - 1]: 0;
+
+        int take = currentProfit;
+
+        if (p != -1) {
+            take += dp[p];
+        }
+
+        dp[i] = max(skip, take);
+    }
+
+    return dp[n - 1];
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -438,4 +487,11 @@ int main() {
     vector<string> wordDict = {"leet", "code"};
     bool canBreak = wordBreak(wordBreakStr, wordDict);
     cout << "Can the string \"" << wordBreakStr << "\" be segmented into words from the dictionary? " << (canBreak ? "Yes" : "No") << endl;
+
+    // MAXIMUM PROFIT IN JOB SCHEDULING
+    vector<int> startTime = {1, 2, 3, 3};
+    vector<int> endTime = {3, 4, 5, 6};
+    vector<int> profit = {50, 10, 40, 70};
+    int maxProfit = jobScheduling(startTime, endTime, profit);
+    cout << "Maximum profit from job scheduling: " << maxProfit << endl;
 }
