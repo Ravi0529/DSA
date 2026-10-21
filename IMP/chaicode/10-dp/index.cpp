@@ -397,6 +397,25 @@ int jobScheduling(vector<int>& startTime, vector<int>& endTime, vector<int>& pro
     return dp[n - 1];
 }
 
+// PAINT HOUSE (optimal) --> O(n) time and space
+int paintHouse(vector<vector<int>>& costs) {
+    int n = costs.size();
+
+    vector<vector<int>> dp(n, vector<int>(3, 0));
+
+    dp[0] = costs[0];
+
+    for (int i = 1; i < n; i++) {
+        dp[i][0] = costs[i][0] + min(dp[i - 1][1], dp[i - 1][2]);
+
+        dp[i][1] = costs[i][1] + min(dp[i - 1][0], dp[i - 1][2]);
+
+        dp[i][2] = costs[i][2] + min(dp[i - 1][0], dp[i - 1][1]);
+    }
+
+    return min({dp[n - 1][0], dp[n - 1][1], dp[n - 1][2]});
+}
+
 int main() {
     // PASCAL TRIANGLE
     int numRows = 5;
@@ -494,4 +513,13 @@ int main() {
     vector<int> profit = {50, 10, 40, 70};
     int maxProfit = jobScheduling(startTime, endTime, profit);
     cout << "Maximum profit from job scheduling: " << maxProfit << endl;
+
+    // PAINT HOUSE
+    vector<vector<int>> paintCosts = {
+        {17, 2, 17},
+        {16, 16, 5},
+        {14, 3, 19}
+    };
+    int minPaintCost = paintHouse(paintCosts);
+    cout << "Minimum cost to paint all houses: " << minPaintCost << endl;
 }
