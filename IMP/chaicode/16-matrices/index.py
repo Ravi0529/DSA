@@ -55,6 +55,44 @@ def rotate_image_alternate(matrix):
             matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
 
 
+# SET MATRIX ZEROES (optimal) --> O(r.c) time and O(1) space
+def set_matrix_zeroes(matrix):
+    r = len(matrix)
+    c = len(matrix[0])
+
+    first_row_zero = False
+    first_col_zero = False
+
+    for i in range(r):
+        if matrix[i][0] == 0:
+            first_col_zero = True
+            break
+
+    for j in range(c):
+        if matrix[0][j] == 0:
+            first_row_zero = True
+            break
+
+    for i in range(1, r):
+        for j in range(1, c):
+            if matrix[i][j] == 0:
+                matrix[i][0] = 0
+                matrix[0][j] = 0
+
+    for i in range(1, r):
+        for j in range(1, c):
+            if matrix[i][0] == 0 or matrix[0][j] == 0:
+                matrix[i][j] = 0
+
+    if first_row_zero:
+        for j in range(c):
+            matrix[0][j] = 0
+
+    if first_col_zero:
+        for i in range(r):
+            matrix[i][0] = 0
+
+
 def main():
     # SPIRAL MATRIX
     matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -64,6 +102,11 @@ def main():
     matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     rotate_image(matrix)
     print("Rotated Image:", matrix)
+
+    # SET MATRIX ZEROES
+    matrix = [[1, 2, 3], [4, 0, 6], [7, 8, 9]]
+    set_matrix_zeroes(matrix)
+    print("Matrix after setting zeroes:", matrix)
 
 
 main()

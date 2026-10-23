@@ -92,6 +92,58 @@ void rotate2(vector<vector<int>>& matrix) {
     }
 }
 
+// SET MATRIX ZEROES (optimal) --> O(r.c) time and O(1) space
+void setZeroes(vector<vector<int>>& matrix) {
+    int n = matrix.size();
+    int m = matrix[0].size();
+
+    bool firstRowZero = false;
+    bool firstColZero = false;
+
+    for (int c = 0; c < m; c++) {
+        if (matrix[c][0] == 0) {
+            firstColZero = true;
+            break;
+        }
+    }
+
+    for (int r = 0; r < n; r++) {
+        if (matrix[r][0] == 0) {
+            firstRowZero = true;
+            break;
+        }
+    }
+
+    for (int r = 1; r < n; r++) {
+        for (int c = 1; c < m; c++) {
+            if (matrix[r][c] == 0) {
+                matrix[r][0] = 0;
+                matrix[0][c] = 0;
+            }
+        }
+    }
+
+    for (int r = 1; r < n; r++) {
+        for (int c = 1; c < m; c++) {
+            if (matrix[r][0] == 0 || matrix[0][c] == 0) {
+                matrix[r][c] = 0;
+            }
+        }
+    }
+
+    if (firstRowZero) {
+        for (int c = 0; c < m; c++) {
+            matrix[0][c] = 0;
+        }
+    }
+
+    if (firstColZero) {
+        for (int r = 0; r < n; r++) {
+            matrix[r][0] = 0;
+        }
+    }
+}
+
 int main() {
     // SPIRAL MATRIX
     vector<vector<int>> spiralMatrix = {
@@ -113,6 +165,20 @@ int main() {
     };
     rotate1(rotateMatrix);
     for (const auto& row : rotateMatrix) {
+        for (int val : row) {
+            cout << val << " ";
+        }
+        cout << endl;
+    }
+
+    // SET MATRIX ZEROES
+    vector<vector<int>> zeroMatrix = {
+        {1, 2, 3},
+        {4, 0, 6},
+        {7, 8, 9}
+    };
+    setZeroes(zeroMatrix);
+    for (const auto& row : zeroMatrix) {
         for (int val : row) {
             cout << val << " ";
         }
