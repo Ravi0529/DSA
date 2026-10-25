@@ -93,6 +93,47 @@ def set_matrix_zeroes(matrix):
             matrix[i][0] = 0
 
 
+# ISLAND PERIMETER (optimal) --> O(n^2) time and O(1) space
+def island_perimeter(grid):
+    rows = len(grid)
+    cols = len(grid[0])
+    perimeter = 0
+
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == 1:
+                perimeter += 4
+
+                if i > 0 and grid[i - 1][j] == 1:
+                    perimeter -= 2
+                if j > 0 and grid[i][j - 1] == 1:
+                    perimeter -= 2
+
+    return perimeter
+
+
+# FIND MISSING AND REPEATING VALUES (optimal) --> O(n^2) time and O(1) space
+def find_missing_and_repeating(arr):
+    n = len(arr)
+    missing = -1
+    repeating = -1
+
+    for i in range(n):
+        index = abs(arr[i]) - 1
+
+        if arr[index] < 0:
+            repeating = abs(arr[i])
+        else:
+            arr[index] = -arr[index]
+
+    for i in range(n):
+        if arr[i] > 0:
+            missing = i + 1
+            break
+
+    return (missing, repeating)
+
+
 def main():
     # SPIRAL MATRIX
     matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -107,6 +148,15 @@ def main():
     matrix = [[1, 2, 3], [4, 0, 6], [7, 8, 9]]
     set_matrix_zeroes(matrix)
     print("Matrix after setting zeroes:", matrix)
+
+    # ISLAND PERIMETER
+    grid = [[0, 1, 0, 0], [1, 1, 1, 0], [0, 1, 0, 0], [1, 1, 0, 0]]
+    print("Island Perimeter:", island_perimeter(grid))
+
+    # FIND MISSING AND REPEATING VALUES
+    arr = [4, 3, 6, 2, 1, 1]
+    missing, repeating = find_missing_and_repeating(arr)
+    print("Missing:", missing, "Repeating:", repeating)
 
 
 main()

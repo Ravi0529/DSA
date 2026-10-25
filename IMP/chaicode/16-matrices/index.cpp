@@ -144,6 +144,64 @@ void setZeroes(vector<vector<int>>& matrix) {
     }
 }
 
+// ISLAND PERIMETER (optimal) --> O(n^2) time and O(1) space
+int islandPerimeter(vector<vector<int>>& grid) {
+    int cells = 0;
+    int shared = 0;
+
+    int m = grid.size();
+    int n = grid[0].size();
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (grid[i][j] == 1) {
+                cells++;
+
+                if (i > 0 && grid[i - 1][j] == 1) {
+                    shared++;
+                }
+
+                if (j > 0 && grid[i][j - 1] == 1) {
+                    shared++;
+                }
+            }
+        }
+    }
+
+    return 4 * cells - 2 * shared;
+}
+
+// FIND MISSING AND REPEATED VALUES (optimal) --> O(n^2) time and O(1) space
+vector<int> findMissingAndRepeatedValues(vector<vector<int>>& grid) {
+    int n = grid.size();
+    int m = n * n;
+
+    long long expectedSum = 1LL * m * (m + 1) / 2;
+    long long expectedSqSum = 1LL * m * (m + 1) * (2 * m + 1) / 6;
+
+    long long actualSum = 0;
+    long long actualSqSum = 0;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            long long x = grid[i][j];
+
+            actualSum += x;
+            actualSqSum += x * x;
+        }
+    }
+
+    long long sumDiff = actualSum - expectedSum;
+
+    long long plus = (actualSqSum - expectedSqSum) / sumDiff;
+
+    long long repeated = (sumDiff + plus) / 2;
+
+    long long missing = plus - repeated;
+
+    return {(int)repeated, (int)missing};
+}
+
 int main() {
     // SPIRAL MATRIX
     vector<vector<int>> spiralMatrix = {
@@ -184,4 +242,23 @@ int main() {
         }
         cout << endl;
     }
+
+    // ISLAND PERIMETER
+    vector<vector<int>> islandGrid = {
+        {0, 1, 0, 0},
+        {1, 1, 1, 0},
+        {0, 1, 0, 0},
+        {1, 1, 0, 0}
+    };
+    int perimeter = islandPerimeter(islandGrid);
+    cout << "Island Perimeter: " << perimeter << endl;
+
+    // FIND MISSING AND REPEATED VALUES
+    vector<vector<int>> missingRepeatedGrid = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 8} // 8 is repeated, and 9 is missing
+    };
+    vector<int> missingRepeatedResult = findMissingAndRepeatedValues(missingRepeatedGrid);
+    cout << "Repeated: " << missingRepeatedResult[0] << ", Missing: " << missingRepeatedResult[1] << endl;
 }
