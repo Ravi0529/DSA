@@ -53,6 +53,32 @@ int missingNumber(vector<int>& nums) {
     return xor1 ^ xor2;
 }
 
+// REVERSE BITS (optimal) --> O(WIDTH) -> O(32) time and O(1) space
+// So it takes constant time and space
+int reverseBits(int n) {
+    int result = 0;
+
+    for (int i = 0; i < 32; i++) {
+        result = (result << 1) | (n & 1);
+        n >>= 1;
+    }
+
+    return result;
+}
+
+// SUM OF 2 INTEGERS (optimal) --> O(n) time and O(1) space
+// Without using + and - operators
+int getSum(int a, int b) {
+    while (b != 0) {
+        int carry = (a & b) << 1;
+        a = a ^ b;
+        b = carry;
+    }
+
+    return a;
+}
+
+
 int main() {
     // SINGLE NUMBER
     vector<int> singleNumArr = {2, 2, 1};
@@ -68,4 +94,15 @@ int main() {
     vector<int> missingNumArr = {3, 0, 1};
     int missingNumResult = missingNumber(missingNumArr);
     cout << missingNumResult << endl;
+
+    // REVERSE BITS
+    int reverseNum = 43261596;
+    int reverseBitsResult = reverseBits(reverseNum);
+    cout << reverseBitsResult << endl;
+
+    // SUM OF 2 INTEGERS
+    int a = 5;
+    int b = 3;
+    int sumResult = getSum(a, b);
+    cout << sumResult << endl;
 }
