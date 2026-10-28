@@ -78,7 +78,6 @@ int getSum(int a, int b) {
     return a;
 }
 
-
 int main() {
     // SINGLE NUMBER
     vector<int> singleNumArr = {2, 2, 1};
