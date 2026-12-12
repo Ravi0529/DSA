@@ -33,6 +33,27 @@ def missing_number(arr: list[int]) -> int:
     return xor1 ^ xor2
 
 
+# REVERSE BITS (optimal) --> O(WIDTH) -> O(32) time and O(1) space
+def reverse_bits(n: int) -> int:
+    result: int = 0
+
+    for i in range(32):
+        result = (result << 1) | (n & 1)
+        n >>= 1
+
+    return result
+
+
+# SUM OF 2 INTEGERS (optimal) --> O(n) time and O(1) space
+def get_sum(a: int, b: int) -> int:
+    while b != 0:
+        carry = (a & b) << 1
+        a = a ^ b
+        b = carry
+
+    return a
+
+
 def main():
     # SINGLE NUMBER
     single_number_arr = [2, 2, 1]
@@ -48,6 +69,17 @@ def main():
     missing_number_arr = [3, 0, 1]
     missing_number_result: int = missing_number(missing_number_arr)
     print(missing_number_result)
+
+    # REVERSE BITS
+    reverse_num: int = 43261596
+    reverse_bits_result: int = reverse_bits(reverse_num)
+    print(reverse_bits_result)
+
+    # SUM OF 2 INTEGERS
+    a: int = 5
+    b: int = 3
+    sum_result: int = get_sum(a, b)
+    print(sum_result)
 
 
 main()
