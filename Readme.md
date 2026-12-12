@@ -1,5 +1,28 @@
 # LeetCode Problems (ChaiCode)
 
+## Topics
+
+| Topic                                         |
+| --------------------------------------------- |
+| [Two Pointers](#two-pointers)                 |
+| [Arrays and Hashing](#arrays-and-hashing)     |
+| [Sliding Window](#sliding-window)             |
+| [Stack](#stack)                               |
+| [Linked List](#linked-list)                   |
+| [Heap](#heap)                                 |
+| [Binary Search](#binary-search)               |
+| [Depth First Search](#depth-first-search)     |
+| [Greedy Algorithm](#greedy-algorithm)         |
+| [Dynamic Programming](#dynamic-programming)   |
+| [Graphs](#graphs)                             |
+| [BackTracking](#backtracking)                 |
+| [Breadth-First Search](#breadth-first-search) |
+| [Trie](#trie)                                 |
+| [Prefix Sum](#prefix-sum)                     |
+| [Matrices](#matrices)                         |
+| [Intervals](#intervals)                       |
+| [Bit Manipulation](#bit-manipulation)         |
+
 ## Two Pointers
 
 - [Two sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
